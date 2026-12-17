@@ -1,0 +1,30 @@
+
+
+// ===== ΜΕΝΟΥ 4.0: ΤΟ ΓΥΑΛΙ ΚΑΤΩ ΑΠΟ ΤΗ ΜΠΑΡΑ ΤΟΥ SAFARI (18 DEC) =====
+// Αιτία (recording iPhone 18 Dec 00:09): το γυαλί ήταν fixed ΜΕΣΑ στο fixed header και το iOS 26 το κόβει στην πάνω άκρη της μπάρας·
+// από κάτω έβγαινε μαύρο γιατί η αδιαφανής λωρίδα ::after (3.0c) έβαφε όλη την περιοχή της μπάρας.
+// Λύση: ένα μόνο γυαλί, κενό, ημιδιάφανο, fixed στο ανώτερο επίπεδο (#siteWrapper::before, κάτω από το header).
+// Η λωρίδα 3.0c φεύγει. Το παλιό γυαλί του header μένει διάφανο. Όλες οι σελίδες, EN + ΕΛ.
+html body:not(#zz) .header .header-menu .header-menu-bg { background: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; transition: none !important; }
+html body.header--menu-open:not(#zz) .header .header-menu .header-menu-bg { background: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html body.header--menu-open:not(#zz) .header .header-menu::after { content: none !important; display: none !important; }
+html body:not(#zz) #siteWrapper::before {
+  content: "";
+  position: fixed;
+  top: 0; right: 0; bottom: 0; left: 0;
+  z-index: 999;
+  pointer-events: none;
+  visibility: hidden;
+  background-color: rgba(11, 11, 11, 0);
+  -webkit-backdrop-filter: ~"blur(0px) saturate(1)";
+  backdrop-filter: ~"blur(0px) saturate(1)";
+  transition: background-color 0.5s ease, -webkit-backdrop-filter 0.5s ease, backdrop-filter 0.5s ease, visibility 0s linear 0.5s;
+}
+html body.header--menu-open:not(#zz) #siteWrapper::before {
+  visibility: visible;
+  background-color: rgba(11, 11, 11, 0.58);
+  -webkit-backdrop-filter: ~"blur(30px) saturate(1.1)";
+  backdrop-filter: ~"blur(30px) saturate(1.1)";
+  transition: background-color 0.5s ease, -webkit-backdrop-filter 0.5s ease, backdrop-filter 0.5s ease, visibility 0s linear 0s;
+}
+// ===== ΜΕΝΟΥ 4.0 END =====
