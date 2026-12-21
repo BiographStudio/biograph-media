@@ -180,13 +180,13 @@ body{-webkit-font-smoothing:antialiased}
 /* --- ICONS --- */
 .det{display:grid;margin-top:43px;color:#fff}
 .dt-g{grid-area:1/1}
-.lb{margin:0;font-family:var(--it);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.72)}
-.bd{display:flex;align-items:center;gap:14px;margin:12px 0 22px}
-.bd span{font-family:var(--ba);font-weight:300;font-size:17px;line-height:1.3;color:#fff}
+.lb{margin:0;text-align:center;font-family:var(--it);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.bd{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;margin:12px 0 22px}
+.bd span{font-family:var(--ba);font-weight:300;font-size:17px;line-height:1.3;color:#fff;text-wrap:balance}
 .ic{width:34px;height:34px;flex:none;fill:none;stroke:#fff;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .ic *{vector-effect:non-scaling-stroke}
 .dt-g ul{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.dt-g li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding-top:14px;border-top:1px solid rgba(255,255,255,.22)}
+.dt-g li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding-top:4px}
 .dt-g li span{font-family:var(--it);font-weight:400;font-size:11px;letter-spacing:.06em;line-height:1.35;color:rgba(255,255,255,.92)}
 .gap{flex:1 0 220px}
 /* --- CHAT --- */
