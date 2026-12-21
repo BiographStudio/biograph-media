@@ -119,11 +119,12 @@ def build(L,lang):
     c=re.sub(r'\n\s*\n','\n',c)
     return (f'<section class="fq" id="fsConv" lang="{lang}" aria-label="{re.sub("<br>"," ",L["head"][0])}">'
             f'<style>{title}\n{c}</style>{radios}'
+            f'<div class="vis">{slides}<div class="scr"></div><div class="lay">'
             f'<header class="hd"><h2>{L["head"][0]}</h2><p>{L["head"][1]}</p></header>'
-            f'<div class="vis">{slides}<div class="scr"></div><div class="tag"><i class="pearl"></i><span class="tgw">{tag}</span></div>'
-            f'<div class="det">{det}</div><div class="chat"><div class="sep"><span>{lb[2]}</span></div><div class="cvw">{chat}</div></div></div>'
-            f'<div class="foot"><div class="nx"><span>{lb[3]}</span><b>{lb[4]}</b></div><nav class="tabs">{tabs}</nav></div></section>')
-CLS=['hd','vis','sl','sli','edge','scr','tag','pearl','tgw','det','dt-g','lb','bd','ic','chat','sep','cvw','cv','ra','bq','ty','ba','foot','nx','tabs','tl','tt','on','g0','g1','g2','g3']
+            f'<div class="tag"><i class="pearl"></i><span class="tgw">{tag}</span></div>'
+            f'<div class="det">{det}</div><div class="gap"></div><div class="chat"><div class="sep"><span>{lb[2]}</span></div><div class="cvw">{chat}</div></div>'
+            f'<div class="foot"><div class="nx"><span>{lb[3]}</span><b>{lb[4]}</b></div><nav class="tabs">{tabs}</nav></div></div></div></section>')
+CLS=['lay','gap','hd','vis','sl','sli','edge','scr','tag','pearl','tgw','det','dt-g','lb','bd','ic','chat','sep','cvw','cv','ra','bq','ty','ba','foot','nx','tabs','tl','tt','on','g0','g1','g2','g3']
 def ren(h):
     # μετονομασία κλάσεων σε fc-* (αποφυγή σύγκρουσης με .bgp-fs .hd κ.λπ.)
     def cls_attr(m):

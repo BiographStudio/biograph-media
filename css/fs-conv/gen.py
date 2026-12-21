@@ -141,42 +141,44 @@ def build():
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@200;300;400&amp;family=Inter+Tight:wght@300;400;600&amp;display=swap" rel="stylesheet">
 <style>{css}</style></head>
 <body><section class="{P}" aria-label="Every event starts with a question">{radios}
-<header class="hd"><h2>Every event starts<br>with a question</h2><p>The questions every host asks,<br>answered in the Food &amp; Style voice.</p></header>
 <div class="vis">
 {slides}
 <div class="scr"></div>
+<div class="lay">
+<header class="hd"><h2>Every event starts<br>with a question</h2><p>The questions every host asks,<br>answered in the Food &amp; Style voice.</p></header>
 <div class="tag"><i class="pearl"></i><span class="tgw">{tag}</span></div>
 <div class="det">{det}</div>
+<div class="gap"></div>
 <div class="chat"><div class="sep"><span>In conversation</span></div><div class="cvw">{chat}</div></div>
-</div>
-<div class="foot"><div class="nx"><span>Next step</span><a href="#" onclick="return false">Ask for a quote</a></div>
-<nav class="tabs">{tabs}</nav></div>
+<div class="foot"><div class="nx"><span>Next step</span><b>Ask for a quote</b></div><nav class="tabs">{tabs}</nav></div>
+</div></div>
 </section></body></html>'''
 
 CSS=r'''
 *{box-sizing:border-box}
 html,body{margin:0;background:#ECEBE7}
 body{-webkit-font-smoothing:antialiased}
-.fq{--it:'Inter Tight',sans-serif;--ba:Barlow,sans-serif;position:relative;background:#ECEBE7;padding:64px 0 56px;color:#0B0B0B}
+.fq{--it:'Inter Tight',sans-serif;--ba:Barlow,sans-serif;position:relative;background:#0B0B0B;padding:0;color:#F7F6F3}
 .fq input{position:absolute;opacity:0;pointer-events:none}
-.hd{text-align:center;padding:0 20px}
-.hd h2{margin:0;font-family:var(--it);font-weight:300;font-size:30px;line-height:1.08;letter-spacing:-.02em}
-.hd p{margin:11px 0 0;font-family:var(--it);font-weight:300;font-size:15px;line-height:1.5;color:#6B6862}
-/* --- VISUAL: full-bleed --- */
-.vis{position:relative;margin-top:43px;height:860px;overflow:hidden;background:#0B0B0B;isolation:isolate}
+/* --- ΕΝΑ VISUAL: όλο το section, όλα τα κείμενα μέσα --- */
+.vis{position:relative;min-height:100svh;overflow:hidden;background:#0B0B0B;isolation:isolate}
 .sl{position:absolute;inset:0;overflow:hidden;will-change:transform}
 .sli{position:absolute;inset:0;will-change:transform}
 .sl img,.sl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--fm);display:block}
 .edge{position:absolute;left:0;right:0;top:0;height:1px;background:rgba(255,255,255,.85);box-shadow:0 0 18px 2px rgba(255,255,255,.55);display:block;z-index:2}
-.scr{position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(180deg,rgba(11,11,11,.62) 0%,rgba(11,11,11,.34) 30%,rgba(11,11,11,0) 44%,rgba(11,11,11,0) 56%,rgba(11,11,11,.28) 100%)}
-/* pearl tag */
-.tag{position:absolute;z-index:6;left:20px;top:20px;height:34px;padding:0 18px 0 41px;display:flex;align-items:center;border-radius:3px;background:rgba(250,249,246,.62);-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55);font-family:var(--it);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#0B0B0B}
+.scr{position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(180deg,rgba(11,11,11,.74) 0%,rgba(11,11,11,.5) 26%,rgba(11,11,11,.16) 40%,rgba(11,11,11,.12) 50%,rgba(11,11,11,.5) 70%,rgba(11,11,11,.82) 100%)}
+.lay{position:relative;z-index:6;min-height:100svh;display:flex;flex-direction:column;padding:96px 20px 24px}
+.hd{text-align:center}
+.hd h2{margin:0;font-family:var(--it);font-weight:300;font-size:30px;line-height:1.08;letter-spacing:-.02em;color:#F7F6F3}
+.hd p{margin:11px 0 0;font-family:var(--it);font-weight:300;font-size:15px;line-height:1.5;color:rgba(247,246,243,.82)}
+/* pearl tag, στο κέντρο */
+.tag{position:relative;align-self:center;margin-top:24px;height:34px;padding:0 18px 0 41px;display:flex;align-items:center;border-radius:3px;background:rgba(250,249,246,.62);-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55);font-family:var(--it);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#0B0B0B}
 .pearl{position:absolute;left:14px;top:12.5px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0%,#EEE9E0 55%,#CFC6B6 100%);box-shadow:0 0 10px rgba(255,255,255,.9);display:block;animation:pearl 2.4s ease-in-out infinite}
 @keyframes pearl{0%,100%{opacity:.55;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}
 .tgw{position:relative;display:grid;justify-items:center;line-height:14px;margin-right:-.18em}
 .tgw span{grid-area:1/1;white-space:nowrap;text-align:center}
-/* --- ICONS μέσα στο visual --- */
-.det{position:absolute;z-index:6;left:20px;right:20px;top:78px;color:#fff;display:grid}
+/* --- ICONS --- */
+.det{display:grid;margin-top:43px;color:#fff}
 .dt-g{grid-area:1/1}
 .lb{margin:0;font-family:var(--it);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.72)}
 .bd{display:flex;align-items:center;gap:14px;margin:12px 0 22px}
@@ -186,8 +188,9 @@ body{-webkit-font-smoothing:antialiased}
 .dt-g ul{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .dt-g li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding-top:14px;border-top:1px solid rgba(255,255,255,.22)}
 .dt-g li span{font-family:var(--it);font-weight:400;font-size:11px;letter-spacing:.06em;line-height:1.35;color:rgba(255,255,255,.92)}
+.gap{flex:1 0 220px}
 /* --- CHAT --- */
-.chat{position:absolute;z-index:6;left:14px;right:14px;bottom:16px}
+.chat{margin:0 -6px}
 .sep{display:flex;align-items:center;gap:12px;margin:0 6px 14px;font-family:var(--it);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.8)}
 .sep:before,.sep:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.34)}
 .cvw{display:grid}
@@ -202,38 +205,39 @@ body{-webkit-font-smoothing:antialiased}
 .ba{position:relative;padding:14px 16px 12px;border-radius:16px 16px 4px 16px;background:rgba(11,11,11,.52);-webkit-backdrop-filter:blur(24px) saturate(1.2);backdrop-filter:blur(24px) saturate(1.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 14px 40px rgba(11,11,11,.2)}
 .ba p{margin:0;font-family:var(--it);font-weight:300;font-size:14.5px;line-height:1.5;color:#F7F6F3}
 .ba span{display:block;margin-top:9px;text-align:right;font-family:var(--it);font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.6)}
-/* --- FOOT: Next step χωρίς γραμμή + tabs --- */
-.foot{padding:0 20px}
-.nx{display:flex;justify-content:space-between;align-items:center;height:56px}
-.nx span{font-family:var(--it);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8C8B87}
-.nx a{font-family:var(--it);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#0B0B0B;text-decoration:none}
+/* --- FOOT μέσα στο visual: Next step χωρίς γραμμή + tabs --- */
+.foot{margin-top:28px}
+.nx{display:flex;justify-content:space-between;align-items:center;height:44px}
+.nx span{font-family:var(--it);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.nx a,.nx b{font-family:var(--it);font-weight:400;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#fff;text-decoration:none}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .tabs label{display:block;cursor:pointer;padding:12px 0 4px}
-.tl{display:block;position:relative;height:1px;background:rgba(11,11,11,.14);overflow:hidden}
-.tl i{position:absolute;inset:0;background:#0B0B0B;transform-origin:0 50%;transform:scaleX(0);display:block}
+.tl{display:block;position:relative;height:1px;background:rgba(255,255,255,.22);overflow:hidden}
+.tl i{position:absolute;inset:0;background:#fff;transform-origin:0 50%;transform:scaleX(0);display:block}
 .tt{display:block;position:relative;margin-top:12px;height:46px}
-.tt>span{position:absolute;inset:0;color:#8C8B87;font-family:var(--it);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
-.tt>span.on{color:#0B0B0B;font-weight:600}
+.tt>span{position:absolute;inset:0;color:rgba(255,255,255,.55);font-family:var(--it);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.tt>span.on{color:#fff;font-weight:600}
 .tt b{display:block;margin-bottom:6px;font-family:var(--ba);font-weight:200;font-size:24px;line-height:1;letter-spacing:0}
 /* --- DESKTOP --- */
 @media (min-width:768px){
- .fq{padding:128px 0 96px}
- .hd h2{font-size:clamp(40px,3.4vw,56px)}
- .hd p{font-size:17px;margin-top:16px}
- .vis{margin-top:67px;height:clamp(680px,86vh,900px)}
  .sl img,.sl video{object-position:var(--fd)}
- .scr{background:linear-gradient(90deg,rgba(11,11,11,.6) 0%,rgba(11,11,11,.3) 32%,rgba(11,11,11,0) 50%,rgba(11,11,11,0) 56%,rgba(11,11,11,.38) 100%)}
- .tag{left:64px;top:40px}
- .det{left:64px;right:auto;top:auto;bottom:64px;width:min(470px,40vw);align-items:end}
+ .scr{background:linear-gradient(180deg,rgba(11,11,11,.66) 0%,rgba(11,11,11,.3) 26%,rgba(11,11,11,.1) 42%,rgba(11,11,11,.2) 58%,rgba(11,11,11,.62) 82%,rgba(11,11,11,.8) 100%)}
+ .lay{display:grid;grid-template-columns:minmax(0,1fr) min(480px,40vw);grid-template-rows:auto auto 1fr auto auto;column-gap:64px;padding:120px 64px 40px}
+ .hd,.tag,.gap,.foot{grid-column:1 / -1}
+ .hd h2{font-size:44px;line-height:1.05;letter-spacing:-.025em}
+ .hd p{font-size:17px;margin-top:16px}
+ .tag{justify-self:center}
+ .gap{min-height:120px}
+ .det{grid-column:1;grid-row:4;align-self:end;margin-top:0;width:min(470px,100%)}
+ .chat{grid-column:2;grid-row:4;align-self:end;margin:0}
  .bd span{font-size:22px}
  .ic{width:40px;height:40px}
  .dt-g li span{font-size:12px}
- .chat{left:auto;right:64px;bottom:64px;width:min(480px,40vw)}
  .bq p{font-size:22px}
  .ba p{font-size:15.5px}
- .foot{padding:0 64px;display:grid;grid-template-columns:1fr auto;gap:64px;align-items:end}
+ .foot{grid-row:5;margin-top:40px;display:grid;grid-template-columns:1fr auto;gap:64px;align-items:end}
  .foot .nx{order:2;gap:32px;height:auto;padding-bottom:22px}
- .foot .tabs{order:1;margin-top:8px;gap:24px}
+ .foot .tabs{order:1;gap:24px}
  .tt b{font-size:30px}
 }
 '''
