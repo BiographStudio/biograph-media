@@ -40,7 +40,6 @@ def css():
     # tokens του site: 96/120 padding, τίτλος 30/44, κείμενο 15/17, 11/16 κενό
     c=c.replace('padding:64px 0 56px;','padding:96px 0 96px;').replace(' .fq{padding:128px 0 96px}',' .fq{padding:120px 0 120px}')
     c=c.replace(' .hd h2{font-size:clamp(40px,3.4vw,56px)}',' .hd h2{font-size:44px;line-height:1.05;letter-spacing:-.025em}')
-    c=c.replace('.tgw{position:relative;display:block;width:132px;height:14px}','.tgw{position:relative;display:block;width:150px;height:14px}')
     c=c.replace('.nx a{','.nx b{font-weight:400;')
     # scope: .fq -> #fsConv, keyframes prefix
     c=re.sub(r'(?<![\w-])\.fq\b',R,c)
@@ -101,7 +100,7 @@ def build(L,lang):
                    f'<source media="(max-width:767px)" src="{base}-m.mp4" type="video/mp4"><source src="{base}-d.mp4" type="video/mp4"></video>')
         return f'<div class="sl x-im i{i}"><div class="sli x-iv i{i}">{inner}</div><i class="edge x-ed i{i}"></i></div>'
     slides=''.join(media(i,o) for i,o in enumerate(OCC))
-    tag=''.join(f'<span class="x-tg i{i}"{hid(i)}>0{i+1} — {o["n"]}</span>' for i,o in enumerate(occ))
+    tag=''.join(f'<span class="x-tg i{i}"{hid(i)}>0{i+1} {o["n"]}</span>' for i,o in enumerate(occ))
     det=''
     for i,o in enumerate(OCC):
         bk=o['b'][0]; t=occ[i]
