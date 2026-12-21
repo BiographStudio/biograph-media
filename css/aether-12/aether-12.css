@@ -1,0 +1,35 @@
+/* AETHER 12.0 (22 DEC): ΝΕΑ ΦΩΤΟ HERO, MOBILE FIRST ΕΝΑ-ΕΝΑ, BOX HEADER, ΓΡΑΜΜΗ ΣΤΟ æ */
+/* 1. Hero: η φωτογραφία κυλά αργά από το φως στον θόλο όσο ανοίγουν τα γράμματα */
+.bgp-ae #hero .full.vd{width:100%;height:122%;inset:0 auto auto 0;object-position:50% 0}
+.bgp-ae #hero .full.vm{width:160%!important;max-width:none!important;height:125%;inset:0 auto auto 0;object-position:0 50%;transform:translate3d(0,-20%,0)}
+@keyframes aeHd{to{transform:translate3d(0,-18.03%,0)}}
+@keyframes aeHm{from{transform:translate3d(0,-20%,0)}to{transform:translate3d(-37.5%,0,0)}}
+@supports (animation-timeline:view()){
+.bgp-ae #hero .full.vd{animation:aeHd linear both;animation-range:contain 0 contain 60%;animation-timeline:--c}
+.bgp-ae #hero .full.vm{animation:aeHm linear both;animation-range:contain 0 contain 60%;animation-timeline:--c}}
+/* 2. Mobile first με επίπεδα: τα box πάντα πάνω από τις εικόνες των επόμενων επιπέδων */
+.bgp-ae #aMc .ly .al1{z-index:4}.bgp-ae #aMc .ly .al2{z-index:1}.bgp-ae #aMc .ly .al3{z-index:2}.bgp-ae #aMc .ly .al4{z-index:3}
+/* 3. The logo: τα δύο μισά του æ μένουν κρυφά μέχρι να ξεκινήσει η κίνηση (έφευγε λεπτή γραμμή στην ένωση) */
+@keyframes aeIn{from{opacity:0}to{opacity:1}}
+@supports (animation-timeline:view()){
+.bgp-ae #aLa .hf{animation:aUn cubic-bezier(.45,0,.25,1) both,aeIn linear both;animation-range:contain 8% contain 58%,contain 8% contain 10%;animation-timeline:--la,--la}}
+/* 4. Κινητό, Mobile first: ένα μεγάλο κινητό στο κέντρο, το επόμενο έρχεται από δεξιά */
+@media (max-width:767px){
+.bgp-ae #aMa{height:auto}
+.bgp-ae #aMa .ast{height:auto;position:relative;overflow:clip}
+.bgp-ae #aMa .ast .head{position:relative;top:auto;padding-top:var(--head-top)}
+.bgp-ae #aMa .ast .stg{position:relative;inset:auto;margin-top:var(--hv);height:auto}
+@supports (animation-timeline:view()){
+.bgp-ae #aMa .ast .stg{height:470svh;view-timeline:--mt block}
+.bgp-ae #aMa .arow{--w:min(84vw,calc((100svh - 104px) / 2.085));animation:none;position:sticky;inset:auto;top:0;display:block;width:100%;height:100svh;padding:0;transform:none;margin-top:-76px}
+.bgp-ae #aMa .arow figure{position:absolute;left:50%;top:76px;margin:0 0 0 calc(var(--w)*-.466);will-change:transform}
+.bgp-ae #aMa .arow .zp{--w:inherit}
+.bgp-ae #aMa .p1{animation:aeP1 linear both;animation-timeline:--mt;animation-range:contain 0 contain 100%}
+.bgp-ae #aMa .p2{animation:aeP2 linear both;animation-timeline:--mt;animation-range:contain 0 contain 100%}
+.bgp-ae #aMa .p3{animation:aeP3 linear both;animation-timeline:--mt;animation-range:contain 0 contain 100%}
+.bgp-ae #aMa .p1 :is(.bd,.bd img,.abl){animation-timeline:--mt;animation-range:contain 1% contain 12%}
+.bgp-ae #aMa .p2 :is(.bd,.bd img,.abl){animation-timeline:--mt;animation-range:contain 39% contain 51%}
+.bgp-ae #aMa .p3 :is(.bd,.bd img,.abl){animation-timeline:--mt;animation-range:contain 74% contain 86%}}}
+@keyframes aeP1{0%,30%{transform:none;animation-timing-function:cubic-bezier(.45,0,.25,1)}41%,100%{transform:translate3d(-100vw,0,0)}}
+@keyframes aeP2{0%,30%{transform:translate3d(100vw,0,0);animation-timing-function:cubic-bezier(.45,0,.25,1)}41%,65%{transform:none;animation-timing-function:cubic-bezier(.45,0,.25,1)}76%,100%{transform:translate3d(-100vw,0,0)}}
+@keyframes aeP3{0%,65%{transform:translate3d(100vw,0,0);animation-timing-function:cubic-bezier(.45,0,.25,1)}76%,100%{transform:none}}
