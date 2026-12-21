@@ -1,0 +1,2 @@
+/* ===== FIX WEBSITE BUGS 10.0 (22 DEC): FOOD & STYLE · SOCIAL MEDIA ΜΕΣΑΙΟ MOCKUP (ΦΩΤΟ ΚΟΥΤΑΛΙ): ΕΛΑΧΙΣΤΟ ΣΚΟΥΡΟ ΣΤΡΩΜΑ ΓΙΑ ΝΑ ΦΑΙΝΟΝΤΑΙ ΤΑ INTERFACE ELEMENTS ΚΑΙ Η ΦΩΤΕΙΝΗ ΣΚΙΑ ΤΩΝ ΓΡΑΜΜΑΤΩΝ ===== */
+html body:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) #page .bgp-fs #block-nvfs5 .plyr__video-wrapper::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,11,11,.34) 0%,rgba(11,11,11,.26) 16%,rgba(11,11,11,.30) 45%,rgba(11,11,11,.26) 62%,rgba(11,11,11,.52) 78%,rgba(11,11,11,.6) 100%)}
