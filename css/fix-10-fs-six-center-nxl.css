@@ -1,0 +1,8 @@
+
+/* ===== FIX WEBSITE BUGS 10.0 (22 DEC): FOOD & STYLE · SIX MENUS: ΚΑΤΩ ΚΕΙΜΕΝΑ ΣΤΟ ΚΕΝΤΡΟ, INTER TIGHT LIGHT, ΧΩΡΙΣ ΚΟΜΜΕΝΑ g/y ===== */
+html body:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j) #page .bgp.bgp-fs #fsN2 figure::before{text-align:center !important;font-weight:300 !important}
+html body:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j) #page .bgp.bgp-fs #fsN2 figure h4{font-family:'Inter Tight',sans-serif !important;font-weight:300 !important;letter-spacing:-.02em !important;text-align:center !important;padding-top:.06em !important;padding-bottom:.18em !important;margin-top:-.06em !important;margin-bottom:-.18em !important}
+html body:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j) #page .bgp.bgp-fs #fsN2 figure figcaption{text-align:center !important;margin-left:auto !important;margin-right:auto !important;font-family:'Inter Tight',sans-serif !important;font-weight:300 !important}
+
+/* ===== FIX WEBSITE BUGS 10.0 (22 DEC): NEXT PROJECT: ΓΡΑΜΜΗ ΜΟΝΟ ΟΤΑΝ ΤΟ ΠΑΝΩ SECTION ΕΧΕΙ ΙΔΙΟ ΧΡΩΜΑ (ΟΧΙ ΣΕ FOOD & STYLE, TITAN OFFICE) ===== */
+html body:not(#a):not(#b):not(#c):not(#d) #page :is(.bgp-fs,.bgp-to) #next .nxl{display:none !important}
