@@ -124,6 +124,15 @@ def build(L,lang):
             f'<div class="vis">{slides}<div class="scr"></div><div class="tag"><i class="pearl"></i><span class="tgw">{tag}</span></div>'
             f'<div class="det">{det}</div><div class="chat"><div class="sep"><span>{lb[2]}</span></div><div class="cvw">{chat}</div></div></div>'
             f'<div class="foot"><div class="nx"><span>{lb[3]}</span><b>{lb[4]}</b></div><nav class="tabs">{tabs}</nav></div></section>')
-open(os.path.join(HERE,'live-en.html'),'w').write(build(EN,'en'))
-open(os.path.join(HERE,'live-el.html'),'w').write(build(EL,'el'))
+CLS=['hd','vis','sl','sli','edge','scr','tag','pearl','tgw','det','dt-g','lb','bd','ic','chat','sep','cvw','cv','ra','bq','ty','ba','foot','nx','tabs','tl','tt','on','g0','g1','g2','g3']
+def ren(h):
+    # μετονομασία κλάσεων σε fc-* (αποφυγή σύγκρουσης με .bgp-fs .hd κ.λπ.)
+    def cls_attr(m):
+        return 'class="'+' '.join(('fc-'+c if c in CLS else c) for c in m.group(1).split())+'"'
+    h=re.sub(r'class="([^"]*)"',cls_attr,h)
+    st=h[h.index('<style>'):h.index('</style>')]
+    st2=re.sub(r'\.('+'|'.join(sorted(map(re.escape,CLS),key=len,reverse=True))+r')(?![\w-])',lambda m:'.fc-'+m.group(1),st)
+    return h.replace(st,st2)
+open(os.path.join(HERE,'live-en.html'),'w').write(ren(build(EN,'en')))
+open(os.path.join(HERE,'live-el.html'),'w').write(ren(build(EL,'el')))
 print('ok',len(build(EN,'en')),len(build(EL,'el')))
