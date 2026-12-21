@@ -173,7 +173,7 @@ body{-webkit-font-smoothing:antialiased}
 .tag{position:absolute;z-index:6;left:20px;top:20px;height:34px;padding:0 18px 0 41px;display:flex;align-items:center;border-radius:3px;background:rgba(250,249,246,.62);-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55);font-family:var(--it);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#0B0B0B}
 .pearl{position:absolute;left:14px;top:12.5px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0%,#EEE9E0 55%,#CFC6B6 100%);box-shadow:0 0 10px rgba(255,255,255,.9);display:block;animation:pearl 2.4s ease-in-out infinite}
 @keyframes pearl{0%,100%{opacity:.55;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}
-.tgw{position:relative;display:grid;justify-items:center;line-height:14px}
+.tgw{position:relative;display:grid;justify-items:center;line-height:14px;margin-right:-.18em}
 .tgw span{grid-area:1/1;white-space:nowrap;text-align:center}
 /* --- ICONS μέσα στο visual --- */
 .det{position:absolute;z-index:6;left:20px;right:20px;top:78px;color:#fff;display:grid}
