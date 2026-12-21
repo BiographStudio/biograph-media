@@ -115,7 +115,7 @@ def build(L,lang):
         tabs+=f'<label for="{P}{i}"><span class="tl"><i class="x-bar i{i}"></i></span><span class="tt"><span class="x-of i{i}"{"" if i else " style=\"opacity:0\""}><b>0{i+1}</b>{o["n"]}</span><span class="on x-on i{i}"{hid(i)}><b>0{i+1}</b>{o["n"]}</span></span></label>'
     eng=g['engine'](['im','iv','ed','tg','q','dt','a','c0','c1','c2','c3','c4','bar','on','of'])
     eng=eng.replace('.'+P+' ',R+' ').replace('.'+P+':has(',R+':has(')
-    c=kfprefix(FONT+'\n'+scope_rules(css())+'\n'+eng)
+    c=kfprefix(scope_rules(css())+'\n'+eng)  # @font-face 'FS Chat' ζει στο Custom CSS
     title='/* FOOD & STYLE · «EVERY EVENT STARTS WITH A QUESTION»: ΣΥΝΟΜΙΛΙΑ A2 ΓΑΛΑΚΤΕΡΟ GLASS (FIX WEBSITE BUGS 10.0, 21 DEC) */'
     c=re.sub(r'\n\s*\n','\n',c)
     return (f'<section class="fq" id="fsConv" lang="{lang}" aria-label="{re.sub("<br>"," ",L["head"][0])}">'
