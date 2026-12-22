@@ -24,5 +24,6 @@ html body #page .bgp-cap .anA .rd .sp{display:block;margin-top:9px;font-size:15p
 html body #page .bgp-cap .anA .rd .tk{position:absolute;left:0;right:0;top:116px;justify-content:center;margin-top:0}
 html body #page .bgp-cap .anA .rd .tk i{width:14px}
 html body #page .bgp-cap .hands{height:100svh;min-height:600px}
+html body #page .bgp-cap .hands .capv{background:none!important}
 @supports (animation-timeline:view()){html body #page .bgp-cap .anA{height:calc(100svh + 1800px)}}
 }
