@@ -1,0 +1,20 @@
+import os
+O='/mnt/project-files/fix-website-bugs/aether-12/v3/'
+A=[('b','1','Ισοϋψείς','Σύσταση','Χαρτί κομμένο σε δεκαεπτά στρώσεις. Οι γραμμές του τοπογραφικού ξεκινούν από το γράμμα και απλώνονται, το σήμα ανεβαίνει σαν μακέτα.','Two letters, one shared stroke.','Read like contour lines on a site plan. Every level starts from the letter and moves outward.','lt'),
+('c','2','Ένα σημείο','','Το γράμμα είναι κομμένο σε κομμάτια που αιωρούνται. Από ένα μόνο σημείο ευθυγραμμίζονται πάνω στους άξονές του και γίνονται σήμα.','Two letters, one shared stroke.','Stems, bowls and crossbar, cut on the construction lines. From one point only, they become one mark.','dk'),
+('a','3','Ένθεση','','Πράσινο μάρμαρο, χαραγμένο με τις γραμμές κατασκευής. Ο χρυσός κάθεται μέσα στο χάραγμα και το φως γυρίζει αργά πάνω στο μέταλλο και στην πέτρα.','Two letters, one shared stroke.','Drawn once, then set in stone like metal. The stems are three times the hairline.','lt')]
+S=''.join(f'''<div class="in"><h2>{n}. {t}</h2><p>{('<b>'+r+'.</b> ') if r else ''}{d}</p></div>
+<section class="s {c}"><video class="m" src="{k}-m.mp4" poster="{k}-m.jpg" autoplay muted loop playsinline></video><picture class="iv"><source type="video/mp4" srcset="{k}-m.mp4"><img src="{k}-m.jpg" alt=""></picture><img class="d" src="{k}-d.jpg" alt=""><div class="hd"><h3>The logo</h3><p>A quiet serif wordmark, built around one ligature: æ.</p></div><div class="cp"><b>{a}</b><span>{b}</span></div></section>''' for k,n,t,r,d,a,b,c in A)
+H=f'''<!DOCTYPE html><html lang="el"><head><meta charset="utf-8"><title>Aether: τρεις κατευθύνσεις για το The logo</title><meta name="claude:search" content="Τρεις εναλλακτικές για το section The logo του project Aether Development: Ισοϋψείς, Ένα σημείο, Ένθεση."><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+@font-face{{font-family:IT;src:url(inter-tight-latin-wght-normal.woff2) format("woff2");font-weight:100 900}}
+@font-face{{font-family:IT;src:url(inter-tight-greek-wght-normal.woff2) format("woff2");font-weight:100 900;unicode-range:U+0370-03FF,U+1F00-1FFF}}
+:root{{color-scheme:dark}}*{{box-sizing:border-box;margin:0;padding:0}}body{{background:#0b0b0b;color:#f7f6f3;font:300 17px/1.5 IT,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}}
+.in{{padding:88px 64px 43px;max-width:880px}}.in h2{{font-weight:300;font-size:44px;line-height:1.1;letter-spacing:-.02em;color:#cfcdc7;margin-bottom:16px}}.in b{{font-weight:500}}
+.s{{position:relative;height:100svh;overflow:hidden;text-align:center}}.s>video,.s>.d,.iv,.iv img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}}.s .m,.iv{{display:none}}
+.hd,.cp{{position:absolute;left:20px;right:20px;z-index:2}}.hd{{top:6svh}}.cp{{bottom:5svh}}.hd h3{{font-weight:300;font-size:44px;line-height:1.1;letter-spacing:-.02em;margin-bottom:16px}}.cp b{{display:block;font-weight:300;font-size:30px;line-height:1.15;letter-spacing:-.02em;margin-bottom:10px}}.cp span,.hd p{{display:block;max-width:52ch;margin-inline:auto;text-wrap:balance}}
+.lt::before,.lt::after{{content:"";position:absolute;left:0;right:0;height:34%;z-index:1;pointer-events:none}}.lt::before{{top:0;background:linear-gradient(var(--sc),transparent)}}.lt::after{{bottom:0;background:linear-gradient(transparent,var(--sc))}}.lt{{color:#fbf5ea;--sc:rgba(38,12,8,.62)}}.dk{{color:#1b0a22}}
+.s:last-of-type{{--sc:rgba(6,22,17,.78)}}footer{{padding:88px 64px 128px}}
+@media(max-width:767px){{body{{font-size:15px}}.in{{padding:67px 20px 32px}}.in h2,.hd h3{{font-size:30px}}.in h2,.hd h3{{margin-bottom:11px}}.cp b{{font-size:20px;margin-bottom:8px}}.s .d{{display:none}}.s .m{{display:block}}footer{{padding:67px 20px 96px}}
+@supports(-webkit-touch-callout:none){{.s .m{{display:none}}.iv{{display:block}}}}}}
+</style></head><body><div style="padding-top:20px"></div>{S}<footer>Στο κινητό κινούνται όλες σε loop, χωρίς scroll. Στο desktop φαίνεται ακίνητο το καρέ της σύνθεσης.</footer></body></html>'''
+open(O+'index.html','w').write(H)
