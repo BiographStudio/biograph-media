@@ -1,0 +1,9 @@
+/* ΓΛΩΣΣΑ ΣΤΟ ΜΕΝΟΥ: το link πάει στην ίδια σελίδα, στην άλλη γλώσσα */
+.lgx{display:none;position:absolute;z-index:99;left:calc(50vw - 72px);top:calc(50% + 150px);width:84px;height:46px;font-size:0;color:transparent;-webkit-tap-highlight-color:transparent}
+@media (min-width:768px){.lgx{left:calc(58vw + 66px);top:calc(50% + 208px);width:92px;height:46px}}
+body.header--menu-open .lgx{display:block}
+body.header--menu-open .header *{pointer-events:none!important}
+body.header--menu-open .header :is(a,button),body.header--menu-open .header :is(a,button) *{pointer-events:auto!important}
+body.header--menu-open .header .header-menu-nav-wrapper .header-menu-nav-item:nth-child(NN),body.header--menu-open .header .header-menu-nav-wrapper .header-menu-nav-item:nth-child(NN) *{pointer-events:none!important}
+body.header--menu-open .header .header-menu-nav-wrapper .header-menu-nav-item a[href="/home"],body.header--menu-open .header .header-menu-nav-wrapper .header-menu-nav-item a[href="/home"] *{pointer-events:none!important}
+body.header--menu-open:has(.lgx:hover) .header .header-menu-nav-wrapper .header-menu-nav-item:nth-child(NN) a{color:#ecebe7!important;-webkit-mask-position:100% 0;mask-position:100% 0}

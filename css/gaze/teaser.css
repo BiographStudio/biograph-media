@@ -19,3 +19,4 @@
 .gzo li:nth-child(2) .bl{animation-delay:-2.3s}.gzo li:nth-child(3) .bl{animation-delay:-5.1s}.gzo li:nth-child(4) .bl{animation-delay:-3.6s}.gzo li:nth-child(5) .bl{animation-delay:-1.2s}.gzo li:nth-child(6) .bl{animation-delay:-6.2s}
 @keyframes gzB{0%,94%,100%{transform:scaleY(1)}96.5%{transform:scaleY(.04)}}
 @media(min-width:768px){.gzo .h>div{width:560px}.gzo .h h2{font-size:84px}.gzo .h p{font-size:19px}.gzo .six h2{font-size:48px}.gzo ul{--ew:min(20vw,38svh);grid-template-columns:repeat(3,var(--ew));gap:26px 44px}.gzo li b{font-size:16px;margin-top:10px}}
+

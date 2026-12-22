@@ -30,7 +30,7 @@ class M:
             for n in range(N):
                 if n==0 or v[n]!=v[n-1]: d[n][k]=v[n]
         o=''.join(f'{at(n):.3f}%{{'+''.join(f'{k}:{x};' for k,x in d[n].items())+'}' for n in range(N) if d[n])
-        return f'@keyframes {name}{{{o}100%{{'+''.join(f'{k}:{v[-1]};' for k,v in s.v.items())+'}}'
+        return f'.{name}{{'+''.join(f'{k}:{v[0]};' for k,v in s.v.items())+f'}}\n@keyframes {name}{{{o}100%{{'+''.join(f'{k}:{v[-1]};' for k,v in s.v.items())+'}}'
 E1='cubic-bezier(.62,.02,.2,1)';E2='cubic-bezier(.22,.7,.2,1)'
 def pic(U,n,c,st,al=''):
     return f'<picture><source media="(min-width:768px)" srcset="{U}d/{n}.webp"><img class="{c}" src="{U}m/{n}.webp" alt="{al}" decoding="sync" style="{st}"></picture>'
@@ -77,10 +77,10 @@ def film(l,U,contact):
     z=N-1;q=on(z)
     fin=f'''<div class="fin" style="--z:{q}"><i class="lid a"></i><i class="lid b"></i><div class="fo"><div class="slw"><i class="slit"></i></div>
 <div class="lk"><div class="mv"><svg class="ol" viewBox="0 0 293.8 436.5" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M146.900 292.800 293.500 436.500V0H.3V436.500z"/></svg><div class="mp"><img src="{U}m/436532-i.webp" alt=""><img src="{U}m/45434-i.webp" alt=""><img src="{U}m/436833-i.webp" alt=""></div></div><i class="wo" role="img" aria-label="BIOGRAPH"></i></div>
-<div class="fx"><h2>{t(("Now, let them look at you.","Τώρα, ας κοιτάξουν εσένα."))}</h2><a class="cta" href="{contact}"><span>{t(("Start a project","Ξεκίνα ένα project"))}</span></a></div></div></div>'''
+<div class="fx"><h2>{t(("Now, let them look at you.","Τώρα, ας κοιτάξουν εσάς."))}</h2><a class="cta" href="{contact}"><span>{t(("Start a project","Ξεκινήστε ένα project"))}</span></a></div></div></div>'''
     X.append(sc(60,z-1,z,fin));H=P+X
     sn=''.join(f'<i class="s" style="top:{n*STEP}svh"></i>' for n in range(N))
-    html=f'<section class="gzf" lang="{l}" style="height:{(N-1)*STEP+100}svh">{sn}<div class="st">{"".join(H)}</div></section>'
+    html=f'<section class="gzf" lang="{l}" style="height:{(N-1)*STEP+100}svh">{sn}<div class="st gzV">{"".join(H)}</div></section>'
     return html,m.css(N,'gzV')
 
 EYES=[(435809,W[0][2]),(435868,W[1][2]),(1,W[2][2]),(435844,W[3][2]),(45434,W[4][2]),(547951,W[5][2])]
@@ -92,6 +92,6 @@ def teaser(l,U,page):
     X.append(sc(5,0,2,disc(1,1)+iris(436833,1)+f'<div class="h" style="opacity:{o}"><div style="opacity:{o}"><h2>AI Productions</h2><p>{t(("Research, images, film, words and websites. Made with AI, directed by Studio Biograph.","Έρευνα, εικόνες, film, κείμενα και websites. Φτιαγμένα με AI, με τη διεύθυνση του Studio Biograph."))}</p></div></div>'
       +text(1,'eye',None,('AI has seen almost every painting. It still takes an eye.','Το AI έχει δει σχεδόν όλους τους πίνακες. Θέλει όμως μάτι.'),('AI opens the options. Direction, taste and the final decision stay with the studio.','Το AI ανοίγει δρόμους. Η κατεύθυνση, το γούστο και η τελική απόφαση μένουν στο studio.'))))
     ey=''.join(f'<li><span class="ey"><span class="op"><span class="bl"><img src="{U}e/{i}.webp" alt="" loading="lazy" decoding="async"></span></span></span><b>{t(k)}</b></li>' for i,k in EYES)
-    X.append(sc(4,1,2,f'<div class="six" style="--z:{z}"><h2>{t(("Six jobs, one eye.","Έξι δουλειές, ένα μάτι."))}</h2><ul>{ey}</ul><a class="cta" href="{page}"><span>{t(("Enter AI Productions","Δες το AI Productions"))}</span></a></div>'))
+    X.append(sc(4,1,2,f'<div class="six" style="--z:{z}"><h2>{t(("Six jobs, one eye.","Έξι δουλειές, ένα μάτι."))}</h2><ul>{ey}</ul><a class="cta" href="{page}"><span>{t(("Enter AI Productions","Δείτε το AI Productions"))}</span></a></div>'))
     sn=''.join(f'<i class="s" style="top:{n*STEP}svh"></i>' for n in range(N))
-    return f'<div id="how" class="gzw"><section class="gzf gzo" lang="{l}" aria-label="AI Productions" style="height:{(N-1)*STEP+100}svh">{sn}<div class="st">{"".join(P+X)}</div></section></div>',m.css(N,'gzO')
+    return f'<div id="how" class="gzw"><section class="gzf gzo" lang="{l}" aria-label="AI Productions" style="height:{(N-1)*STEP+100}svh">{sn}<div class="st gzO">{"".join(P+X)}</div></section></div>',m.css(N,'gzO')
