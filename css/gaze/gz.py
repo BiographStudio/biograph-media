@@ -1,0 +1,97 @@
+# «Το βλέμμα» για το live: κάθε στάση = μία κατάσταση, η κίνηση είναι CSS transitions σε transform/opacity (τα τρέχει η GPU). Χωρίς JS
+import re,json,sys
+sys.path.insert(0,'/root/w/ap')
+from lib import I
+L={'en':0,'el':1}
+STEP=50
+W=[(435809,'wheat',('Research','Έρευνα'),('First, the harvest.','Πρώτα ο θερισμός.'),('The market, the reviews, the competitors. Read in full before the first sketch, checked at the source.','Αγορά, κριτικές, ανταγωνισμός. Διαβάζονται πριν από το πρώτο σχέδιο και ελέγχονται στην πηγή.'),('Pieter Bruegel the Elder',)*2,('The Harvesters',)*2,('1565',)*2),
+(435868,'cards',('Directions','Κατευθύνσεις'),('See every hand. Play one.','Όλα τα χαρτιά στο τραπέζι. Παίζεται ένα.'),('More visual routes early on, while it is still easy to change course.','Περισσότεροι οπτικοί δρόμοι από νωρίς, όσο η αλλαγή πορείας είναι ακόμα εύκολη.'),('Paul Cézanne',)*2,('The Card Players',)*2,('1890–92',)*2),
+(1,'window',('Image & film','Εικόνα & film'),('It was always about the light.','Πάντα ήταν θέμα φωτός.'),('One real shoot goes further: new formats, cleaner frames, stills that move.','Μία πραγματική φωτογράφιση πάει πιο μακριά: νέα κάδρα, καθαρές εικόνες, φωτογραφίες που κινούνται.'),('Studio Biograph',)*2,('An eye, drawn with light','Μάτι, ζωγραφισμένο με φως'),('after Picasso, 1949','εμπνευσμένο από τον Picasso, 1949')),
+(435844,'fork',('Words','Κείμενα'),('Tuned before anyone listens.','Κουρδισμένα πριν ακουστούν.'),('The tone is tested in two languages. The final line is always written by a person.','Ο τόνος δοκιμάζεται σε δύο γλώσσες. Την τελική φράση τη γράφει πάντα άνθρωπος.'),('Caravaggio',)*2,('The Musicians',)*2,('1597',)*2),
+(45434,'wave',('Websites','Websites'),('Moves like water. Stands like Fuji.','Κυλά σαν νερό. Στέκεται σαν το Φούτζι.'),('A working prototype on your phone early on. You decide by touching it.','Ένα πρωτότυπο που λειτουργεί στο κινητό σου από νωρίς. Αποφασίζεις αγγίζοντάς το.'),('Katsushika Hokusai',)*2,('Under the Wave off Kanagawa',)*2,('ca. 1830–32',)*2),
+(547951,'face',('AI search','Αναζήτηση με AI'),('The face they remember.','Το πρόσωπο που θυμούνται.'),('Pages built so that Google and AI assistants can read them. No promised rankings.','Σελίδες δομημένες ώστε να τις διαβάζουν η Google και οι βοηθοί AI. Χωρίς υποσχέσεις κατάταξης.'),('Artist unknown','Άγνωστος ζωγράφος'),('Portrait of the Boy Eutyches','Portrait of the Boy Eutyches'),('AD 100–150','100–150 μ.Χ.'))]
+R=[(435809,'door',('The idea enters first.','Η ιδέα μπαίνει πρώτη.'),('No tool opens before the brief is agreed.','Κανένα εργαλείο δεν ανοίγει πριν συμφωνηθεί το brief.')),
+(435868,'rope',('Please do not touch what is real.','Μην αγγίζετε το αληθινό.'),('Your rooms, dishes, products and people are shown as they are.','Οι χώροι, τα πιάτα, τα προϊόντα και οι άνθρωποί σου δείχνονται όπως είναι.')),
+(1,'label',('Nothing leaves the room.','Τίποτα δεν βγαίνει από την αίθουσα.'),('Confidential material never goes into public tools.','Εμπιστευτικό υλικό δεν μπαίνει ποτέ σε δημόσια εργαλεία.')),
+(435844,'loupe',('Every piece is inspected.','Κάθε έργο περνά από έλεγχο.'),('Facts, licences, type. Refined by hand until nothing looks generated.','Στοιχεία, άδειες, τυπογραφία. Δουλεύεται στο χέρι μέχρι τίποτα να μη δείχνει έτοιμο.')),
+(45434,'label',('The label always says so.','Η ταμπέλα το γράφει πάντα.'),('You are told where AI was used. The studio answers for all of it.','Σου λέμε πού χρησιμοποιήθηκε AI. Για όλα απαντά το studio.'))]
+OPEN=[('eye',('AI has seen almost every painting.','Το AI έχει δει σχεδόν όλους τους πίνακες.'),None),(None,('It has never stood in front of one.','Δεν έχει σταθεί μπροστά σε κανέναν.'),None),(None,('That takes an eye.','Θέλει μάτι.'),('At Studio Biograph AI opens the options. Direction, taste and the final decision stay with the studio.','Στο Studio Biograph το AI ανοίγει δρόμους. Η κατεύθυνση, το γούστο και η τελική απόφαση μένουν στο studio.'))]
+LG=[('zahara2','Zahara',62),('coffee-science','Coffee Science',62),('nikol-pilates','Nikol Pilates',46),('food-style-2','Food & Style',62),('titan-office','Titan Office',42),('aether-development','Aether Development',30)]
+class M:
+    """μεταβλητές κατάστασης: κάθε μεταβλητή γράφεται μόνο στα βήματα που αλλάζει"""
+    def __init__(s): s.v={};s.n=0
+    def var(s,vals):
+        k=f'--v{s.n}';s.n+=1;s.v[k]=vals;return f'var({k})'
+    def css(s,N,name):
+        at=lambda n:0 if n==0 else (n-.6)/(N-1)*100
+        d=[{} for _ in range(N)]
+        for k,v in s.v.items():
+            assert len(v)==N,(k,len(v),N)
+            for n in range(N):
+                if n==0 or v[n]!=v[n-1]: d[n][k]=v[n]
+        o=''.join(f'{at(n):.3f}%{{'+''.join(f'{k}:{x};' for k,x in d[n].items())+'}' for n in range(N) if d[n])
+        return f'@keyframes {name}{{{o}100%{{'+''.join(f'{k}:{v[-1]};' for k,v in s.v.items())+'}}'
+E1='cubic-bezier(.62,.02,.2,1)';E2='cubic-bezier(.22,.7,.2,1)'
+def pic(U,n,c,st,al=''):
+    return f'<picture><source media="(min-width:768px)" srcset="{U}d/{n}.webp"><img class="{c}" src="{U}m/{n}.webp" alt="{al}" decoding="sync" style="{st}"></picture>'
+def kit(l,U,N):
+    # ΚΑΝΟΝΑΣ: ποτέ var() μέσα σε transition/animation (ο Chrome τα ακυρώνει όταν η μεταβλητή έρχεται από keyframes).
+    # «έρχεται αργά, φεύγει αμέσως» = δύο στρώματα opacity: το έξω .3s χωρίς καθυστέρηση, το μέσα με καθυστέρηση
+    t=lambda p:p[L[l]];m=M();V=m.var
+    P=[];X=[]
+    st=lambda f:[f(n) for n in range(N)]
+    on=lambda a,b=None:V(st(lambda n:1 if a<=n<=(b or a) else 0))
+    vis=lambda a,b:V(st(lambda n:'visible' if a<=n<=b else 'hidden'))
+    def sc(z,a,b,inner,c=''): return f'<div class="sc {c}" style="z-index:{z};visibility:{vis(a,b)}">{inner}</div>'
+    def painting(i,sp,z):
+        # πύλη: μπαίνει στη θέση της μόνο όταν η προηγούμενη ίριδα έχει καλύψει την οθόνη, και φεύγει αμέσως στην επιστροφή
+        g=V(st(lambda n:0 if n>=sp-1 else 1));s=V(st(lambda n:1.3 if n<sp else 1 if n==sp else 1.22))
+        P.append(sc(z,sp-2,sp+1,f'<div class="g" style="transform:translateX(calc({g}*2000%))">'+pic(U,f'{i}-p','p',f'transform:scale({s})')+'</div>'))
+    def iris(i,a,b=None,fly=True,ent=True):
+        b=b or a
+        o=V(st(lambda n:1 if a<=n<=b or (n>b and fly) else 0));s=V(st(lambda n:(1.9 if ent else 1.18) if n<a else 1 if n<=b else 3.7 if fly else 1));r=V(st(lambda n:-64 if n<a else (n-a)*24 if n<=b else (b-a)*24+34))
+        return pic(U,f'{i}-i','i',f'opacity:{o};transform:rotate(calc({r}*1deg)) scale({s})')
+    def disc(a,b):
+        o=V(st(lambda n:1 if n<=b else 0));s=V(st(lambda n:0 if n<a else 1));return f'<i class="k" style="opacity:{o};transform:scale({s})"></i>'
+    def text(a,ic,k,h,p=None,c='',tag='h2'):
+        o=on(a);y=V(st(lambda n:14 if n<a else 0 if n==a else -10))
+        return f'<div class="t {c}" style="opacity:{o}"><div style="opacity:{o};transform:translateY(calc({y}*1px))">'+(I[ic] if ic else '')+(f'<small>{t(k)}</small>' if k else '')+f'<{tag}>{t(h)}</{tag}>'+(f'<p>{t(p)}</p>' if p else '')+'</div></div>'
+    def label(a,who,wt,yr):
+        o=on(a);return f'<div class="lb" style="opacity:{o}"><p class="lab" style="opacity:{o}"><b>{who}</b><i>{wt}</i>, {yr}</p></div>'
+    return t,m,V,st,on,vis,sc,painting,iris,disc,text,label,P,X
+def film(l,U,contact):
+    N=4+12+5+1+1;t,m,V,st,on,vis,sc,painting,iris,disc,text,label,P,X=kit(l,U,N)
+    # 0-3: μέσα στο μάτι του Van Gogh
+    s=V(st(lambda n:1 if n==0 else 5));tx=V(st(lambda n:0 if n==0 else 1));ho=on(0)
+    P.append(sc(1,0,3,pic(U,'436532-p','p vg',f'transform:translate(calc({tx}*var(--ex)),calc({tx}*var(--ey))) scale({s})')))
+    X.append(sc(30,0,4,disc(1,3)+iris(436532,1,1,False)+iris(547951,2,2,False)+iris(436833,3,3)+''.join(text(1+j,ic,None,a,p,'big' if j==2 else '') for j,(ic,a,p) in enumerate(OPEN))+f'<header class="h" style="opacity:{ho}"><div style="opacity:{ho}"><h1>AI Productions</h1><p class="lab"><b>Vincent van Gogh</b><i>Self-Portrait with a Straw Hat</i>, 1887</p></div></header>','late'))
+    for j,(i,ic,k,a,p,who,wt,yr) in enumerate(W):
+        sp=4+2*j;painting(i,sp,2+j)
+        X.append(sc(29-j,sp,sp+2,disc(sp+1,sp+1)+iris(i,sp+1)+text(sp+1,ic,k,a,p)+label(sp,t(who),t(wt),t(yr))))
+    b=16
+    # οι κανόνες: μία ίδια κόρη, αλλάζει το μάτι γύρω της. Η πύλη κρύβει τη σκηνή μέχρι να καλύψει η προηγούμενη ίριδα
+    g=V(st(lambda n:0 if n>=b-1 else 1));lo=on(b+5)
+    P.append(sc(10,b-1,b+6,f'<div class="g" style="transform:translateX(calc({g}*2000%))"><i class="bk"></i><i class="k" style="opacity:1"></i>'+''.join(iris(i,b+j if j else b-1,b+j+(1 if j==4 else 0),False,False) for j,(i,*_) in enumerate(R))+'</div>'))
+    X.append(sc(20,b-1,b+6,''.join(text(b+j,ic,('House rules','Κανόνες της αίθουσας'),a,p) for j,(_,ic,a,p) in enumerate(R))
+      +f'<div class="t lg" style="opacity:{lo}"><div style="opacity:{lo}"><small>{t(("In the collection","Στη συλλογή"))}</small><div class="ls">'+''.join(f'<img src="{U}{f}.svg" alt="{a}" style="width:{w}%;animation-delay:{-1.8*(6-j)}s">' for j,(f,a,w) in enumerate(LG))+'</div></div></div>'))
+    z=N-1;q=on(z)
+    fin=f'''<div class="fin" style="--z:{q}"><i class="lid a"></i><i class="lid b"></i><div class="fo"><div class="slw"><i class="slit"></i></div>
+<div class="lk"><div class="mv"><svg class="ol" viewBox="0 0 293.8 436.5" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M146.900 292.800 293.500 436.500V0H.3V436.500z"/></svg><div class="mp"><img src="{U}m/436532-i.webp" alt=""><img src="{U}m/45434-i.webp" alt=""><img src="{U}m/436833-i.webp" alt=""></div></div><i class="wo" role="img" aria-label="BIOGRAPH"></i></div>
+<div class="fx"><h2>{t(("Now, let them look at you.","Τώρα, ας κοιτάξουν εσένα."))}</h2><a class="cta" href="{contact}"><span>{t(("Start a project","Ξεκίνα ένα project"))}</span></a></div></div></div>'''
+    X.append(sc(60,z-1,z,fin));H=P+X
+    sn=''.join(f'<i class="s" style="top:{n*STEP}svh"></i>' for n in range(N))
+    html=f'<section class="gzf" lang="{l}" style="height:{(N-1)*STEP+100}svh">{sn}<div class="st">{"".join(H)}</div></section>'
+    return html,m.css(N,'gzV')
+
+EYES=[(435809,W[0][2]),(435868,W[1][2]),(1,W[2][2]),(435844,W[3][2]),(45434,W[4][2]),(547951,W[5][2])]
+def teaser(l,U,page):
+    """τα 2 sections των Capabilities: ο ήλιος του Kuindzhi γίνεται κόρη, περνάμε μέσα της και ανοίγουν έξι μάτια"""
+    N=3;t,m,V,st,on,vis,sc,painting,iris,disc,text,label,P,X=kit(l,U,N);o=on(0);z=on(2);g=V([1,0,0]);s=V([1,1.5,1.5])
+    P.append(sc(1,0,1,pic(U,'436833-p','p',f'transform:scale({s})')))
+    P.append(sc(2,1,2,f'<div class="g" style="transform:translateX(calc({g}*2000%))"><i class="bk"></i></div>'))
+    X.append(sc(5,0,2,disc(1,1)+iris(436833,1)+f'<div class="h" style="opacity:{o}"><div style="opacity:{o}"><h2>AI Productions</h2><p>{t(("Research, images, film, words and websites. Made with AI, directed by Studio Biograph.","Έρευνα, εικόνες, film, κείμενα και websites. Φτιαγμένα με AI, με τη διεύθυνση του Studio Biograph."))}</p></div></div>'
+      +text(1,'eye',None,('AI has seen almost every painting. It still takes an eye.','Το AI έχει δει σχεδόν όλους τους πίνακες. Θέλει όμως μάτι.'),('AI opens the options. Direction, taste and the final decision stay with the studio.','Το AI ανοίγει δρόμους. Η κατεύθυνση, το γούστο και η τελική απόφαση μένουν στο studio.'))))
+    ey=''.join(f'<li><span class="ey"><span class="op"><span class="bl"><img src="{U}e/{i}.webp" alt="" loading="lazy" decoding="async"></span></span></span><b>{t(k)}</b></li>' for i,k in EYES)
+    X.append(sc(4,1,2,f'<div class="six" style="--z:{z}"><h2>{t(("Six jobs, one eye.","Έξι δουλειές, ένα μάτι."))}</h2><ul>{ey}</ul><a class="cta" href="{page}"><span>{t(("Enter AI Productions","Δες το AI Productions"))}</span></a></div>'))
+    sn=''.join(f'<i class="s" style="top:{n*STEP}svh"></i>' for n in range(N))
+    return f'<div id="how" class="gzw"><section class="gzf gzo" lang="{l}" aria-label="AI Productions" style="height:{(N-1)*STEP+100}svh">{sn}<div class="st">{"".join(P+X)}</div></section></div>',m.css(N,'gzO')
