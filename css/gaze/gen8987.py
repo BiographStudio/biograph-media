@@ -14,7 +14,7 @@ for i in map(int,sys.argv[2:]):
     im=frame(i,0,0,0,0) if i!=1 else load(1)
     if i==547951: im=(im*.92).astype('u1')
     sv(f'{i}-p',im,80)
-    d=int(np.hypot(W,H))+8;J.grid(d,d);J._c.clear()
+    d=int(np.hypot(W,H)*float(os.environ.get("EX",1)))+8;J.grid(d,d);J._c.clear()
     r=frame(i,0,1.,0,0,sat=1.15 if i!=1 else 1);h=RP*(1+.018*look(N1,TH_:=J.TH)+.012*look(N2,TH_));a=np.clip((J.R-h)/(3*S0)+.4,0,1)
     r=np.dstack([r,(a*255).astype('u1')]);r=cv2.resize(r,(IS,IS),interpolation=cv2.INTER_AREA);sv(f'{i}-i',r,74);J.grid(W,H)
     print(i,[os.path.getsize(f'{out}/{i}-{k}.webp')//1000 for k in 'pi'],flush=True)
