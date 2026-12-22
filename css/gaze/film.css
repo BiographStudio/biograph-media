@@ -28,19 +28,17 @@ html:has(.gzf){scroll-snap-type:y mandatory!important;background:#000!important}
 .gzf .h{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding-bottom:calc(104px + var(--x));background:linear-gradient(transparent 52%,rgba(0,0,0,.6) 78%,rgba(0,0,0,.78))}
 .gzf .h .lab{background:none;padding-top:0}
 /* χρόνοι: σταθεροί, ίδιοι μπρος και πίσω */
-.gzf .sc{transition:visibility 1.5s linear;pointer-events:none}
-/* εκτός iPhone: όλα έτοιμα από την αρχή, ώστε καμία στάση να μην περιμένει εικόνα */
-@supports not (-webkit-touch-callout:none){.gzf .sc{visibility:visible!important}}
+.gzf .sc{pointer-events:none;display:var(--m)}
+/* κινητό: στη μνήμη μόνο η σκηνή που φαίνεται και οι δύο διπλανές της. Desktop: όλα έτοιμα από την αρχή */
+@media(min-width:768px){.gzf .sc{display:block}}
 .gzf .sc .cta{transition:visibility .9s linear}
 .gzf .g,.gzf .g2{position:absolute;inset:0}.gzf .g{transition:opacity .01s linear}.gzf .g2{transition:opacity .01s linear 1.12s}
 .gzf .p{transition:transform 1.9s cubic-bezier(.22,.7,.2,1)}
 .gzf .vg{transition:transform 1.9s cubic-bezier(.6,0,.25,1)}
 .gzf .i{transition:transform 1.45s cubic-bezier(.62,.02,.2,1),opacity .85s linear}
 .gzf .k{transition:transform .85s cubic-bezier(.6,.02,.2,1) .06s,opacity .6s ease .1s}
-.gzf .late .i{transition-delay:.45s}.gzf .late .k{transition-delay:.4s,.1s}
 .gzf .t,.gzf .lb,.gzf .h{transition:opacity .3s linear}
 .gzf .t>div{display:flex;flex-direction:column;align-items:center;transition:opacity .5s ease .5s,transform .9s cubic-bezier(.22,.7,.2,1) .45s}
-.gzf .late .t>div{transition-delay:.72s,.68s}
 .gzf .lb>p,.gzf .h>div{transition:opacity .7s ease .8s}
 .gzf .lb{position:absolute;inset:0}
 .gzf .lg .ls{position:relative;flex:none;width:260px;height:109px}
@@ -70,6 +68,17 @@ html:has(.gzf){scroll-snap-type:y mandatory!important;background:#000!important}
 .gzf .ey use[class^=h]{stroke-dasharray:.0005 3;stroke-dashoffset:calc(var(--z)*-1);opacity:calc(1 - var(--z));transition:stroke-dashoffset 2.6s cubic-bezier(.42,.06,.5,.96) .25s,opacity .3s linear 2.7s}
 .gzf .ey .h1{stroke:#fff;stroke-width:17}.gzf .ey .h2{stroke:rgba(255,236,205,0.34);stroke-width:25}.gzf .ey .h3{stroke:rgba(255,236,205,0.17);stroke-width:36}.gzf .ey .h4{stroke:rgba(255,236,205,0.1);stroke-width:50}.gzf .ey .h5{stroke:rgba(255,236,205,0.06);stroke-width:70}.gzf .ey .h6{stroke:rgba(255,236,205,0.04);stroke-width:98}.gzf .ey .h7{stroke:rgba(255,236,205,0.025);stroke-width:136}
 .gzf .dr .i{transition-delay:4.5s}.gzf .dr .k{transition-delay:4.55s}.gzf .dr .t>div{transition-delay:4.95s,4.9s}.gzf .dr .lb>p{transition-delay:4.4s}
+/* μέσα στο μάτι του Van Gogh: μία συνεχόμενη βουτιά. Ο πίνακας, η κόρη και η ίριδα μεγαλώνουν γύρω από το ίδιο σημείο, σαν κάμερα που πλησιάζει */
+.gzf .vz{position:absolute;inset:0;--dx:calc(var(--cp)*var(--vx,55));--dy:calc(var(--cp)*var(--vy,-203));transform:translate(calc(var(--z)*-1*var(--dx)),calc(var(--z)*(var(--dy)*-1 - var(--x)/2)));transition:transform 1.9s cubic-bezier(.5,0,.2,1);will-change:transform}
+.gzf .va{position:absolute;inset:0;transform-origin:calc(50% + var(--dx)) calc(50% + var(--dy));transform:scale(calc(1 + var(--z)*23));transition:transform 2.6s cubic-bezier(.8,0,.4,1);will-change:transform}
+.gzf .va .p{transition:none}
+.gzf .ve{position:absolute;max-width:none;width:calc(var(--cp)*270);height:calc(var(--cp)*480);left:calc(50% + var(--dx) - var(--cp)*135);top:calc(50% + var(--dy) - var(--cp)*240);opacity:var(--z);transition:opacity .5s linear .55s}
+.gzf .vz .ko,.gzf .vz .io{transform-origin:calc(50% + var(--dx)) calc(50% + var(--dy))}
+.gzf .vz .k,.gzf .vz .br{left:calc(50% + var(--dx));top:calc(50% + var(--dy))}
+.gzf .vz .k{opacity:var(--z);transform:scale(calc(.0107 + var(--z)*1.0393));transition:transform 2.6s cubic-bezier(.9,0,.4,1),opacity .35s linear .5s}
+.gzf .vz .i{opacity:var(--z);transform:rotate(calc((1 - var(--z))*-26deg)) scale(calc(.5 + var(--z)*.5));transition:transform 1.25s cubic-bezier(.3,.3,.2,1) 1.45s,opacity .75s linear 1.5s}
+@supports(transition-timing-function:linear(0,1)){.gzf .va{transition-timing-function:linear(0.0000,0.0002,0.0007,0.0016,0.0031,0.0052,0.0080,0.0115,0.0160,0.0217,0.0286,0.0371,0.0474,0.0599,0.0750,0.0930,0.1144,0.1398,0.1695,0.2041,0.2438,0.2890,0.3395,0.3953,0.4556,0.5195,0.5859,0.6529,0.7188,0.7814,0.8387,0.8888,0.9302,0.9621,0.9839,0.9962,1.0000)}.gzf .vz .k{transition-timing-function:linear(0.0000,0.0001,0.0002,0.0006,0.0011,0.0018,0.0028,0.0042,0.0059,0.0082,0.0111,0.0148,0.0196,0.0257,0.0335,0.0434,0.0560,0.0718,0.0917,0.1165,0.1469,0.1837,0.2276,0.2792,0.3383,0.4045,0.4768,0.5534,0.6319,0.7094,0.7826,0.8484,0.9040,0.9474,0.9777,0.9948,1.0000),linear}}
+.gzf .late .t>div{transition-delay:2.25s,2.2s}
 /* φινάλε: το μάτι κλείνει, από τη σχισμή μένει μία γραμμή φωτός, σχεδιάζει το σήμα, το σήμα γεμίζει με τους πίνακες και γίνεται το logo */
 .gzf .fin{--mw:min(300px,72vw);--on:var(--z)}
 .gzf .lid{position:absolute;left:-30%;right:-30%;height:78%;background:#000;will-change:transform;transition:transform .65s cubic-bezier(.6,0,.3,1)}
@@ -103,3 +112,5 @@ html:has(.gzf){scroll-snap-type:y mandatory!important;background:#000!important}
 .gzf .ey .wm{display:none}.gzf .ey .wd{display:block}
 .gzf{--c:max(100vw/2400,100svh/1350);--cp:var(--c);--ex:var(--exd);--ey:var(--eyd);--sq:calc(var(--c)*2762);--pu:calc(var(--c)*1046)}
 .gzf h1{font-size:84px}.gzf h2{font-size:clamp(24px,calc(var(--c)*58),40px)}.gzf .t{width:min(440px,calc(var(--c)*780));margin-left:calc(min(440px,var(--c)*780)/-2)}.gzf .t p{font-size:17px}.gzf .ic{width:42px;height:42px}.gzf .lab{font-size:14px}.gzf .fin{--mw:min(380px,42svh)}.gzf .fx h2{font-size:34px}}
+@media(max-width:767px){.gzf .p{object-fit:fill;inset:auto;--w:max(100vw,56.25lvh);width:var(--w);height:calc(var(--w)*1.77778);left:calc((100vw - var(--w))/2);top:calc((100lvh - var(--w)*1.77778)/2)}.gzf .ey .p{top:0}}
+@media(min-width:768px){.gzf .vz{--vx:85;--vy:-77}.gzf .ve{width:calc(var(--cp)*600);height:calc(var(--cp)*337.5);left:calc(50% + var(--dx) - var(--cp)*300);top:calc(50% + var(--dy) - var(--cp)*168.75)}}
