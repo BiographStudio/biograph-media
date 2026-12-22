@@ -3,7 +3,7 @@ html:has(.gzf){scroll-snap-type:y mandatory!important;background:#000!important}
 .gzf{position:relative;background:#000;color:#F7F6F3;view-timeline:--gz block;font-family:"Inter Tight",sans-serif;font-weight:300;-webkit-font-smoothing:antialiased;--c:max(100vw/1080,100svh/1920);--ex:calc(var(--c)*-285);--ey:calc(var(--c)*1000);--sq:calc(var(--c)*2211);--pu:calc(var(--c)*984)}
 .gzf *{box-sizing:border-box}
 .gzf .s{position:absolute;left:0;width:1px;height:100svh;pointer-events:none;scroll-snap-align:start;scroll-snap-stop:always}
-.gzf .st{position:sticky;top:0;height:100svh;overflow:hidden;background:#000;contain:strict;animation:gzV 1ms step-end both;animation-timeline:--gz;animation-range:contain 0% contain 100%}
+.gzf .st{position:sticky;top:0;height:100svh;overflow:hidden;background:#000;contain:strict;animation:gzV 1ms step-end both;animation-timeline:--gz;animation-range:contain -1% contain 101%}
 .gzf .sc,.gzf .p,.gzf .bk,.gzf .h,.gzf .fin{position:absolute;inset:0}
 .gzf .p{width:100%;height:100%;object-fit:cover;max-width:none;will-change:transform,opacity;backface-visibility:hidden}
 .gzf .i,.gzf .k{position:absolute;left:50%;top:50%;max-width:none;will-change:transform,opacity;backface-visibility:hidden}
@@ -23,6 +23,9 @@ html:has(.gzf){scroll-snap-type:y mandatory!important;background:#000!important}
 .gzf .h .lab{background:none;padding-top:0}
 /* χρόνοι: σταθεροί, ίδιοι μπρος και πίσω */
 .gzf .sc{transition:visibility 1.5s linear;pointer-events:none}
+/* εκτός iPhone: όλα έτοιμα από την αρχή, ώστε καμία στάση να μην περιμένει εικόνα */
+@supports not (-webkit-touch-callout:none){.gzf .sc{visibility:visible!important}}
+.gzf .sc .cta{transition:visibility .9s linear}
 .gzf .g,.gzf .g2{position:absolute;inset:0}.gzf .g{transition:opacity .01s linear}.gzf .g2{transition:opacity .01s linear 1.12s}
 .gzf .p{transition:transform 1.9s cubic-bezier(.22,.7,.2,1)}
 .gzf .vg{transition:transform 1.9s cubic-bezier(.6,0,.25,1)}
