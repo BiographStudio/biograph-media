@@ -17,8 +17,8 @@ def page(l):
 SVGE='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="gzE" clipPathUnits="objectBoundingBox"><path d="M0 .53C.2 .12 .36 0 .53 0 .72 0 .86 .16 1 .5 .84 .88 .68 1 .49 1 .3 1 .15 .86 0 .53z"/></clipPath></svg>'
 def cap(l,pg=None):
     h,k=teaser(l,U,pg or ('/ai-productions' if l=='en' else '/el-ai-productions'))
-    c=open('film.css').read();c=c[:c.index('/* φινάλε')]+c[c.index('.gzf .cta,'):];c=c.replace('html:has(.gzf){scroll-snap-type:y mandatory!important;background:#000!important}\n','')
-    return '<style>'+c+open('teaser.css').read()+k+'</style>\n'+SVGE+h
+    c=open('film.css').read();c=c[:c.index('/* φινάλε')]+c[c.index('/* CTA:'):];c=c.replace('html:has(.gzf){scroll-snap-type:y mandatory!important;background:#000!important}\n','')
+    return '<style>'+c+open('teaser.css').read()+k+'</style>\n'+h
 if __name__=='__main__':
     for l in('en','el'):
         b=page(l);open(f'film-{l}.html','w').write(b)

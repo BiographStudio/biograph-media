@@ -3,7 +3,7 @@ import re,json,sys
 sys.path.insert(0,'/root/w/ap')
 from lib import I
 L={'en':0,'el':1}
-STEP=50
+STEP=40
 W=[(435809,'wheat',('Research','Έρευνα'),('First, the harvest.','Πρώτα ο θερισμός.'),('The market, the reviews, the competitors. Read in full before the first sketch, checked at the source.','Αγορά, κριτικές, ανταγωνισμός. Διαβάζονται πριν από το πρώτο σχέδιο και ελέγχονται στην πηγή.'),('Pieter Bruegel the Elder',)*2,('The Harvesters',)*2,('1565',)*2),
 (435868,'cards',('Directions','Κατευθύνσεις'),('See every hand. Play one.','Όλα τα χαρτιά στο τραπέζι. Παίζεται ένα.'),('More visual routes early on, while it is still easy to change course.','Περισσότεροι οπτικοί δρόμοι από νωρίς, όσο η αλλαγή πορείας είναι ακόμα εύκολη.'),('Paul Cézanne',)*2,('The Card Players',)*2,('1890–92',)*2),
 (1,'window',('Image & film','Εικόνα & film'),('It was always about the light.','Πάντα ήταν θέμα φωτός.'),('One real shoot goes further: new formats, cleaner frames, stills that move.','Μία πραγματική φωτογράφιση πάει πιο μακριά: νέα κάδρα, καθαρές εικόνες, φωτογραφίες που κινούνται.'),('Studio Biograph',)*2,('An eye','Μάτι'),('inspired by Picasso painting with light, 1949','εμπνευσμένο από τον Picasso που ζωγραφίζει με φως, 1949')),
@@ -77,21 +77,35 @@ def film(l,U,contact):
     z=N-1;q=on(z)
     fin=f'''<div class="fin" style="--z:{q}"><i class="lid a"></i><i class="lid b"></i><div class="fo"><div class="slw"><i class="slit"></i></div>
 <div class="lk"><div class="mv"><svg class="ol" viewBox="0 0 293.8 436.5" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M146.900 292.800 293.500 436.500V0H.3V436.500z"/></svg><div class="mp"><img src="{U}k/436532.webp" alt=""><img src="{U}k/45434.webp" alt=""><img src="{U}k/436833.webp" alt=""></div></div><i class="wo" role="img" aria-label="BIOGRAPH"></i></div>
-<div class="fx"><h2>{t(("Now, let them look at you.","Τώρα, ας κοιτάξουν εσάς."))}</h2><a class="cta" style="visibility:{vis(z,z)}" href="{contact}"><span>{t(("Start a project","Ξεκινήστε ένα project"))}</span></a></div></div></div>'''
+<div class="fx"><h2>{t(("Now, let them look at you.","Τώρα, ας κοιτάξουν εσάς."))}</h2><a class="cta" style="visibility:{vis(z,z)}" href="{contact}"><span>{t(("Start a project","Ξεκινήστε ένα project"))}</span><span aria-hidden="true">{t(("Start a project","Ξεκινήστε ένα project"))}</span></a></div></div></div>'''
     X.append(sc(60,z-1,z,fin));H=P+X
     sn=''.join(f'<i class="s" style="top:{n*STEP}svh"></i>' for n in range(N))
-    html=f'<section class="gzf" lang="{l}" style="height:{(N-1)*STEP+100}svh">{sn}<div class="st gzV">{"".join(H)}</div></section>'
+    html=f'<section class="gzf" lang="{l}" style="height:calc({(N-1)*STEP}svh + 100lvh);--T:{(N-1)*STEP}svh">{sn}<div class="st gzV">{"".join(H)}</div></section>'
     return html,m.css(N,'gzV')
 
-EYES=[(435809,W[0][2]),(435868,W[1][2]),(1,W[2][2]),(435844,W[3][2]),(45434,W[4][2]),(547951,W[5][2])]
+# έξι εικονίδια, μία γραφή: λεπτή γραμμή φωτός που σχεδιάζεται (viewBox 64)
+IC=[(('Creative direction','Creative direction'),['M32 6A26 26 0 1 1 31.9 6','M42 22 36 36 22 42 28 28Z','M32 6V11M32 53V58M6 32H11M53 32H58']),
+(('Website design','Σχεδιασμός websites'),['M10 12H54Q58 12 58 16V48Q58 52 54 52H10Q6 52 6 48V16Q6 12 10 12Z','M6 22H58','M35 32 51 38 44 40.5 41.5 47Z','M13 32H27M13 39H22']),
+(('Visuals & film','Εικόνα & film'),['M32 6A26 26 0 1 1 31.9 6','M42.5 32.0 27.7 57.6M37.2 41.1 7.6 41.1M26.8 41.1 11.9 15.5M21.5 32.0 36.3 6.4M26.7 22.9 56.4 22.9M37.2 22.9 52.1 48.5']),
+(('Logos & branding','Λογότυπα & branding'),['M32 40.700 46 54.400V13H18V54.400Z','M4 13H60M4 54.400H60M18 5V60M46 5V60']),
+(('Words','Κείμενα'),['M32 6 45 32 37 46H27L19 32Z','M32 6V30','M32 30A3.500 3.500 0 1 1 31.900 30','M25 52H39','M14 59H50']),
+(('AI search','Αναζήτηση με AI'),['M27 7A20 20 0 1 1 26.900 7','M41.500 41.500 58 58','M27 16Q28.500 25.500 38 27 28.500 28.500 27 38 25.500 28.500 16 27 25.500 25.500 27 16Z'])]
+def lines(l,f,w,h):
+    d=json.load(open(f'/root/w/art/light/{f}.png.json'));n=[len(x) for x in d];T=sum(n)**1.0;o='';a=0
+    for q in d:
+        k=len(q)/T;g=2 if len(q)>100 else 1;p=q[::g]+([q[-1]] if (len(q)-1)%g else []);D='M'+' '.join(f'{round(x*w)} {round(y*h)}' for x,y in p)
+        o+=f'<path pathLength="1" d="{D}" style="transition-duration:{max(.28,k*2.4):.2f}s;transition-delay:{.35+a*1.5:.2f}s"/>';a+=k
+    return f'<svg class="ln {f}" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{o}</svg>'
 def teaser(l,U,page):
-    """τα 2 sections των Capabilities: ο ήλιος του Kuindzhi γίνεται κόρη, περνάμε μέσα της και ανοίγουν έξι μάτια"""
-    N=3;t,m,V,st,on,vis,sc,painting,iris,disc,text,label,P,X=kit(l,U,N);o=on(0);z=on(2);g=V([0,1,1]);s=V([1,1.5,1.5])
-    P.append(sc(1,0,1,pic(U,'436833-p','p',f'transform:scale({s})')))
-    P.append(sc(2,1,2,f'<div class="g" style="opacity:{g}"><div class="g2" style="opacity:{g}"><i class="bk"></i></div></div>'))
-    X.append(sc(5,0,2,disc(1,1)+iris(436833,1)+f'<div class="h" style="opacity:{o}"><div style="opacity:{o}"><h2>AI Productions</h2><p>{t(("Research, images, film, words and websites. Made with AI, directed by Studio Biograph.","Έρευνα, εικόνες, film, κείμενα και websites. Φτιαγμένα με AI, με τη διεύθυνση του Studio Biograph."))}</p></div></div>'
-      +text(1,'eye',None,('AI has seen almost every painting. It still takes an eye.','Το AI έχει δει σχεδόν όλους τους πίνακες. Θέλει όμως μάτι.'),('AI opens the options. Direction, taste and the final decision stay with the studio.','Το AI ανοίγει δρόμους. Η κατεύθυνση, το γούστο και η τελική απόφαση μένουν στο studio.'))))
-    ey=''.join(f'<li><span class="ey"><span class="op"><span class="bl"><img src="{U}e/{i}.webp" alt="" loading="lazy" decoding="async"></span></span></span><b>{t(k)}</b></li>' for i,k in EYES)
-    X.append(sc(4,1,2,f'<div class="six" style="--z:{z}"><h2>{t(("Six jobs, one eye.","Έξι δουλειές, ένα μάτι."))}</h2><ul>{ey}</ul><a class="cta" style="visibility:{vis(2,2)}" href="{page}"><span>{t(("Enter AI Productions","Δείτε το AI Productions"))}</span></a></div>'))
+    """τα 2 sections των Capabilities: ζωγραφική με φως. Το μάτι σβήνει, η ίδια γραμμή σχεδιάζει ένα website, μετά έξι εικονίδια στον ίδιο τοίχο"""
+    N=3;t=lambda p:p[L[l]];m=M();V=m.var;a=V([1,0,0]);b=V([0,1,0]);c=V([0,0,1])
+    pc=lambda n,k,alt='':f'<picture><source media="(min-width:768px)" srcset="{U}d/{n}.webp"><img class="p {k}" src="{U}m/{n}.webp" alt="{alt}" decoding="async"></picture>'
+    tx=lambda z,h,p:f'<div class="h" style="opacity:{z}"><div style="opacity:{z}"><h2>{t(h)}</h2><p>{t(p)}</p></div></div>'
+    ic=''.join(f'<li><svg viewBox="0 0 64 64" aria-hidden="true">'+''.join(f'<path pathLength="1" d="{d}" style="transition-delay:{.45+.13*j+.22*q:.2f}s"/>' for q,d in enumerate(D))+f'</svg><b>{t(k)}</b></li>' for j,(k,D) in enumerate(IC))
+    H=pc('room','')+f'<div class="wb" style="opacity:{b};--z:{b}">'+lines(l,'wm',1080,1920)+lines(l,'wd',2000,1125)+pc('web','lit',t(('A website drawn with light','Ένα website ζωγραφισμένο με φως')))+'</div>'
+    H+=f'<div class="ea" style="opacity:{a}">'+pc('eye','',t(('An eye drawn with light','Ένα μάτι ζωγραφισμένο με φως')))+'</div>'
+    H+=tx(a,('AI Productions',)*2,('Creative direction, website design, visuals & logos. AI opens the options, Studio Biograph directs.','Creative direction, σχεδιασμός websites, visuals & λογότυπα. Το AI ανοίγει δρόμους, το Studio Biograph έχει τη διεύθυνση.'))
+    H+=tx(b,('A website starts with one line.','Ένα website ξεκινά με μία γραμμή.'),('AI can draw endless versions. Choosing the right one for your brand, and building it properly, is the work of the studio.','Το AI σχεδιάζει αμέτρητες εκδοχές. Ποια ταιριάζει στο brand σας και πώς θα χτιστεί σωστά, είναι δουλειά του studio.'))
+    H+=f'<div class="six" style="opacity:{c};--z:{c}"><h2>{t(("Six crafts, one\u00a0direction.","Έξι τέχνες, μία\u00a0κατεύθυνση."))}</h2><ul>{ic}</ul><a class="cta" style="visibility:{V(["hidden","hidden","visible"])}" href="{page}"><span>{t(("Enter AI Productions","Δείτε το AI Productions"))}</span><span aria-hidden="true">{t(("Enter AI Productions","Δείτε το AI Productions"))}</span></a></div>'
     sn=''.join(f'<i class="s" style="top:{n*STEP}svh"></i>' for n in range(N))
-    return f'<div id="how" class="gzw"><section class="gzf gzo" lang="{l}" aria-label="AI Productions" style="height:{(N-1)*STEP+100}svh">{sn}<div class="st gzO">{"".join(P+X)}</div></section></div>',m.css(N,'gzO')
+    return f'<div id="how" class="gzw"><section class="gzf gzo" lang="{l}" aria-label="AI Productions" style="height:calc({(N-1)*STEP}svh + 100lvh)">{sn}<div class="st gzO">{H}</div></section></div>',m.css(N,'gzO').replace('animation','animation')
