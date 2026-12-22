@@ -49,7 +49,7 @@ def kit(l,U,N):
         P.append(sc(z,sp-2,sp+2,f'<div class="g" style="opacity:{g}"><div class="g2" style="opacity:{g}">'+pic(U,f'{i}-p','p',f'transform:scale({s})')+'</div></div>'))
     def iris(i,a,b=None,fly=True,ent=True):
         b=b or a
-        o=V(st(lambda n:1 if a<=n<=b or (n>b and fly) else .004 if n<a else 0));s=V(st(lambda n:(1.9 if ent else 1.18) if n<a else 1 if n<=b else 3.7 if fly else 1));r=V(st(lambda n:-64 if n<a else (n-a)*24 if n<=b else (b-a)*24+34))
+        o=V(st(lambda n:1 if a<=n<=b or (n>b and fly) else .004 if n<a else 0));s=V(st(lambda n:(1 if n<a-1 else 1.42 if a==1 else 1.9 if ent else 1) if n<a else 1 if n<=b else 3.7 if fly else 1));r=V(st(lambda n:-64 if n<a else (n-a)*24 if n<=b else (b-a)*24+34))
         return pic(U,f'{i}-i','i',f'opacity:{o};transform:rotate(calc({r}*1deg)) scale({s})')
     def disc(a,b):
         o=V(st(lambda n:1 if n<=b else 0));s=V(st(lambda n:0 if n<a else 1));return f'<i class="k" style="opacity:{o};transform:scale({s})"></i>'
