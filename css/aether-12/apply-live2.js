@@ -11,6 +11,7 @@ const CSS=`<style>/* AETHER 12.1 (22 DEC): ΛΕΥΚΗ ΓΡΑΜΜΗ ΠΑΝΩ ΑΠ
 html body .bgp-ae video:not(#a):not(#b):not(#c):not(#d){display:none!important}
 .bgp-ae .bio-iv{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;background:var(--pm) 50%/cover no-repeat;pointer-events:none}
 .bgp-ae .bio-iv img:not(#a):not(#b):not(#c):not(#d){display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;transform:none!important;border-radius:0!important}
+html body:not(#a):not(#b):not(#c):not(#d) #page .bgp-ae #next .bgp-nv{background-image:none!important}.bgp-ae .bgp-nv .bio-iv{background-image:var(--nvp)}
 html body .bgp-ae #next .bio-iv{-webkit-clip-path:inset(2px 1px)!important;clip-path:inset(2px 1px)!important}
 @media (min-width:768px){.bgp-ae .lxk .bio-iv{background-image:var(--pd)}}}
 </style>`;
