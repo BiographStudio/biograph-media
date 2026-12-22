@@ -6,7 +6,7 @@ L={'en':0,'el':1}
 STEP=40
 W=[(435809,'wheat',('Research','Έρευνα'),('First, the harvest.','Πρώτα ο θερισμός.'),('The market, the reviews, the competitors. Read in full before the first sketch, checked at the source.','Αγορά, κριτικές, ανταγωνισμός. Διαβάζονται πριν από το πρώτο σχέδιο και ελέγχονται στην πηγή.'),('Pieter Bruegel the Elder',)*2,('The Harvesters',)*2,('1565',)*2),
 (435868,'cards',('Directions','Κατευθύνσεις'),('See every hand. Play one.','Όλα τα χαρτιά στο τραπέζι. Παίζεται ένα.'),('More visual routes early on, while it is still easy to change course.','Περισσότεροι οπτικοί δρόμοι από νωρίς, όσο η αλλαγή πορείας είναι ακόμα εύκολη.'),('Paul Cézanne',)*2,('The Card Players',)*2,('1890–92',)*2),
-(1,'window',('Image & film','Εικόνα & film'),('It was always about the light.','Πάντα ήταν θέμα φωτός.'),('One real shoot goes further: new formats, cleaner frames, stills that move.','Μία πραγματική φωτογράφιση πάει πιο μακριά: νέα κάδρα, καθαρές εικόνες, φωτογραφίες που κινούνται.'),('Studio Biograph',)*2,('An eye','Μάτι'),('inspired by Picasso painting with light, 1949','εμπνευσμένο από τον Picasso που ζωγραφίζει με φως, 1949')),
+(1,'window',('Image & film','Εικόνα & film'),('It was always about the light.','Πάντα ήταν θέμα φωτός.'),('One real shoot goes further: new formats, cleaner frames, stills that move.','Μία πραγματική φωτογράφιση πάει πιο μακριά: νέα κάδρα, καθαρές εικόνες, φωτογραφίες που κινούνται.'),('Studio Biograph',)*2,('The Eye',)*2,('inspired by Picasso painting with light, 2026','εμπνευσμένο από τον Picasso που ζωγραφίζει με φως, 2026')),
 (435844,'fork',('Words','Κείμενα'),('Tuned before anyone listens.','Κουρδισμένα πριν ακουστούν.'),('The tone is tested in two languages. The final line is always written by a person.','Ο τόνος δοκιμάζεται σε δύο γλώσσες. Την τελική φράση τη γράφει πάντα άνθρωπος.'),('Caravaggio',)*2,('The Musicians',)*2,('1597',)*2),
 (45434,'wave',('Websites','Websites'),('Moves like water. Stands like Fuji.','Κυλά σαν νερό. Στέκεται σαν το Φούτζι.'),('A working prototype on your phone early on. You decide by touching it.','Ένα πρωτότυπο που λειτουργεί στο κινητό σας από νωρίς. Αποφασίζετε αγγίζοντάς το.'),('Katsushika Hokusai',)*2,('Under the Wave off Kanagawa',)*2,('ca. 1830–32',)*2),
 (547951,'face',('AI search','Αναζήτηση με AI'),('The face they remember.','Το πρόσωπο που θυμούνται.'),('Pages built so that Google and AI assistants can read them. No promised rankings.','Σελίδες δομημένες ώστε να τις διαβάζουν η Google και οι βοηθοί AI. Χωρίς υποσχέσεις κατάταξης.'),('Artist unknown','Άγνωστος ζωγράφος'),('Portrait of the Boy Eutyches','Portrait of the Boy Eutyches'),('AD 100–150','100–150 μ.Χ.'))]
@@ -34,11 +34,12 @@ class M:
 E1='cubic-bezier(.62,.02,.2,1)';E2='cubic-bezier(.22,.7,.2,1)'
 def pic(U,n,c,st,al=''):
     return f'<picture><source media="(min-width:768px)" srcset="{U}d/{n}.webp"><img class="{c}" src="{U}m/{n}.webp" alt="{al}" decoding="async" style="{st}"></picture>'
-LIVE={'436532','435809','45434'}   # πίνακες όπου κάτι κινείται: πινελιές, στάχυα, θάλασσα
+LIVE={'436532','435809','45434','1'}   # πίνακες όπου κάτι κινείται: πινελιές, στάχυα, θάλασσα
 def live(U,i,d,st):
     """βίντεο πάνω από τον ακίνητο πίνακα. iPhone: το mp4 παίζει ως εικόνα (ποτέ κουμπί play). Μένει στη σελίδα μόνο κοντά στη στάση του"""
     v=lambda f:f'{U}v/{i}-{f}.mp4'
-    return f'<span class="p lv" style="{st};display:{d}" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" disablepictureinpicture tabindex="-1"><source media="(min-width:768px)" src="{v("d")}" type="video/mp4"><source src="{v("m")}" type="video/mp4"></video><picture><source media="(min-width:768px)" srcset="{v("d")}" type="video/mp4"><source srcset="{v("m")}" type="video/mp4"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""></picture></span>'
+    lz='' if i==436532 else ' loading="lazy"'   # στη μνήμη του κινητού μόνο ό,τι φαίνεται
+    return f'<span class="p lv" style="{st};display:{d}" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" disablepictureinpicture tabindex="-1"><source media="(min-width:768px)" src="{v("d")}" type="video/mp4"><source src="{v("m")}" type="video/mp4"></video><picture><source media="(min-width:768px)" srcset="{v("d")}" type="video/mp4"><source srcset="{v("m")}" type="video/mp4"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""{lz}></picture></span>'
 def kit(l,U,N):
     # ΚΑΝΟΝΑΣ: ποτέ var() μέσα σε transition/animation (ο Chrome τα ακυρώνει όταν η μεταβλητή έρχεται από keyframes).
     # «έρχεται αργά, φεύγει αμέσως» = δύο στρώματα opacity: το έξω .3s χωρίς καθυστέρηση, το μέσα με καθυστέρηση
@@ -65,20 +66,34 @@ def kit(l,U,N):
         o=on(a);return f'<div class="lb" style="opacity:{o}"><p class="lab" style="opacity:{o}"><b>{who}</b><i>{wt}</i>, {yr}</p></div>'
     return t,m,V,st,on,vis,sc,painting,iris,disc,text,label,P,X
 def film(l,U,contact):
-    N=4+12+5+1+1;t,m,V,st,on,vis,sc,painting,iris,disc,text,label,P,X=kit(l,U,N)
-    # 0-3: μέσα στο μάτι του Van Gogh
-    s=V(st(lambda n:1 if n==0 else 5));tx=V(st(lambda n:0 if n==0 else 1));ho=on(0)
-    P.append(sc(1,0,5,pic(U,'436532-p','p vg',f'transform:translate(calc({tx}*var(--ex)),calc({tx}*var(--ey))) scale({s})')+live(U,436532,V(st(lambda n:'block' if n<=1 else 'none')),f'transform:translate(calc({tx}*var(--ex)),calc({tx}*var(--ey))) scale({s})').replace('p lv','p lv vg')))
-    X.append(sc(30,0,4,disc(1,3)+iris(436532,1,1,False)+iris(547951,2,2,False)+iris(436833,3,3)+''.join(text(1+j,ic,None,a,p,'big' if j==2 else '') for j,(ic,a,p) in enumerate(OPEN))+f'<header class="h" style="opacity:{ho}"><div style="opacity:{ho}"><h1>AI Productions</h1><p class="lab"><b>Vincent van Gogh</b><i>Self-Portrait with a Straw Hat</i>, 1887</p></div></header>','late'))
+    """11 στάσεις: άνοιγμα, θέση, 6 πίνακες (ο καθένας γίνεται μόνος του ίριδα με το κείμενο), κανόνες, συλλογή, φινάλε"""
+    N=11;t,m,V,st,on,vis,sc,_,iris0,disc0,text0,label,P,X=kit(l,U,N)
+    since=lambda a:V(st(lambda n:1 if n>=a else 0))
+    def iris(i,a,fly=True):
+        # έξω: φεύγει αμέσως όταν προχωράμε / κρύβεται αμέσως όταν γυρίζουμε. Μέσα: έρχεται με καθυστέρηση, αφού φανεί ο πίνακας
+        o=V(st(lambda n:0 if n<a-2 else .004 if n<a else 1 if (not fly or n<=a+1) else 0));z=V(st(lambda n:3.7 if (fly and n>a) else 1));w=V(st(lambda n:34 if (fly and n>a) else 0))
+        e=V(st(lambda n:1 if n>=a else .004));s=V(st(lambda n:1 if n>=a else 1.9));r=V(st(lambda n:0 if n>=a else -64))
+        return f'<div class="io" style="opacity:{o};transform:rotate(calc({w}*1deg)) scale({z})">'+pic(U,f'{i}-i','i',f'opacity:{e};transform:rotate(calc({r}*1deg)) scale({s})').replace('<picture>','<picture class="br">')+'</div>'
+    def disc(a): return f'<div class="ko" style="opacity:{on(a)}"><i class="k" style="transform:scale(calc({since(a)} * 1.05))"></i></div>'
+    def text(a,ic,k,h,p):
+        z=since(a);return f'<div class="t" style="opacity:{on(a)}"><div style="opacity:{z};transform:translateY(calc((1 - {z})*14px))">'+I[ic]+(f'<small>{t(k)}</small>' if k else '')+f'<h2>{t(h)}</h2>'+(f'<p>{t(p)}</p>' if p else '')+'</div></div>'
+    # 0-1: μέσα στο μάτι του Van Gogh
+    s=V(st(lambda n:1 if n==0 else 5));tx=V(st(lambda n:0 if n==0 else 1));ho=on(0);zt=f'transform:translate(calc({tx}*var(--ex)),calc({tx}*var(--ey))) scale({s})'
+    P.append(sc(1,0,2,pic(U,'436532-p','p vg',zt)+live(U,436532,V(st(lambda n:'block' if n<=1 else 'none')),zt).replace('p lv','p lv vg')))
+    X.append(sc(30,0,3,disc(1)+iris(436532,1)+text(1,'eye',None,('AI has seen almost every painting. It still takes an eye.','Το AI έχει δει σχεδόν όλους τους πίνακες. Θέλει όμως μάτι.'),OPEN[2][2])
+      +f'<header class="h" style="opacity:{ho}"><div style="opacity:{ho}"><h1>AI Productions</h1><p class="lab"><b>Vincent van Gogh</b><i>Self-Portrait with a Straw Hat</i>, 1887</p></div></header>','late'))
     for j,(i,ic,k,a,p,who,wt,yr) in enumerate(W):
-        sp=4+2*j;painting(i,sp,2+j)
-        X.append(sc(29-j,sp-1,sp+2,disc(sp+1,sp+1)+iris(i,sp+1)+text(sp+1,ic,k,a,p)+label(sp,t(who),t(wt),t(yr))))
-    b=16
-    # οι κανόνες: μία ίδια κόρη, αλλάζει το μάτι γύρω της. Η πύλη κρύβει τη σκηνή μέχρι να καλύψει η προηγούμενη ίριδα
-    g=V(st(lambda n:1 if n>=b-1 else .004));lo=on(b+5)
-    P.append(sc(10,b-2,b+6,f'<div class="g" style="opacity:{g}"><div class="g2" style="opacity:{g}"><i class="bk"></i><i class="k" style="opacity:1"></i>'+''.join(iris(i,b+j if j else b-1,b+j+(1 if j==4 else 0),False,False) for j,(i,*_) in enumerate(R))+'</div></div>'))
-    X.append(sc(20,b-1,b+6,''.join(text(b+j,ic,('House rules','Κανόνες της αίθουσας'),a,p) for j,(_,ic,a,p) in enumerate(R))
-      +f'<div class="t lg" style="opacity:{lo}"><div style="opacity:{lo}"><small>{t(("In the collection","Στη συλλογή"))}</small><div class="ls">'+''.join(f'<img src="{U}{f}.svg" alt="{a}" style="width:{w}%;animation-delay:{-1.8*(6-j)}s">' for j,(f,a,w) in enumerate(LG))+'</div></div></div>'))
+        n0=2+j;last=j==len(W)-1
+        g=V(st(lambda n:0 if n<n0-2 else .004 if n<n0 else 1));zs=V(st(lambda n:1.3 if n<n0 else 1))
+        P.append(sc(2+j,n0-1,n0+(3 if last else 2),f'<div class="gx" style="opacity:{g}">'+pic(U,f'{i}-p','p',f'transform:scale({zs})')+(live(U,i,V(st(lambda n:'block' if n0-1<=n<=n0+1 else 'none')),f'transform:scale({zs})') if str(i) in LIVE else '')+'</div>'))
+        lo=since(n0)
+        X.append(sc(29-j,n0-1,N-1 if last else n0+1,disc(n0)+iris(i,n0,not last)+text(n0,ic,k,a,p)+f'<div class="lb" style="opacity:{on(n0)}"><p class="lab" style="opacity:calc(1 - {lo})"><b>{t(who)}</b><i>{t(wt)}</i>, {t(yr)}</p></div>','au'))
+    # 8: οι κανόνες αλλάζουν μόνοι τους (ξεκινούν από την αρχή κάθε φορά που ανοίγουν) · 9: η συλλογή · ίδια κόρη, αλλάζει το μάτι γύρω της
+    r=8;c=9;shut=since(r);sw=lambda i,a:f'<div class="io" style="opacity:{since(a)}">'+pic(U,f'{i}-i','i','opacity:1').replace('<picture>','<picture class="br">')+'</div>'
+    show=lambda a:V(st(lambda n:'flex' if n==a else 'none'))
+    H8=f'<div class="t ru" style="opacity:{on(r)};display:{show(r)}">'+''.join(f'<div style="animation-delay:{4.5*q}s">{I[ic]}<small>{t(("House rules","Κανόνες της αίθουσας"))}</small><h2>{t(a)}</h2><p>{t(p)}</p></div>' for q,(_,ic,a,p) in enumerate(R))+'</div>'
+    H9=f'<div class="t lg" style="opacity:{on(c)};display:{show(c)}"><div><small>{t(("In the collection","Στη συλλογή"))}</small><div class="ls">'+''.join(f'<img src="{U}{f}.svg" alt="{a}" style="width:{w}%;animation-delay:{1.8*q}s">' for q,(f,a,w) in enumerate(LG))+'</div></div></div>'
+    X.append(sc(31,r-1,N-1,f'<i class="k" style="opacity:{shut};transform:scale(1.05)"></i>'+sw(435868,r)+sw(45434,c)+H8+H9,'ho'))
     z=N-1;q=on(z)
     fin=f'''<div class="fin" style="--z:{q}"><i class="lid a"></i><i class="lid b"></i><div class="fo"><div class="slw"><i class="slit"></i></div>
 <div class="lk"><div class="mv"><svg class="ol" viewBox="0 0 293.8 436.5" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M146.900 292.800 293.500 436.500V0H.3V436.500z"/></svg><div class="mp"><img src="{U}k/436532.webp" alt=""><img src="{U}k/45434.webp" alt=""><img src="{U}k/436833.webp" alt=""></div></div><span class="wo" role="img" aria-label="BIOGRAPH"><img src="{U}k/strip.webp" alt=""></span></div>
@@ -108,7 +123,7 @@ def teaser(l,U,page):
     tx=lambda z,h,p:f'<div class="h" style="opacity:{z}"><div style="opacity:{z}"><h2>{t(h)}</h2><p>{t(p)}</p></div></div>'
     ic=''.join(f'<li><svg viewBox="0 0 64 64" aria-hidden="true">'+''.join(f'<path pathLength="1" d="{d}" style="transition-delay:{.45+.13*j+.22*q:.2f}s"/>' for q,d in enumerate(D))+f'</svg><b>{t(k)}</b></li>' for j,(k,D) in enumerate(IC))
     H=pc('room','')+f'<div class="wb" style="opacity:{b};--z:{b}">'+lines(l,'wm',1080,1920)+lines(l,'wd',2000,1125)+pc('web','lit',t(('A website drawn with light','Ένα website ζωγραφισμένο με φως')))+'</div>'
-    H+=f'<div class="ea" style="opacity:{a}">'+pc('eye','',t(('An eye drawn with light','Ένα μάτι ζωγραφισμένο με φως')))+'</div>'
+    H+=f'<div class="ea" style="opacity:{a}">'+pc('eye','',t(('An eye drawn with light','Ένα μάτι ζωγραφισμένο με φως')))+live(U,1,V(['block','block','none']),'')+'</div>'
     H+=tx(a,('AI Productions',)*2,('Creative direction, website design, visuals & logos. AI opens the options, Studio Biograph directs.','Creative direction, σχεδιασμός websites, visuals & λογότυπα. Το AI ανοίγει δρόμους, το Studio Biograph έχει τη διεύθυνση.'))
     H+=tx(b,('A website starts with one line.','Ένα website ξεκινά με μία γραμμή.'),('AI can draw endless versions. Choosing the right one for your brand, and building it properly, is the work of the studio.','Το AI σχεδιάζει αμέτρητες εκδοχές. Ποια ταιριάζει στο brand σας και πώς θα χτιστεί σωστά, είναι δουλειά του studio.'))
     H+=f'<div class="six" style="opacity:{c};--z:{c}"><h2>{t(("Six crafts, one\u00a0direction.","Έξι τέχνες, μία\u00a0κατεύθυνση."))}</h2><ul>{ic}</ul><a class="cta" style="visibility:{V(["hidden","hidden","visible"])}" href="{page}"><span>{t(("Enter AI Productions","Δείτε το AI Productions"))}</span><span aria-hidden="true">{t(("Enter AI Productions","Δείτε το AI Productions"))}</span></a></div>'
