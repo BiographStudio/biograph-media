@@ -6,3 +6,6 @@ v10 = v9 (μαύρο, κίτρινη καρέκλα, νέα icons) + έξοδο�
 Αιτία σκαλώματος: scroll-snap mandatory ως «exit 18%», δηλαδή και μετά την τελευταία στάση. Desktop: proximity παντού και στάσεις ανά 40svh, ένα κλικ ρόδας (100px) γύριζε πίσω.
 ΕΚΚΡΕΜΕΙ στη σελίδα AI Productions (desktop): ίδιο θέμα, ένα κλικ ρόδας δεν αρκεί για την επόμενη στάση. Λύση: 160px ανά στάση σε >=768px, όπως εδώ.
 Δοκιμές: css/gaze/test/ (ch.js αφή, dk.js ρόδα, wk.py WebKitGTK).
+
+## Μενού 01 «Πέμπτη γραμμή» (ο Πέτρος το διάλεξε 23 Δεκ 01:08)
+Custom CSS: backup css_backup_23dec_menu5_pre, αντικατάσταση ΟΛΟΚΛΗΡΟΥ του block «ΜΕΝΟΥ: AI PRODUCTIONS ΚΑΤΩ ΑΠΟ ΤΟ CAPABILITIES» (= menu.txt) με menu5.txt. Τα links μένουν στις θέσεις 25–26. Μετά το save: html bg #0B0B0B. Δοκιμασμένο πάνω στο live μενού EN+ΕΛ σε 390 έως 1920.
