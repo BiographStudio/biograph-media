@@ -8,20 +8,20 @@ I='html body:not(#zz1):not(#zz2) .header .header-menu .header-menu-nav-wrapper .
 A='.header-menu-nav-item'
 isel='html body:not(#zz1):not(#zz2):is('+','.join('.collection-'+x for x in EL)+') .header .header-menu .header-menu-nav-wrapper '+A
 def css():
-    n=f'{I}:nth-child(25),{I}:nth-child(26)'
-    a=f'{I}:nth-child(25) a,{I}:nth-child(26) a'
+    n=f'{I}:has(>a[href="/ai-productions"]),{I}:has(>a[href="/el-ai-productions"])'
+    a=f'{I}:has(>a[href="/ai-productions"]) a,{I}:has(>a[href="/el-ai-productions"]) a'
     return f'''
 /* ΜΕΝΟΥ: AI PRODUCTIONS ΚΑΤΩ ΑΠΟ ΤΟ CAPABILITIES (22 DEC 2026) */
-{I}:nth-last-child(2) {{ margin-bottom: 40px !important; }}
+{I.replace('nav-wrapper','nav-wrapper:has(a[href="/ai-productions"])')}:nth-last-child(2) {{ margin-bottom: 40px !important; }}
 {n} {{ display: block !important; position: absolute !important; z-index: 6; left: 0; right: auto; bottom: 2px; top: auto; width: auto !important; margin: 0 !important; padding: 0 !important; grid-row-start: 3 !important; grid-row-end: 4 !important; grid-column-start: 1 !important; grid-column-end: 6 !important; }}
-{I}:nth-child(26) {{ display: none !important; }}
-{isel}:nth-child(25) {{ display: none !important; }}
-{isel}:nth-child(26) {{ display: block !important; }}
+{I}:has(>a[href="/el-ai-productions"]) {{ display: none !important; }}
+{isel}:has(>a[href="/ai-productions"]) {{ display: none !important; }}
+{isel}:has(>a[href="/el-ai-productions"]) {{ display: block !important; }}
 {a} {{ display: block !important; padding: 8px 14px 8px 42px !important; font-size: 21px !important; line-height: 24px !important; font-weight: 300; letter-spacing: -.01em; color: #ecebe7 !important; white-space: nowrap; }}
-{I}:nth-child(25) a:hover,{I}:nth-child(26) a:hover {{ font-weight: 600; }}
-.header--menu-open {A}:nth-child(25),.header--menu-open {A}:nth-child(26) {{ transition-delay: .25s !important; }}
+{I}:has(>a[href="/ai-productions"]) a:hover,{I}:has(>a[href="/el-ai-productions"]) a:hover {{ font-weight: 600; }}
+.header--menu-open {A}:has(>a[href="/ai-productions"]),.header--menu-open {A}:has(>a[href="/el-ai-productions"]) {{ transition-delay: .25s !important; }}
 @media screen and (min-width: 768px) {{
-{I}:nth-last-child(2) {{ margin-bottom: 46px !important; }}
+{I.replace('nav-wrapper','nav-wrapper:has(a[href="/ai-productions"])')}:nth-last-child(2) {{ margin-bottom: 46px !important; }}
 {a} {{ padding-left: 50px !important; font-size: 26px !important; line-height: 30px !important; }}
 }}
 '''
