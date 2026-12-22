@@ -33,7 +33,7 @@ class M:
         return f'.{name}{{'+''.join(f'{k}:{v[0]};' for k,v in s.v.items())+f'}}\n@keyframes {name}{{{o}100%{{'+''.join(f'{k}:{v[-1]};' for k,v in s.v.items())+'}}'
 E1='cubic-bezier(.62,.02,.2,1)';E2='cubic-bezier(.22,.7,.2,1)'
 def pic(U,n,c,st,al=''):
-    return f'<picture><source media="(min-width:768px)" srcset="{U}d/{n}.webp"><img class="{c}" src="{U}m/{n}.webp" alt="{al}" decoding="sync" style="{st}"></picture>'
+    return f'<picture><source media="(min-width:768px)" srcset="{U}d/{n}.webp"><img class="{c}" src="{U}m/{n}.webp" alt="{al}" decoding="async" style="{st}"></picture>'
 def kit(l,U,N):
     # ΚΑΝΟΝΑΣ: ποτέ var() μέσα σε transition/animation (ο Chrome τα ακυρώνει όταν η μεταβλητή έρχεται από keyframes).
     # «έρχεται αργά, φεύγει αμέσως» = δύο στρώματα opacity: το έξω .3s χωρίς καθυστέρηση, το μέσα με καθυστέρηση
@@ -45,11 +45,11 @@ def kit(l,U,N):
     def sc(z,a,b,inner,c=''): return f'<div class="sc {c}" style="z-index:{z};visibility:{vis(a,b)}">{inner}</div>'
     def painting(i,sp,z):
         # πύλη: μπαίνει στη θέση της μόνο όταν η προηγούμενη ίριδα έχει καλύψει την οθόνη, και φεύγει αμέσως στην επιστροφή
-        g=V(st(lambda n:0 if n>=sp-1 else 1));s=V(st(lambda n:1.3 if n<sp else 1 if n==sp else 1.22))
-        P.append(sc(z,sp-2,sp+1,f'<div class="g" style="transform:translateX(calc({g}*2000%))">'+pic(U,f'{i}-p','p',f'transform:scale({s})')+'</div>'))
+        g=V(st(lambda n:1 if n>=sp-1 else .004));s=V(st(lambda n:1.3 if n<sp else 1 if n==sp else 1.22))
+        P.append(sc(z,sp-2,sp+2,f'<div class="g" style="opacity:{g}"><div class="g2" style="opacity:{g}">'+pic(U,f'{i}-p','p',f'transform:scale({s})')+'</div></div>'))
     def iris(i,a,b=None,fly=True,ent=True):
         b=b or a
-        o=V(st(lambda n:1 if a<=n<=b or (n>b and fly) else 0));s=V(st(lambda n:(1.9 if ent else 1.18) if n<a else 1 if n<=b else 3.7 if fly else 1));r=V(st(lambda n:-64 if n<a else (n-a)*24 if n<=b else (b-a)*24+34))
+        o=V(st(lambda n:1 if a<=n<=b or (n>b and fly) else .004 if n<a else 0));s=V(st(lambda n:(1.9 if ent else 1.18) if n<a else 1 if n<=b else 3.7 if fly else 1));r=V(st(lambda n:-64 if n<a else (n-a)*24 if n<=b else (b-a)*24+34))
         return pic(U,f'{i}-i','i',f'opacity:{o};transform:rotate(calc({r}*1deg)) scale({s})')
     def disc(a,b):
         o=V(st(lambda n:1 if n<=b else 0));s=V(st(lambda n:0 if n<a else 1));return f'<i class="k" style="opacity:{o};transform:scale({s})"></i>'
@@ -63,15 +63,15 @@ def film(l,U,contact):
     N=4+12+5+1+1;t,m,V,st,on,vis,sc,painting,iris,disc,text,label,P,X=kit(l,U,N)
     # 0-3: μέσα στο μάτι του Van Gogh
     s=V(st(lambda n:1 if n==0 else 5));tx=V(st(lambda n:0 if n==0 else 1));ho=on(0)
-    P.append(sc(1,0,3,pic(U,'436532-p','p vg',f'transform:translate(calc({tx}*var(--ex)),calc({tx}*var(--ey))) scale({s})')))
+    P.append(sc(1,0,5,pic(U,'436532-p','p vg',f'transform:translate(calc({tx}*var(--ex)),calc({tx}*var(--ey))) scale({s})')))
     X.append(sc(30,0,4,disc(1,3)+iris(436532,1,1,False)+iris(547951,2,2,False)+iris(436833,3,3)+''.join(text(1+j,ic,None,a,p,'big' if j==2 else '') for j,(ic,a,p) in enumerate(OPEN))+f'<header class="h" style="opacity:{ho}"><div style="opacity:{ho}"><h1>AI Productions</h1><p class="lab"><b>Vincent van Gogh</b><i>Self-Portrait with a Straw Hat</i>, 1887</p></div></header>','late'))
     for j,(i,ic,k,a,p,who,wt,yr) in enumerate(W):
         sp=4+2*j;painting(i,sp,2+j)
-        X.append(sc(29-j,sp,sp+2,disc(sp+1,sp+1)+iris(i,sp+1)+text(sp+1,ic,k,a,p)+label(sp,t(who),t(wt),t(yr))))
+        X.append(sc(29-j,sp-1,sp+2,disc(sp+1,sp+1)+iris(i,sp+1)+text(sp+1,ic,k,a,p)+label(sp,t(who),t(wt),t(yr))))
     b=16
     # οι κανόνες: μία ίδια κόρη, αλλάζει το μάτι γύρω της. Η πύλη κρύβει τη σκηνή μέχρι να καλύψει η προηγούμενη ίριδα
-    g=V(st(lambda n:0 if n>=b-1 else 1));lo=on(b+5)
-    P.append(sc(10,b-1,b+6,f'<div class="g" style="transform:translateX(calc({g}*2000%))"><i class="bk"></i><i class="k" style="opacity:1"></i>'+''.join(iris(i,b+j if j else b-1,b+j+(1 if j==4 else 0),False,False) for j,(i,*_) in enumerate(R))+'</div>'))
+    g=V(st(lambda n:1 if n>=b-1 else .004));lo=on(b+5)
+    P.append(sc(10,b-2,b+6,f'<div class="g" style="opacity:{g}"><div class="g2" style="opacity:{g}"><i class="bk"></i><i class="k" style="opacity:1"></i>'+''.join(iris(i,b+j if j else b-1,b+j+(1 if j==4 else 0),False,False) for j,(i,*_) in enumerate(R))+'</div></div>'))
     X.append(sc(20,b-1,b+6,''.join(text(b+j,ic,('House rules','Κανόνες της αίθουσας'),a,p) for j,(_,ic,a,p) in enumerate(R))
       +f'<div class="t lg" style="opacity:{lo}"><div style="opacity:{lo}"><small>{t(("In the collection","Στη συλλογή"))}</small><div class="ls">'+''.join(f'<img src="{U}{f}.svg" alt="{a}" style="width:{w}%;animation-delay:{-1.8*(6-j)}s">' for j,(f,a,w) in enumerate(LG))+'</div></div></div>'))
     z=N-1;q=on(z)
@@ -86,9 +86,9 @@ def film(l,U,contact):
 EYES=[(435809,W[0][2]),(435868,W[1][2]),(1,W[2][2]),(435844,W[3][2]),(45434,W[4][2]),(547951,W[5][2])]
 def teaser(l,U,page):
     """τα 2 sections των Capabilities: ο ήλιος του Kuindzhi γίνεται κόρη, περνάμε μέσα της και ανοίγουν έξι μάτια"""
-    N=3;t,m,V,st,on,vis,sc,painting,iris,disc,text,label,P,X=kit(l,U,N);o=on(0);z=on(2);g=V([1,0,0]);s=V([1,1.5,1.5])
+    N=3;t,m,V,st,on,vis,sc,painting,iris,disc,text,label,P,X=kit(l,U,N);o=on(0);z=on(2);g=V([0,1,1]);s=V([1,1.5,1.5])
     P.append(sc(1,0,1,pic(U,'436833-p','p',f'transform:scale({s})')))
-    P.append(sc(2,1,2,f'<div class="g" style="transform:translateX(calc({g}*2000%))"><i class="bk"></i></div>'))
+    P.append(sc(2,1,2,f'<div class="g" style="opacity:{g}"><div class="g2" style="opacity:{g}"><i class="bk"></i></div></div>'))
     X.append(sc(5,0,2,disc(1,1)+iris(436833,1)+f'<div class="h" style="opacity:{o}"><div style="opacity:{o}"><h2>AI Productions</h2><p>{t(("Research, images, film, words and websites. Made with AI, directed by Studio Biograph.","Έρευνα, εικόνες, film, κείμενα και websites. Φτιαγμένα με AI, με τη διεύθυνση του Studio Biograph."))}</p></div></div>'
       +text(1,'eye',None,('AI has seen almost every painting. It still takes an eye.','Το AI έχει δει σχεδόν όλους τους πίνακες. Θέλει όμως μάτι.'),('AI opens the options. Direction, taste and the final decision stay with the studio.','Το AI ανοίγει δρόμους. Η κατεύθυνση, το γούστο και η τελική απόφαση μένουν στο studio.'))))
     ey=''.join(f'<li><span class="ey"><span class="op"><span class="bl"><img src="{U}e/{i}.webp" alt="" loading="lazy" decoding="async"></span></span></span><b>{t(k)}</b></li>' for i,k in EYES)

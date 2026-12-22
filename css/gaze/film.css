@@ -23,7 +23,7 @@ html:has(.gzf){scroll-snap-type:y mandatory!important;background:#000!important}
 .gzf .h .lab{background:none;padding-top:0}
 /* χρόνοι: σταθεροί, ίδιοι μπρος και πίσω */
 .gzf .sc{transition:visibility 1.5s linear;pointer-events:none}
-.gzf .g{position:absolute;inset:0;transition:transform 1.15s steps(20,end)}
+.gzf .g,.gzf .g2{position:absolute;inset:0}.gzf .g{transition:opacity .01s linear}.gzf .g2{transition:opacity .01s linear 1.12s}
 .gzf .p{transition:transform 1.9s cubic-bezier(.22,.7,.2,1)}
 .gzf .vg{transition:transform 1.9s cubic-bezier(.6,0,.25,1)}
 .gzf .i{transition:transform 1.45s cubic-bezier(.62,.02,.2,1),opacity .85s linear}
