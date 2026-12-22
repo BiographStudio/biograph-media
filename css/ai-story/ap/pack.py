@@ -8,6 +8,7 @@ b=lambda f,t:f'data:{t};base64,'+base64.b64encode(open(f,'rb').read()).decode()
 for f in set(re.findall(r'm/[\w-]+\.svg',h)): h=h.replace(f,b(f,'image/svg+xml'))
 h=re.sub(r'<picture><source media="\(min-width:768px\)" srcset="m/fd/([^"]+)\.webp"><img ([^>]*?)src="m/fm/[^"]+"([^>]*)></picture>',r'<img \2data-p="\1"\3>',h)
 h=re.sub(r'src="m/c/([^"]+)\.webp"',r'data-c="\1"',h)
+assert '.f[src*="/l"]' in h;h=h.replace('.f[src*="/l"]','.f[data-c^="l"]')
 P='/root/w/ap/pub/';os.makedirs(P,exist_ok=True)
 def pk(n,d):
     J={os.path.basename(f)[:-5]:base64.b64encode(open(f,'rb').read()).decode() for f in glob.glob(d+'/*.webp')}

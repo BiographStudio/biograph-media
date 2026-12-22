@@ -12,27 +12,28 @@ def seq(L,y,step,last=0):
 ex=lambda p,r:[f'{p}{i:03d}' for i in r if os.path.exists(f'm/c/{p}{i:03d}.webp')]
 # 1. πέφτει αργά
 A=ex('a',range(1,120,2));D=ex('d',range(0,206))
+if len(D)<206: D=[n for n in D if int(n[1:])%2==0]
 F.add('<header class="hero c" @@><h1>AI Productions</h1></header>',0,24)
-F.add(txt(None,None,('AI can make almost anything.','Το AI φτιάχνει σχεδόν τα πάντα.')),22,80)
+F.add(txt(None,None,('AI can make almost anything.','Το AI φτιάχνει σχεδόν τα πάντα.')),22,58)
 y=seq(A,0,lambda n:4.6 if int(n[1:])<60 else 3.4) if A else 90
 F.add(txt(None,None,('Without an idea, it falls flat.','Χωρίς ιδέα, πέφτει κάτω.'),None,'up'),y-14,y+52)
 # 2. χορεύει, σε κάθε πέρασμα βάφεται
 HO=[35,64,93,122,151,180];Y={}
 def st(n):
-    i=int(n[1:]);k=1 if os.path.exists(f'm/c/d{i+1:03d}.webp') else 2
+    i=int(n[1:]);k=1 if len(D)==206 else 2
     if i<8: return 5.*k
     d=min(abs(i-h) for h in HO);return (5.4 if d<=6 else 1.9)*k
 yy=y
 for n in D: Y[int(n[1:])]=yy;yy+=st(n)
 near=lambda i:Y[min(Y,key=lambda k:abs(k-i))]
-TX=[('tag',('Research','Έρευνα'),('We read the label first.','Πρώτα διαβάζουμε την ετικέτα.'),('The market, the reviews, the competitors. Read in full before the first sketch.','Αγορά, κριτικές, ανταγωνισμός. Διαβάζονται ολόκληρα πριν από το πρώτο σχέδιο.')),
+TX=[('tag',('Research','Έρευνα'),('First, read the label.','Πρώτα, η ετικέτα.'),('The market, the reviews, the competitors. Read in full before the first sketch.','Αγορά, κριτικές, ανταγωνισμός. Διαβάζονται ολόκληρα πριν από το πρώτο σχέδιο.')),
 ('scissors',('Directions','Κατευθύνσεις'),('Cut many. Keep one.','Κόβονται πολλές. Μένει μία.'),('More visual routes early on, while it is still easy to change course.','Περισσότεροι οπτικοί δρόμοι από νωρίς, όσο η αλλαγή πορείας είναι ακόμα εύκολη.')),
 ('tape',('Image & film','Εικόνα & film'),('One shoot, made to measure.','Μία φωτογράφιση, στα μέτρα σου.'),('Real material goes further: new formats, cleaner frames, stills that move.','Το πραγματικό υλικό πάει πιο μακριά: νέα κάδρα, καθαρές εικόνες, φωτογραφίες που κινούνται.')),
 ('needle',('Words','Κείμενα'),('No loose threads.','Ούτε κλωστή να περισσεύει.'),('The tone is tested in two languages. The final line is always written by a person.','Ο τόνος δοκιμάζεται σε δύο γλώσσες. Την τελική φράση τη γράφει πάντα άνθρωπος.')),
 ('hanger',('Websites','Websites'),('Try it on early.','Το προβάρεις από νωρίς.'),('A working prototype on your phone. You decide by touching it.','Ένα πρωτότυπο που λειτουργεί στο κινητό σου. Αποφασίζεις αγγίζοντάς το.')),
 ('button',('AI search','Αναζήτηση με AI'),('Your name, sewn in.','Το όνομά σου, ραμμένο μέσα.'),('Pages built so that Google and AI assistants can read them. No promised rankings.','Σελίδες δομημένες ώστε να τις διαβάζουν η Google και οι βοηθοί AI. Χωρίς υποσχέσεις κατάταξης.'))]
 for h,(ic,k,a,b) in zip(HO,TX):
-    if Y and max(Y)>h: F.add(txt(ic,k,a,b,'dn' if h in(35,93,151) else 'hh'),near(h-9),near(h+9))
+    if Y and max(Y)>h: F.add(txt(ic,k,a,b,'dn' if h in(35,93,151) else 'hh'),near(h-(9 if h in(35,93,151) else 6)),near(h+9))
 y=seq(D,y,st)
 # 3. κάθεται στην καρέκλα
 F.add(txt(None,None,('Give it an idea and it takes shape.','Με μια ιδέα από κάτω, παίρνει μορφή.'),None,'tp'),y+26,y+104)
