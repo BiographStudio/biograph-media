@@ -30,7 +30,7 @@ else:        # σε κάθε μέγεθος: το æ τέσσερις φορές
     for i in range(NL):
         k=i/(NL-1);solid(f'l{i}',g if i==0 else (BIG if i==NL-1 else g.buffer(.12+.30*i+.02*i*i,quad_segs=24)),.5 if i==0 else .9,(NL-1-i)*.24-.7+(.4 if i==0 else 0),ivory if i==0 else paper(f'p{i}',col((i-1)/(NL-2))),.012)
 W,H,sp=int(sys.argv[3]),int(sys.argv[4]),int(sys.argv[5])
-cam.data.type='ORTHO';cam.data.ortho_scale=20.5;az,el=math.radians(-6),math.radians(68);d=Vector((math.sin(az)*math.cos(el),-math.cos(az)*math.cos(el),math.sin(el)));cam.location=d*70+Vector((0,0,2));cam.rotation_euler=Euler((math.pi/2-el,0,az))
+cam.data.type='ORTHO';cam.data.ortho_scale={"1":17,"2":19,"3":20.5}[K];az,el=0,math.radians(74);d=Vector((math.sin(az)*math.cos(el),-math.cos(az)*math.cos(el),math.sin(el)));cam.location=d*70+Vector((0,0,2));cam.rotation_euler=Euler((math.pi/2-el,0,az))
 world('FFE9DC',.35);sun=light('SUN',(-9,8,9),5,3.4,'FFE2C4');r.resolution_x,r.resolution_y=W,H;c.samples=sp
 for q in sys.argv[2]:
-    aim(sun,{'a':(-9,5,6.5),'b':(9,5,5.5)}[q]);r.filepath=f'/root/ae/r4/mid/{K}{q}.png';bpy.ops.render.render(write_still=True)
+    aim(sun,{'a':(-9,6,6.5),'b':(5,8,6.5)}[q]);r.filepath=f'/root/ae/r4/mid/{K}{q}.png';bpy.ops.render.render(write_still=True)
