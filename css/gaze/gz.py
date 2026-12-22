@@ -36,10 +36,11 @@ def pic(U,n,c,st,al=''):
     return f'<picture><source media="(min-width:768px)" srcset="{U}d/{n}.webp"><img class="{c}" src="{U}m/{n}.webp" alt="{al}" decoding="async" style="{st}"></picture>'
 LIVE={'436532','435809','45434','1'}   # πίνακες όπου κάτι κινείται: πινελιές, στάχυα, θάλασσα
 def live(U,i,d,st):
-    """βίντεο πάνω από τον ακίνητο πίνακα. iPhone: το mp4 παίζει ως εικόνα (ποτέ κουμπί play). Μένει στη σελίδα μόνο κοντά στη στάση του"""
+    """βίντεο πάνω από τον ακίνητο πίνακα. iPhone: το βίντεο φαίνεται ΜΟΝΟ όσο παίζει (:playing), αλλιώς μένει ο πίνακας, ποτέ κουμπί play.
+    Ποτέ mp4 μέσα σε <img>: κρατά κάθε καρέ ασυμπίεστο στη μνήμη και το Safari κλείνει τη σελίδα"""
     v=lambda f:f'{U}v/{i}-{f}.mp4'
-    lz='' if i==436532 else ' loading="lazy"'   # στη μνήμη του κινητού μόνο ό,τι φαίνεται
-    return f'<span class="p lv" style="{st};display:{d}" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" disablepictureinpicture tabindex="-1"><source media="(min-width:768px)" src="{v("d")}" type="video/mp4"><source src="{v("m")}" type="video/mp4"></video><picture><source media="(min-width:768px)" srcset="{v("d")}" type="video/mp4"><source srcset="{v("m")}" type="video/mp4"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""{lz}></picture></span>'
+    mob='' if i==436532 else f'<source src="{v("m")}" type="video/mp4">'   # η πρώτη οθόνη του κινητού ανοίγει χωρίς βίντεο, ελαφριά
+    return f'<span class="p lv" style="{st};display:{d}" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback tabindex="-1"><source media="(min-width:768px)" src="{v("d")}" type="video/mp4">{mob}</video></span>'
 def kit(l,U,N):
     # ΚΑΝΟΝΑΣ: ποτέ var() μέσα σε transition/animation (ο Chrome τα ακυρώνει όταν η μεταβλητή έρχεται από keyframes).
     # «έρχεται αργά, φεύγει αμέσως» = δύο στρώματα opacity: το έξω .3s χωρίς καθυστέρηση, το μέσα με καθυστέρηση
@@ -71,7 +72,7 @@ def film(l,U,contact):
     since=lambda a:V(st(lambda n:1 if n>=a else 0))
     def iris(i,a,fly=True):
         # έξω: φεύγει αμέσως όταν προχωράμε / κρύβεται αμέσως όταν γυρίζουμε. Μέσα: έρχεται με καθυστέρηση, αφού φανεί ο πίνακας
-        o=V(st(lambda n:0 if n<a-2 else .004 if n<a else 1 if (not fly or n<=a+1) else 0));z=V(st(lambda n:3.7 if (fly and n>a) else 1));w=V(st(lambda n:34 if (fly and n>a) else 0))
+        o=V(st(lambda n:0 if n<a-2 else .004 if n<a else 1 if (not fly or n<=a+1) else 0));z=V(st(lambda n:2.9 if (fly and n>a) else 1));w=V(st(lambda n:34 if (fly and n>a) else 0))
         e=V(st(lambda n:1 if n>=a else .004));s=V(st(lambda n:1 if n>=a else 1.9));r=V(st(lambda n:0 if n>=a else -64))
         return f'<div class="io" style="opacity:{o};transform:rotate(calc({w}*1deg)) scale({z})">'+pic(U,f'{i}-i','i',f'opacity:{e};transform:rotate(calc({r}*1deg)) scale({s})').replace('<picture>','<picture class="br">')+'</div>'
     def disc(a): return f'<div class="ko" style="opacity:{on(a)}"><i class="k" style="transform:scale(calc({since(a)} * 1.05))"></i></div>'
@@ -85,9 +86,10 @@ def film(l,U,contact):
     for j,(i,ic,k,a,p,who,wt,yr) in enumerate(W):
         n0=2+j;last=j==len(W)-1
         g=V(st(lambda n:0 if n<n0-2 else .004 if n<n0 else 1));zs=V(st(lambda n:1.3 if n<n0 else 1))
-        P.append(sc(2+j,n0-1,n0+(3 if last else 2),f'<div class="gx" style="opacity:{g}">'+pic(U,f'{i}-p','p',f'transform:scale({zs})')+(live(U,i,V(st(lambda n:'block' if n0-1<=n<=n0+1 else 'none')),f'transform:scale({zs})') if str(i) in LIVE else '')+'</div>'))
+        if i==1: P.append(sc(2+j,n0-1,n0+2,f'<div class="gx" style="opacity:{g}">'+draw(U,since(n0),'',V(st(lambda n:'block' if n0<=n<=n0+1 else 'none')))+'</div>'))
+        else: P.append(sc(2+j,n0-1,n0+(3 if last else 2),f'<div class="gx" style="opacity:{g}">'+pic(U,f'{i}-p','p',f'transform:scale({zs})')+(live(U,i,V(st(lambda n:'block' if n0-1<=n<=n0+1 else 'none')),f'transform:scale({zs})') if str(i) in LIVE else '')+'</div>'))
         lo=since(n0)
-        X.append(sc(29-j,n0-1,N-1 if last else n0+1,disc(n0)+iris(i,n0,not last)+text(n0,ic,k,a,p)+f'<div class="lb" style="opacity:{on(n0)}"><p class="lab" style="opacity:calc(1 - {lo})"><b>{t(who)}</b><i>{t(wt)}</i>, {t(yr)}</p></div>','au'))
+        X.append(sc(29-j,n0-1,N-1 if last else n0+1,disc(n0)+iris(i,n0,not last)+text(n0,ic,k,a,p)+f'<div class="lb" style="opacity:{on(n0)}"><p class="lab" style="opacity:calc(1 - {lo})"><b>{t(who)}</b><i>{t(wt)}</i>, {t(yr)}</p></div>','au dr' if i==1 else 'au'))
     # 8: οι κανόνες αλλάζουν μόνοι τους (ξεκινούν από την αρχή κάθε φορά που ανοίγουν) · 9: η συλλογή · ίδια κόρη, αλλάζει το μάτι γύρω της
     r=8;c=9;shut=since(r);sw=lambda i,a:f'<div class="io" style="opacity:{since(a)}">'+pic(U,f'{i}-i','i','opacity:1').replace('<picture>','<picture class="br">')+'</div>'
     show=lambda a:V(st(lambda n:'flex' if n==a else 'none'))
@@ -116,6 +118,13 @@ def lines(l,f,w,h):
         k=len(q)/T;g=2 if len(q)>100 else 1;p=q[::g]+([q[-1]] if (len(q)-1)%g else []);D='M'+' '.join(f'{round(x*w)} {round(y*h)}' for x,y in p)
         o+=f'<path pathLength="1" d="{D}" style="transition-duration:{max(.28,k*2.4):.2f}s;transition-delay:{.35+a*1.5:.2f}s"/>';a+=k
     return f'<svg class="ln {f}" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{o}</svg>'
+def draw(U,z,al,d):
+    """The Eye: το δωμάτιο ανάβει όσο η γραμμή ζωγραφίζεται από τη μία άκρη ως την άλλη, στο τέλος μένει η πραγματική εικόνα και ένα ήρεμο κύμα φωτός"""
+    o=''
+    for f,w,h in(('m',1080,1920),('d',2400,1350)):
+        q=json.load(open(f'/root/w/art/light/k-eye-{f}.png.json'));q=[(x*w,y*h) for x,y in q];D=f'M{q[0][0]:.0f} {q[0][1]:.0f}Q'+' '.join(f'{x:.0f} {y:.0f} {(x+u)/2:.0f} {(y+v)/2:.0f}' for (x,y),(u,v) in zip(q[2:-1:2],q[4::2]+[q[-1]]))
+        o+=f'<svg class="p ln w{f}" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs><path id="gzl{f}" pathLength="1" d="{D}"/></defs>'+''.join(f'<use href="#gzl{f}" class="{c}"/>' for c in('g5','g4','g3','g2l','g1','co','h7','h6','h5','h4','h3','h2','h1'))+'</svg>'
+    return f'<div class="ey" style="--z:{z}">'+pic(U,'1-r','p er','')+o+'<div class="li">'+pic(U,'1-p','p','',al)+live(U,1,d,'')+'</div></div>'
 def teaser(l,U,page):
     """τα 2 sections των Capabilities: ζωγραφική με φως. Το μάτι σβήνει, η ίδια γραμμή σχεδιάζει ένα website, μετά έξι εικονίδια στον ίδιο τοίχο"""
     N=3;t=lambda p:p[L[l]];m=M();V=m.var;a=V([1,0,0]);b=V([0,1,0]);c=V([0,0,1])
@@ -123,7 +132,7 @@ def teaser(l,U,page):
     tx=lambda z,h,p:f'<div class="h" style="opacity:{z}"><div style="opacity:{z}"><h2>{t(h)}</h2><p>{t(p)}</p></div></div>'
     ic=''.join(f'<li><svg viewBox="0 0 64 64" aria-hidden="true">'+''.join(f'<path pathLength="1" d="{d}" style="transition-delay:{.45+.13*j+.22*q:.2f}s"/>' for q,d in enumerate(D))+f'</svg><b>{t(k)}</b></li>' for j,(k,D) in enumerate(IC))
     H=pc('room','')+f'<div class="wb" style="opacity:{b};--z:{b}">'+lines(l,'wm',1080,1920)+lines(l,'wd',2000,1125)+pc('web','lit',t(('A website drawn with light','Ένα website ζωγραφισμένο με φως')))+'</div>'
-    H+=f'<div class="ea" style="opacity:{a}">'+pc('eye','',t(('An eye drawn with light','Ένα μάτι ζωγραφισμένο με φως')))+live(U,1,V(['block','block','none']),'')+'</div>'
+    H+=f'<div class="ea" style="opacity:{a}">'+draw(U,'var(--en)',t(('An eye drawn with light','Ένα μάτι ζωγραφισμένο με φως')),V(['block','block','none']))+'</div>'
     H+=tx(a,('AI Productions',)*2,('Creative direction, website design, visuals & logos. AI opens the options, Studio Biograph directs.','Creative direction, σχεδιασμός websites, visuals & λογότυπα. Το AI ανοίγει δρόμους, το Studio Biograph έχει τη διεύθυνση.'))
     H+=tx(b,('A website starts with one line.','Ένα website ξεκινά με μία γραμμή.'),('AI can draw endless versions. Choosing the right one for your brand, and building it properly, is the work of the studio.','Το AI σχεδιάζει αμέτρητες εκδοχές. Ποια ταιριάζει στο brand σας και πώς θα χτιστεί σωστά, είναι δουλειά του studio.'))
     H+=f'<div class="six" style="opacity:{c};--z:{c}"><h2>{t(("Six crafts, one\u00a0direction.","Έξι τέχνες, μία\u00a0κατεύθυνση."))}</h2><ul>{ic}</ul><a class="cta" style="visibility:{V(["hidden","hidden","visible"])}" href="{page}"><span>{t(("Enter AI Productions","Δείτε το AI Productions"))}</span><span aria-hidden="true">{t(("Enter AI Productions","Δείτε το AI Productions"))}</span></a></div>'
