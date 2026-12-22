@@ -16,7 +16,7 @@ R=[(435809,'door',('The idea enters first.','Η ιδέα μπαίνει πρώτ
 (435844,'loupe',('Every piece is inspected.','Κάθε έργο περνά από έλεγχο.'),('Facts, licences, type. Refined by hand until nothing looks generated.','Στοιχεία, άδειες, τυπογραφία. Δουλεύεται στο χέρι μέχρι τίποτα να μη δείχνει έτοιμο.')),
 (45434,'label',('The label always says so.','Η ταμπέλα το γράφει πάντα.'),('You are told where AI was used. The studio answers for all of it.','Λέγεται πάντα πού χρησιμοποιήθηκε AI. Για όλα απαντά το studio.'))]
 OPEN=[('eye',('AI has seen almost every painting.','Το AI έχει δει σχεδόν όλους τους πίνακες.'),None),(None,('It has never stood in front of one.','Δεν έχει σταθεί μπροστά σε κανέναν.'),None),(None,('That takes an eye.','Θέλει μάτι.'),('At Studio Biograph AI opens the options. Direction, taste and the final decision stay with the studio.','Στο Studio Biograph το AI ανοίγει δρόμους. Η κατεύθυνση, το γούστο και η τελική απόφαση μένουν στο studio.'))]
-LG=[('zahara2','Zahara',62),('coffee-science','Coffee Science',62),('nikol-pilates','Nikol Pilates',46),('food-style-2','Food & Style',62),('titan-office','Titan Office',42),('aether-development','Aether Development',30)]
+LG=[('zahara2','Zahara',62),('coffee-science','Coffee Science',62),('nikol-pilates','Nikol Pilates',46),('food-style-2','Food & Style',62),('titan-office','Titan Office',37),('aether-development','Aether Development',30)]
 class M:
     """μεταβλητές κατάστασης: κάθε μεταβλητή γράφεται μόνο στα βήματα που αλλάζει"""
     def __init__(s): s.v={};s.n=0
@@ -34,6 +34,11 @@ class M:
 E1='cubic-bezier(.62,.02,.2,1)';E2='cubic-bezier(.22,.7,.2,1)'
 def pic(U,n,c,st,al=''):
     return f'<picture><source media="(min-width:768px)" srcset="{U}d/{n}.webp"><img class="{c}" src="{U}m/{n}.webp" alt="{al}" decoding="async" style="{st}"></picture>'
+LIVE={'436532','435809','45434'}   # πίνακες όπου κάτι κινείται: πινελιές, στάχυα, θάλασσα
+def live(U,i,d,st):
+    """βίντεο πάνω από τον ακίνητο πίνακα. iPhone: το mp4 παίζει ως εικόνα (ποτέ κουμπί play). Μένει στη σελίδα μόνο κοντά στη στάση του"""
+    v=lambda f:f'{U}v/{i}-{f}.mp4'
+    return f'<span class="p lv" style="{st};display:{d}" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" disablepictureinpicture tabindex="-1"><source media="(min-width:768px)" src="{v("d")}" type="video/mp4"><source src="{v("m")}" type="video/mp4"></video><picture><source media="(min-width:768px)" srcset="{v("d")}" type="video/mp4"><source srcset="{v("m")}" type="video/mp4"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""></picture></span>'
 def kit(l,U,N):
     # ΚΑΝΟΝΑΣ: ποτέ var() μέσα σε transition/animation (ο Chrome τα ακυρώνει όταν η μεταβλητή έρχεται από keyframes).
     # «έρχεται αργά, φεύγει αμέσως» = δύο στρώματα opacity: το έξω .3s χωρίς καθυστέρηση, το μέσα με καθυστέρηση
@@ -45,12 +50,12 @@ def kit(l,U,N):
     def sc(z,a,b,inner,c=''): return f'<div class="sc {c}" style="z-index:{z};visibility:{vis(a,b)}">{inner}</div>'
     def painting(i,sp,z):
         # πύλη: μπαίνει στη θέση της μόνο όταν η προηγούμενη ίριδα έχει καλύψει την οθόνη, και φεύγει αμέσως στην επιστροφή
-        g=V(st(lambda n:1 if n>=sp-1 else .004));s=V(st(lambda n:1.3 if n<sp else 1 if n==sp else 1.22))
-        P.append(sc(z,sp-2,sp+2,f'<div class="g" style="opacity:{g}"><div class="g2" style="opacity:{g}">'+pic(U,f'{i}-p','p',f'transform:scale({s})')+'</div></div>'))
+        g=V(st(lambda n:1 if n>=sp-1 else .004 if n>=sp-3 else 0));s=V(st(lambda n:1.3 if n<sp else 1 if n==sp else 1.22))
+        P.append(sc(z,sp-2,sp+2,f'<div class="g" style="opacity:{g}"><div class="g2" style="opacity:{g}">'+pic(U,f'{i}-p','p',f'transform:scale({s})')+(live(U,i,V(st(lambda n:'block' if sp-1<=n<=sp+1 else 'none')),f'transform:scale({s})') if str(i) in LIVE else '')+'</div></div>'))
     def iris(i,a,b=None,fly=True,ent=True):
         b=b or a
-        o=V(st(lambda n:1 if a<=n<=b or (n==b+1 and fly) else .004 if n<a else 0));s=V(st(lambda n:(1 if n<a-1 else 1.42 if a==1 else 1.9 if ent else 1) if n<a else 1 if n<=b else 3.7 if fly else 1));r=V(st(lambda n:-64 if n<a else (n-a)*24 if n<=b else (b-a)*24+34))
-        return pic(U,f'{i}-i','i',f'opacity:{o};transform:rotate(calc({r}*1deg)) scale({s})')
+        o=V(st(lambda n:1 if a<=n<=b or (n==b+1 and fly) else .004 if a-3<=n<a else 0));s=V(st(lambda n:(1 if n<a-1 else 1.42 if a==1 else 1.9 if ent else 1) if n<a else 1 if n<=b else 3.7 if fly else 1));r=V(st(lambda n:-64 if n<a else (n-a)*24 if n<=b else (b-a)*24+34))
+        return pic(U,f'{i}-i','i',f'opacity:{o};transform:rotate(calc({r}*1deg)) scale({s})').replace('<picture>','<picture class="br">')
     def disc(a,b):
         o=V(st(lambda n:1 if n<=b else 0));s=V(st(lambda n:0 if n<a else 1));return f'<i class="k" style="opacity:{o};transform:scale({s})"></i>'
     def text(a,ic,k,h,p=None,c='',tag='h2'):
@@ -63,7 +68,7 @@ def film(l,U,contact):
     N=4+12+5+1+1;t,m,V,st,on,vis,sc,painting,iris,disc,text,label,P,X=kit(l,U,N)
     # 0-3: μέσα στο μάτι του Van Gogh
     s=V(st(lambda n:1 if n==0 else 5));tx=V(st(lambda n:0 if n==0 else 1));ho=on(0)
-    P.append(sc(1,0,5,pic(U,'436532-p','p vg',f'transform:translate(calc({tx}*var(--ex)),calc({tx}*var(--ey))) scale({s})')))
+    P.append(sc(1,0,5,pic(U,'436532-p','p vg',f'transform:translate(calc({tx}*var(--ex)),calc({tx}*var(--ey))) scale({s})')+live(U,436532,V(st(lambda n:'block' if n<=1 else 'none')),f'transform:translate(calc({tx}*var(--ex)),calc({tx}*var(--ey))) scale({s})').replace('p lv','p lv vg')))
     X.append(sc(30,0,4,disc(1,3)+iris(436532,1,1,False)+iris(547951,2,2,False)+iris(436833,3,3)+''.join(text(1+j,ic,None,a,p,'big' if j==2 else '') for j,(ic,a,p) in enumerate(OPEN))+f'<header class="h" style="opacity:{ho}"><div style="opacity:{ho}"><h1>AI Productions</h1><p class="lab"><b>Vincent van Gogh</b><i>Self-Portrait with a Straw Hat</i>, 1887</p></div></header>','late'))
     for j,(i,ic,k,a,p,who,wt,yr) in enumerate(W):
         sp=4+2*j;painting(i,sp,2+j)
@@ -76,7 +81,7 @@ def film(l,U,contact):
       +f'<div class="t lg" style="opacity:{lo}"><div style="opacity:{lo}"><small>{t(("In the collection","Στη συλλογή"))}</small><div class="ls">'+''.join(f'<img src="{U}{f}.svg" alt="{a}" style="width:{w}%;animation-delay:{-1.8*(6-j)}s">' for j,(f,a,w) in enumerate(LG))+'</div></div></div>'))
     z=N-1;q=on(z)
     fin=f'''<div class="fin" style="--z:{q}"><i class="lid a"></i><i class="lid b"></i><div class="fo"><div class="slw"><i class="slit"></i></div>
-<div class="lk"><div class="mv"><svg class="ol" viewBox="0 0 293.8 436.5" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M146.900 292.800 293.500 436.500V0H.3V436.500z"/></svg><div class="mp"><img src="{U}k/436532.webp" alt=""><img src="{U}k/45434.webp" alt=""><img src="{U}k/436833.webp" alt=""></div></div><i class="wo" role="img" aria-label="BIOGRAPH"></i></div>
+<div class="lk"><div class="mv"><svg class="ol" viewBox="0 0 293.8 436.5" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M146.900 292.800 293.500 436.500V0H.3V436.500z"/></svg><div class="mp"><img src="{U}k/436532.webp" alt=""><img src="{U}k/45434.webp" alt=""><img src="{U}k/436833.webp" alt=""></div></div><span class="wo" role="img" aria-label="BIOGRAPH"><img src="{U}k/strip.webp" alt=""></span></div>
 <div class="fx"><h2>{t(("Now, let them look at you.","Τώρα, ας κοιτάξουν εσάς."))}</h2><a class="cta" style="visibility:{vis(z,z)}" href="{contact}"><span>{t(("Start a project","Ξεκινήστε ένα project"))}</span><span aria-hidden="true">{t(("Start a project","Ξεκινήστε ένα project"))}</span></a></div></div></div>'''
     X.append(sc(60,z-1,z,fin));H=P+X
     sn=''.join(f'<i class="s" style="top:{n*STEP}svh"></i>' for n in range(N))
