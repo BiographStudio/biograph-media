@@ -7,7 +7,7 @@ one('href="#contact"','href="'+C+'"');one('class="cta fzc" href="mailto:info@stu
 const v=h.match(/<video src="[^"]*(?:cap-liquid|cap-hands-rise5)\.mp4"[^>]*><\/video>/g);if(!v||v.length!==2)throw Error('videos');
 const at='autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback';
 one(v[0],`<video ${at}><source src="${V}cap-liquid.mp4" type="video/mp4"></video>`);
-one(v[1],`<video ${at}><source media="(max-width:767px)" src="${V}cap-hands-m-hevc.mp4" type="video/mp4; codecs=&quot;hvc1.1.6.L150.B0&quot;"><source media="(max-width:767px)" src="${V}cap-hands-m.mp4" type="video/mp4"><source src="${V}cap-hands-d.mp4" type="video/mp4"></video>`);
+one(v[1],`<video ${at}><source media="(max-width:767px)" src="${V}cap-hands-m-hevc.mp4" type="video/mp4; codecs=&quot;hvc1.1.6.L150.B0&quot;"><source media="(max-width:767px)" src="${V}cap-hands-m.mp4" type="video/mp4"><source media="(min-width:768px)" src="${V}cap-hands-d.mp4" type="video/mp4"></video>`);
 const m=h.match(/<section class="hands">\s*(<img[^>]*>)/);one(m[1],`<picture><source media="(max-width:767px)" srcset="${V}cap-hands-m.jpg">${m[1]}</picture>`);
 one('<section class="hero">','<style>/* CAPABILITIES ΚΙΝΗΤΟ (22 DEC 2026) */'+CSS+'</style>\n<section class="hero">');return h}
 if(typeof module!=='undefined')module.exports=patch;

@@ -66,7 +66,7 @@ def patch(h,el):
     vids=re.findall(r'<video src="[^"]*(?:cap-liquid|cap-hands-rise5)\.mp4"[^>]*></video>',h);assert len(vids)==2,len(vids)
     at='autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback'
     h=h.replace(vids[0],f'<video {at}><source src="{V}cap-liquid.mp4" type="video/mp4"></video>')
-    h=h.replace(vids[1],f'<video {at}><source media="(max-width:767px)" src="{V}cap-hands-m-hevc.mp4" type="video/mp4; codecs=&quot;hvc1.1.6.L150.B0&quot;"><source media="(max-width:767px)" src="{V}cap-hands-m.mp4" type="video/mp4"><source src="{V}cap-hands-d.mp4" type="video/mp4"></video>')
+    h=h.replace(vids[1],f'<video {at}><source media="(max-width:767px)" src="{V}cap-hands-m-hevc.mp4" type="video/mp4; codecs=&quot;hvc1.1.6.L150.B0&quot;"><source media="(max-width:767px)" src="{V}cap-hands-m.mp4" type="video/mp4"><source media="(min-width:768px)" src="{V}cap-hands-d.mp4" type="video/mp4"></video>')
     m=re.search(r'<section class="hands">\s*(<img[^>]*>)',h)
     h=h.replace(m[1],f'<picture><source media="(max-width:767px)" srcset="{V}cap-hands-m.jpg">{m[1]}</picture>')
     a=h.index('<section class="hero">'); h=h[:a]+'<style>'+MARK+css+'</style>\n'+h[a:]
