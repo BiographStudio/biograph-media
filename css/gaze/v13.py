@@ -47,6 +47,8 @@ def page(l):
     st=lambda f:'<div class="cy" style="display:var(--v117)"><div>'+''.join(f(i,a,b) for i,a,b in P)+'</div></div>'
     iris=st(lambda i,a,b:f'<i style="--a:{a}deg;--b:{b}deg"><picture><source media="(min-width:768px)" srcset="{U}d/{i}-i.webp"><img src="{U}m/{i}-i.webp" alt="" decoding="sync"></picture></i>')
     fill=st(lambda i,a,b:f'<i><img src="{NU}k/f-{i}.webp" alt="" decoding="sync"></i>')
+    # ο Kandinsky ανέβηκε αργότερα από τους άλλους: η διεύθυνσή του υπάρχει ήδη στη σελίδα
+    KU=re.search(r'https://cdn[^"]*?/gaze/(?=m/8987-i)',h)[0];iris=iris.replace(U+'m/8987',KU+'m/8987').replace(U+'d/8987',KU+'d/8987')
     h=one(h,'<div class="fo"><div class="slw">','<div class="fo"><div class="ir">'+iris+'</div><div class="slw">')
     for a,b in (('<div class="mp">','</div>'),('aria-label="BIOGRAPH">','</span>')):
         assert h.count(a)==1;i=h.index(a)+len(a);j=h.index(b,i);h=h[:i]+(fill if b=='</div>' else fill.replace('<div','<span').replace('</div>','</span>').replace('class="cy" style="display:var(--v117)"','class="cy" style="display:var(--v117)"'))+h[j:]
