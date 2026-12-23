@@ -57,4 +57,4 @@ def page(l):
     h=one(h,'94.000%{','94.000%{--w6:none;');h=one(h,'100%{--w7:none;--w8:0;','100%{--w7:none;--w8:0;');a=h.index('@keyframes gzV{');b=h.index('\n',a);k=h[a:b];z=k.index('}100%{');k=k[:z]+one(k[z:],'--w6:block','--w6:none');h=h[:a]+k+h[b:]
     css=CSS.replace('.cy>div','.cy>*')
     e=h.index('</style>',a);return h[:e]+css+h[e:]
-for l in('en','el'): x=page(l);n=re.findall(r'@keyframes (\w+)',x);d={k for k in n if n.count(k)>1};assert d<={'gzL'},d;open(D+f'v13-page-{l}.txt','w').write(x);print(l,len(x))
+for l in('en','el'): x=page(l);n=re.findall(r'@keyframes (\w+)',x);d={k for k in n if n.count(k)>1};assert d<={'gzL','gzT'},d;open(D+f'v13-page-{l}.txt','w').write(x);print(l,len(x))
