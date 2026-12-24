@@ -96,7 +96,7 @@ def build(l):
     p.kf+=f'@keyframes sq{{{sq}}}'
     if '0,05' in str(x): p.css+='@media(min-aspect-ratio:4/5){.t.t.u{top:63.5svh}}'   # το κόμμα κατεβαίνει, θέλει αέρα
     p.css+=f'.dx{{animation:fx {F:.3f}s {tf:.3f}s both}}.dy{{animation:fy {F:.3f}s {tf:.3f}s both}}.fd{{opacity:0;animation:v {F+.13:.3f}s linear {tf:.3f}s,sq {F:.3f}s ease-in-out {tf:.3f}s both,ab .13s linear {tf+F:.3f}s both}}'
-    p.kf+='@keyframes ab{from{scale:1 1;translate:0 0}to{scale:1.35 0;translate:0 .156em}}'   # το κουμπί ρουφά τη σταγόνα
+    p.kf+='@keyframes ab{from{scale:1 1;translate:0 0}to{scale:1.35 .3;translate:0 .3em}}'   # το κουμπί ρουφά τη σταγόνα
     # το κουμπί υποχωρεί σε κάθε πρόσκρουση, αναλογικά
     G=F+.6;ks=['0%{transform:none}'];g=lambda v:f'{v/G*100:.2f}%'
     for t0,d in ((q[1],5),(q[3],2.6),(q[5],1.3)): ks+=[f'{g(t0)}{{transform:none}}',f'{g(t0+.055)}{{transform:translateY({d}px)}}',f'{g(t0+.15)}{{transform:translateY({-d*.22:.2f}px)}}']
