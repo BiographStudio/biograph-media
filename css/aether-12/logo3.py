@@ -18,10 +18,14 @@ CSS='''<style>/* AETHER 13 (22 DEC): THE LOGO + ΚΤΙΡΙΟ ΣΑΝ ΕΝΑ ΣΥ�
 .bgp-ae .lx-cap{position:relative;z-index:3;flex:none;text-align:center;margin:0 auto;max-width:640px;padding:0 var(--m) 56px}
 .bgp-ae .lx-cap b{display:block;font-size:30px;font-weight:300;letter-spacing:-.02em;line-height:1.15}
 .bgp-ae .lx-cap span{display:block;font-size:17px;font-weight:300;line-height:1.5;margin-top:12px;text-wrap:balance}
-.bgp-ae .lx-mid{position:relative;z-index:2;margin:-1px 0;background:linear-gradient(var(--k1),#742712 35%,var(--k2));display:flex;justify-content:center;gap:clamp(40px,8vw,128px);padding:72px var(--m)}
-.bgp-ae .lx-mid .lx-cap{padding:0;margin:0;flex:0 1 420px}
+.bgp-ae .lx-mid{position:relative;z-index:2;margin:-1px 0;background:linear-gradient(var(--k1),#742712 35%,var(--k2));display:flex;flex-direction:column;align-items:center;gap:64px;padding:72px 0}
+.bgp-ae .lx-mid .lx-cap{padding:0 var(--m);margin:0;flex:none}
+/* Η γραμμή του æ, οριζόντια από άκρη σε άκρη: ένα φως τη διασχίζει αργά, loop χωρίς scroll, μόνο transform */
+.bgp-ae .lx-ln{position:relative;flex:none;align-self:stretch;height:1px;overflow:hidden;background:rgba(251,240,228,.34)}
+.bgp-ae .lx-ln i{position:absolute;left:0;top:0;width:45%;height:100%;background:linear-gradient(90deg,rgba(255,255,255,0),#fff 80%,rgba(255,255,255,0));animation:lxLn 5s cubic-bezier(.45,0,.35,1) infinite}
+@keyframes lxLn{0%{transform:translate3d(-100%,0,0)}75%,100%{transform:translate3d(230%,0,0)}}
 @media (max-width:767px){.bgp-ae .lx-cap b{font-size:22px}.bgp-ae .lx-cap span{font-size:15px;margin-top:8px}
-.bgp-ae .lx-mid{flex-direction:column;align-items:center;gap:43px;padding:43px var(--m)}.bgp-ae .lx-mid .lx-cap{flex:none;max-width:none;padding:0}
+.bgp-ae .lx-mid{gap:43px;padding:43px 0}.bgp-ae .lx-mid .lx-cap{max-width:none}
 .bgp-ae :is(.lxt,.lxk) .lx-vd.d{display:none}.bgp-ae :is(.lxt,.lxk) .lx-vd.m{display:block}}
 @supports (-webkit-touch-callout:none){/* iPhone: σταθερή φωτό από κάτω, το video φαίνεται μόνο όσο παίζει (ποτέ play, ποτέ μαύρο) */
 html body .bgp-ae :is(#aLt,#aLk) .lx-vd:not(#a):not(#b):not(#c):not(#d){opacity:.01!important}
@@ -42,4 +46,4 @@ def media(n):
     return f'<picture class="bio-iv" aria-hidden="true" style="--pd:url({B}{n}-d.jpg);--pm:url({B}{n}-m.jpg)"><source media="(min-width:768px)" srcset="{B}{n}-d.jpg"><img src="{B}{n}-m.jpg" alt=""></picture>'+vd+v('m')
 cap=lambda b,s:f'<div class="lx-cap"><b>{b}</b><span>{s}</span></div>'
 sec=lambda c,i,n,t,b,h,s:f'<section class="asc {c}" id="{i}">{media(n)}<div class="head"><h2 class="ttl">{t}</h2><p class="body">{b}</p></div>{cap(h,s)}</section>'
-json.dump({k:CSS+'\n'+sec('lxt','aLt','ae-contour',x['t'],x['b'],x['c'],x['s'])+f'\n<div class="lx-mid">{cap(x["i"],x["ib"])}{cap(x["a"],x["ab"])}</div>\n'+sec('lxk','aLk','ae-terrain',x['t2'],x['b2'],x['c2'],x['s2']) for k,x in T.items()},open('patch/logo3.json','w'),ensure_ascii=False)
+json.dump({k:CSS+'\n'+sec('lxt','aLt','ae-contour',x['t'],x['b'],x['c'],x['s'])+f'\n<div class="lx-mid">{cap(x["i"],x["ib"])}<div class="lx-ln" aria-hidden="true"><i></i></div>{cap(x["a"],x["ab"])}</div>\n'+sec('lxk','aLk','ae-terrain',x['t2'],x['b2'],x['c2'],x['s2']) for k,x in T.items()},open('patch/logo3.json','w'),ensure_ascii=False)
