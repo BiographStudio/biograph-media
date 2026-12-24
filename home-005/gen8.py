@@ -9,7 +9,7 @@ T1=S0+1.95                                                             # τότ�
 OPEN=T1+.98                                                         # έχει ανοίξει, το 0.05 είναι ήδη εκεί
 SAY=OPEN+.8                                                         # 0,8 δευτερόλεπτα μετά αρχίζει να γράφει
 L={'en':dict(i='Hi, I’m a website.',n='0.05',u='seconds.',
- p=[('That’s how long you took to judge me.',1.5),('Your customers do the same to yours.',1.6),('Luckily, I was designed by Studio Biograph.',1.7)],f='Yours could|be next.',dot=((3.9,.30),(1.49,.84)),a='Independent creative studio, Athens',c='VIEW WORK',h='/work',nav=('ΕΛ','Δες το τέλος','Ξανά')),
+ p=[('That’s how long you took to judge me.',1.5),('Your customers do the same to yours.',1.6),('Luckily, I was designed by Studio Biograph.',1.7)],f='Yours could|be next.',dot=((3.952,.30),(1.49,.84)),a='Independent creative studio, Athens',c='VIEW WORK',h='/work',nav=('ΕΛ','Δες το τέλος','Ξανά')),
  'el':dict(i='Γεια, είμαι ένα website.',n='0,05',u='δευτερόλεπτα.',
  p=[('Τόσο σου πήρε να με κρίνεις.',1.5),('Το ίδιο κάνουν οι πελάτες σου με το δικό σου.',1.7),('Ευτυχώς, εμένα με σχεδίασε το Studio Biograph.',1.8)],f='Σειρά του|δικού σου.',dot=((4.035,.30),(2.005,.84)),a='Ανεξάρτητο δημιουργικό studio, Αθήνα',c='ΔΕΣ ΤΑ ΕΡΓΑ',h='/el-work',nav=('EN','Δες το τέλος','Ξανά'))}
 SERV='Web Design &amp; Development, UX/UI, Creative Direction, Branding'
@@ -30,7 +30,7 @@ header img{height:17px;display:block;filter:invert(1)}header i{display:block;wid
 .cta{position:relative;display:inline-flex;align-items:center;justify-content:center;height:46px;width:127px;border-radius:3px;font-size:12px;font-weight:400;letter-spacing:.12em;white-space:nowrap;border:1px solid rgba(11,11,11,.3)}
 .cta em{position:absolute;inset:-1px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:600;background:#0B0B0B;color:#fff}.cta:hover em{clip-path:none!important}
 .dot{position:absolute;z-index:4;width:.12em;height:.12em;margin:-.06em 0 0 -.06em;border-radius:50%;background:#0B0B0B}
-.dx,.dy{position:absolute;inset:0;pointer-events:none;z-index:4}
+.dx,.dy,.fd{display:inline-block}.fd{transform-origin:.118em .85em}
 .dev{position:absolute;z-index:6;left:0;right:0;top:64px;text-align:center;font-size:14px;color:#8f8d88;display:flex;justify-content:center;flex-wrap:wrap}.dev a{padding:11px 9px}.dev a.on{color:#0B0B0B;font-weight:600}
 @media(max-aspect-ratio:4/5){header{left:20px;right:20px;height:48px}header img{height:14px}.n{top:46%}
 .t{left:20px;right:20px;font-size:'''+T_M+''';line-height:1.08}.t.u{top:calc(46% + 26vw)}.m{display:block}
@@ -74,11 +74,12 @@ def build(l):
         h,e=p.typ(s,t,hd);b+=h;t=e+.3
     tl=t;h,e=p.typ(x['f'],t,1.2,dot=True)
     # η τελευταία φράση μένει ολόκληρη και ο κέρσορας αναβοσβήνει για πάντα δίπλα της
-    k=len(p.k)-1;p.css+=f'.t .k{k}{{animation-duration:9e4s!important}}.t .k{k}:after{{animation-iteration-count:infinite}}';b+=h
-    # 3. μία δεύτερη τελεία ξεκολλά, πέφτει πάνω στο κουμπί, αναπηδά όλο και πιο χαμηλά και το γεμίζει
+    k=len(p.k)-1;p.css+=f'.t .k{k}{{animation-duration:9e4s!important}}.t .k{k}:after{{animation-iteration-count:infinite}}'
+    i=h.rindex('>.</i>');b+=h[:i]+'><span class="dx"><span class="dy"><span class="fd">.</span></span></span></i>'+h[i+len('>.</i>'):]
+    # 3. η ίδια η τελεία της φράσης ξεκολλά στο μέγεθος που έχει, πέφτει πάνω στο κουμπί, αναπηδά όλο και πιο χαμηλά και το γεμίζει
     tf=e;F,q,H=bounce();pc=lambda v:f'{v/F*100:.2f}%'
     lin='animation-timing-function:linear';dn='animation-timing-function:cubic-bezier(.333,0,.667,.333)';up='animation-timing-function:cubic-bezier(.333,.667,.667,1)'
-    R=.156
+    R=.064
     for m,T,(X,Y),c in (('',T_D,x['dot'][0],'94px'),('m',T_M,x['dot'][1],'78px')):   # c = πάνω πλευρά του κουμπιού από κάτω
         fl=f'(54svh - {c} - {Y}*{T} - {R}*{T})';tr=lambda v:f'transform:translate3d(0,calc({v}),0)'
         tx=lambda px:f'transform:translate3d(calc({px}px - {X}*{T}),0,0)'
@@ -87,16 +88,15 @@ def build(l):
         for i,h_ in enumerate(H):
             y+=f'{pc(q[2+2*i])}{{{tr(f"{1-h_:.3f}*{fl}")};{dn}}}'+(f'{pc(q[3+2*i])}{{{tr(fl)};{up}}}' if i<len(H)-1 else f'to{{{tr(fl)}}}')
         p.kf+=f'@keyframes fy{m}{{{y}}}'
-        k=f'.fd{{font-size:{T};left:calc(50% + {X}em);top:calc(46% + {Y}em)}}'
-        p.css+=k if not m else f'@media(max-aspect-ratio:4/5){{{k}.dx.dx{{animation-name:fxm}}.dy.dy{{animation-name:fym}}}}'
+        if m: p.css+=f'@media(max-aspect-ratio:4/5){{.dx.dx{{animation-name:fxm}}.dy.dy{{animation-name:fym}}}}'
     # συμπίεση στην πρόσκρουση, τέντωμα στην ταχύτητα, όλο και λιγότερο
     S=lambda a,b=None:f'transform:scale({a}{"" if b is None else ","+str(b)})'
-    sq=f'0%{{{S(1)}}}{pc(q[0])}{{{S(1.25,1.4)}}}{pc(q[1]-.05)}{{{S(2.4,2.85)}}}{pc(q[1])}{{{S(3.3,1.95)}}}{pc(q[1]+.06)}{{{S(2.4,2.85)}}}{pc(q[2])}{{{S(2.6)}}}'
-    sq+=f'{pc(q[3]-.05)}{{{S(2.5,2.7)}}}{pc(q[3])}{{{S(2.95,2.25)}}}{pc(q[3]+.06)}{{{S(2.5,2.7)}}}{pc(q[4])}{{{S(2.6)}}}{pc(q[5])}{{{S(2.75,2.45)}}}{pc(q[6])},to{{{S(2.6)}}}'
+    sq=f'0%{{{S(1)}}}{pc(q[0])}{{{S(.94,1.08)}}}{pc(q[1]-.05)}{{{S(.92,1.12)}}}{pc(q[1])}{{{S(1.28,.74)}}}{pc(q[1]+.06)}{{{S(.93,1.1)}}}{pc(q[2])}{{{S(1)}}}'
+    sq+=f'{pc(q[3]-.05)}{{{S(.96,1.05)}}}{pc(q[3])}{{{S(1.14,.86)}}}{pc(q[3]+.06)}{{{S(.96,1.05)}}}{pc(q[4])}{{{S(1)}}}{pc(q[5])}{{{S(1.06,.94)}}}{pc(q[6])},to{{{S(1)}}}'
     p.kf+=f'@keyframes sq{{{sq}}}'
     if '0,05' in str(x): p.css+='@media(min-aspect-ratio:4/5){.t.t.u{top:63.5svh}}'   # το κόμμα κατεβαίνει, θέλει αέρα
-    p.css+=f'.dx{{animation:fx {F:.3f}s {tf:.3f}s both}}.dy{{animation:fy {F:.3f}s {tf:.3f}s both}}.fd{{opacity:0;animation:v {F+.13:.3f}s linear {tf:.3f}s,sq {F:.3f}s ease-in-out {tf:.3f}s both,ab .13s linear {tf+F:.3f}s both}}'
-    p.kf+='@keyframes ab{from{scale:1 1;translate:0 0}to{scale:1.35 .3;translate:0 .3em}}'   # το κουμπί ρουφά τη σταγόνα
+    p.css+=f'.dx{{animation:fx {F:.3f}s {tf:.3f}s both}}.dy{{animation:fy {F:.3f}s {tf:.3f}s both}}.fd{{animation:h .01s linear {tf+F+.13:.3f}s forwards,sq {F:.3f}s ease-in-out {tf:.3f}s both,ab .13s linear {tf+F:.3f}s both}}'
+    p.kf+='@keyframes ab{from{scale:1 1;translate:0 0}to{scale:1.4 .4;translate:0 .16em}}'   # το κουμπί ρουφά τη σταγόνα
     # το κουμπί υποχωρεί σε κάθε πρόσκρουση, αναλογικά
     G=F+.6;ks=['0%{transform:none}'];g=lambda v:f'{v/G*100:.2f}%'
     for t0,d in ((q[1],5),(q[3],2.6),(q[5],1.3)): ks+=[f'{g(t0)}{{transform:none}}',f'{g(t0+.055)}{{transform:translateY({d}px)}}',f'{g(t0+.15)}{{transform:translateY({-d*.22:.2f}px)}}']
@@ -104,7 +104,6 @@ def build(l):
     p.kf+='@keyframes pr{'+''.join(ks)+'}'
     p.css+=f'.cta em{{animation:ci .6s cubic-bezier(.3,.5,.2,1) {tf+F:.3f}s both}}.cta{{animation:pr {G:.3f}s ease-in-out {tf:.3f}s}}'
     p.kf+='@keyframes ci{from{clip-path:circle(0 at 50% 0)}to{clip-path:circle(92px at 50% 0)}}@keyframes rise{from{opacity:0;transform:translateY(10px)}}'
-    b+='<div class="dx"><div class="dy"><span class="dot fd"></span></div></div>'
     ts=tf+F+.7                                   # τα κείμενα βγαίνουν τελευταία
     body=f'''{b}<header><img src="wm-w.svg" alt="BIOGRAPH"><i></i></header><div class="b"><p class="s"><b style="animation:rise .8s cubic-bezier(.2,.7,.2,1) {ts:.2f}s both">{x['a']}</b><span style="animation:rise .8s cubic-bezier(.2,.7,.2,1) {ts+.18:.2f}s both">{SERV}</span></p><a class="cta" href="https://www.studiobiograph.com{x['h']}">{x['c']}<em aria-hidden="true">{x['c']}</em></a></div>'''
     return p.css+p.kf,body,round(tl,2),round(ts+1,1),round(tf,3),x['nav']
