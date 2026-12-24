@@ -15,13 +15,13 @@ data.bio-pl${V}{display:block!important;position:absolute!important;inset:var(--
 html body data.bio-pl+video${V}{opacity:.01!important}
 html body data.bio-pl+video${V}:playing{opacity:1!important}
 html body data.bio-ps+video${V}{position:relative!important}
-@media(min-width:768px){data.bio-pl${V}{background-image:var(--pd,var(--pm))!important}}
+@media(min-width:768px){data.bio-pl${V}{background-image:var(--pd,var(--pm))!important;background-position:var(--od,var(--op,50% 50%))!important}}
 }</style>`;
 h=h.replace(/<video\b[^>]*>(?=([\s\S]*?<\/video>))/g,(t,rest)=>{
 let p=(t.match(/ poster="([^"]+)"/)||[])[1],s='';
 if(p)s='--pm:url('+p+')';
 else{const k=HERO.find(x=>x[0].test(rest));if(!k){miss.push(t.slice(0,80));return t}s='--pm:url('+k[1]+');--pd:url('+k[2]+')'}
-const f=t.match(/--fm:([^;"]+);--fd:([^;"]+)/);if(f)s+=';--op:'+f[1];
+const f=t.match(/--fm:([^;"]+);--fd:([^;"]+)/);if(f)s+=';--op:'+f[1]+';--od:'+f[2];
 if(o.in)s+=';--in:'+o.in;
 if(o.next&&p&&o.next.test(p))s+=';--fl:'+o.fl;
 n++;const c=css?(css=false,CSS):'';
