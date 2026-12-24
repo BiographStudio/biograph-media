@@ -6,7 +6,7 @@ SL={'en':('AI is the paint.','Not the painter.'),'el':('Το AI είναι το 
 WHY={'en':'How Studio Biograph works with AI, told through classic paintings.','el':'Πώς δουλεύει το Studio Biograph με το AI, μέσα από κλασικούς πίνακες.'}
 CSS='''
 /* V15 (24 DEC 2026): HERO, ΤΙΤΛΟΣ ΚΑΙ ΚΕΙΜΕΝΑ ΣΤΟ ΚΕΝΤΡΟ ΤΟΥ ΠΙΝΑΚΑ. ΣΒΗΝΟΥΝ ΜΟΛΙΣ ΑΡΧΙΣΕΙ ΤΟ SCROLL, Ο ΠΙΝΑΚΑΣ ΦΩΤΙΖΕΤΑΙ ΚΑΙ ΜΕΤΑ ΞΕΚΙΝΑ Η ΒΟΥΤΙΑ */
-.gzf .h{background:radial-gradient(ellipse max(60vw,330px) 40svh at 50% 50svh,rgba(0,0,0,.2),transparent),linear-gradient(transparent 78%,rgba(0,0,0,.4)),rgba(0,0,0,.08);animation:gzHm 1ms linear both;animation-timeline:--gz;animation-range:contain 0px contain 16svh}
+.gzf .h{background:radial-gradient(ellipse max(60vw,330px) 40svh at 50% 50svh,rgba(0,0,0,.12),transparent),linear-gradient(transparent 80%,rgba(0,0,0,.3));animation:gzHm 1ms linear both;animation-timeline:--gz;animation-range:contain 0px contain 16svh}
 @keyframes gzHm{to{opacity:0}}
 .gzf .h .hm{position:absolute;left:10px;right:10px;top:50svh;transform:translateY(-50%)}
 .gzf .h h1{font-size:24px;line-height:1.2;font-weight:400;letter-spacing:-.015em;color:#fff}
