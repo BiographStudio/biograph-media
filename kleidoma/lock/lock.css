@@ -1,0 +1,25 @@
+.header .header-menu{position:fixed !important}
+body.header--menu-open .header .header-menu{top:0 !important;right:0 !important;bottom:0 !important;left:0 !important;height:auto !important}
+body:not(.header--menu-open) .header .header-menu{bottom:auto !important;height:100dvh !important}
+.header .header-burger-btn{display:flex !important;align-items:center !important;justify-content:flex-end !important;align-self:stretch !important;width:30px !important;height:auto !important;margin:0 !important}
+.header .header-title-text a{width:132.4px !important;height:26.28px !important;margin:-4.93px !important;max-width:none !important;transform:none !important}
+.bgp :is(.hb,#next) .cta{height:46px !important;border-radius:3px !important;font-size:12px !important}
+:is(.hb .colo .val,.bio-hb .v){width:auto !important}
+@media (min-width:768px){
+.bgp #hero .ko h1{margin-left:0 !important}
+.bgp .nxk{font-size:12.16vw !important}
+.bgp #film .frame i{height:55svh !important;width:calc(55svh * var(--ar)) !important}
+CSVIS{width:calc(55svh * 16 / 9) !important;height:55svh !important;max-width:none !important}
+}
+@media (max-width:767px){
+.header .header-title-text a{width:107.46px !important;height:21.33px !important;margin:-4px !important}
+:is(.hb .colo .val,.bio-hb .v){max-width:293.175px !important;font-size:13px !important}
+body:is(#collection-6b13d8b4680d760112ec0681,#collection-6b113d64727bc93e63b93046,#collection-6b113d9b5549646be23ee57c,#collection-6b113dac59cfe75fd70f430a,#collection-6b113db563f33f151d65f373,#collection-6b113dc059cfe75fd70f43fa,#collection-6b113dcc64e1461c7681b1eb) :is(.hb .colo .val,.bio-hb .v){max-width:303.6px !important}
+:is(.bgp-nk,.bgp-fs) #hero .ko h1{margin-left:-.0477em !important}
+:is(.bgp-cc,.bgp-to) #hero .ko h1{margin-left:-.0119em !important}
+.bio-ko h1.bio-kh{margin-left:-.0239em !important;line-height:.86 !important}
+.bgp #brief .lead{font-size:24.7px !important;line-height:1.22 !important}
+.bgp .nxk{font-size:19.36vw !important}
+.bgp #film .frame i{height:39.71svh !important;width:calc(39.71svh * var(--ar)) !important;max-width:none !important}
+CSVIS{width:calc(39.71svh * 16 / 9) !important;height:39.71svh !important;max-width:none !important}
+}
