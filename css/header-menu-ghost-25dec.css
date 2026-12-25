@@ -1,0 +1,6 @@
+/* HEADER: ΤΑ ΟΝΟΜΑΤΑ ΤΟΥ ΜΕΝΟΥ ΔΕΝ ΜΕΝΟΥΝ ΣΤΗ ΜΠΑΡΑ ΜΕΤΑ ΤΟ ΚΛΕΙΣΙΜΟ (25 DEC)
+   Αιτία: το background-clip:text της μπάρας (κόλπο για το χρώμα στο Safari του iPhone) έβαφε και τα κρυμμένα γράμματα του μενού.
+   Εκτός iPhone/iPad το χρώμα αυτό δεν χρειάζεται. Η αρχική και το iPhone μένουν ως έχουν. */
+@supports not (-webkit-touch-callout: none) {
+  html:not(#h1):not(#h2):not(#h3):not(#h4):not(#h5) body:not(.homepage):not(.collection-6b113dd87353b61c8640f2f1):not(.header--menu-open) #header { background-color: transparent !important; }
+}
