@@ -1,0 +1,29 @@
+
+html body #page .bgp-cap .capv video:paused{opacity:0}
+html body #page .bgp-cap video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+@media (max-width:767px){
+html body #page .bgp-cap .snp,html body #page .bgp-cap .snpW{scroll-snap-align:none}
+html body #page .bgp-cap .wx .wxk{display:none}
+html body #page .bgp-cap .wx .wxr .no{opacity:1}
+html body #page .bgp-cap .wx .wxr .wxn{color:#fff}
+html body #page .bgp-cap .wx .wxr .ds{color:var(--txt)}
+html body #page .bgp-cap .anA .stk{animation:none;--e:0;--f:1;--lo:1;justify-content:flex-start;padding:calc(48px + 40px) var(--m) 0}
+html body #page .bgp-cap .anA .st{--h:clamp(240px,calc(100svh - 264px),594px);--ox:0px;--oy:176px;--os:.73;transform:none}
+html body #page .bgp-cap .anA .sl.ph .flat{border-radius:calc(var(--h) * 30 / 844)}
+html body #page .bgp-cap .anA .sl.s1{transform:translateX(calc(-100% - 26px))}
+html body #page .bgp-cap .anA .sl.s2{opacity:1;transform:none}
+html body #page .bgp-cap .anA .sl.s3{opacity:1;transform:translateX(calc(100% + 26px))}
+html body #page .bgp-cap .anA .capx{margin-top:36px;height:92px}
+html body #page .bgp-cap .anA .bar3{margin-top:22px}
+html body #page .bgp-cap .anA .rd{top:calc(100% + 36px);left:0;right:0;opacity:1}
+html body #page .bgp-cap .anA .rd .rx{left:0;right:0;transform:none;text-align:center;white-space:normal}
+html body #page .bgp-cap .anA .rd .ct{font-size:11px;line-height:1;color:var(--grey2)}
+html body #page .bgp-cap .anA .rd b{margin-top:9px;font-size:24px}
+html body #page .bgp-cap .anA .rd .d{display:none}
+html body #page .bgp-cap .anA .rd .sp{display:block;margin-top:9px;font-size:15px;line-height:1.45;color:var(--ink);text-wrap:balance}
+html body #page .bgp-cap .anA .rd .tk{position:absolute;left:0;right:0;top:116px;justify-content:center;margin-top:0}
+html body #page .bgp-cap .anA .rd .tk i{width:14px}
+html body #page .bgp-cap .hands{height:100svh;min-height:600px}
+html body #page .bgp-cap .hands .capv{background:none!important}
+@supports (animation-timeline:view()){html body #page .bgp-cap .anA{height:calc(100svh + 1800px)}}
+}

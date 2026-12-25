@@ -1,0 +1,14 @@
+/* ΓΛΩΣΣΑ ΣΤΟ ΜΕΝΟΥ: το link πάει στην ίδια σελίδα, στην άλλη γλώσσα */
+.lgx{display:none;position:absolute;z-index:99;left:calc(50vw - 72px);top:calc(50svh + 170px);width:84px;height:46px;font-size:0;color:transparent;-webkit-tap-highlight-color:transparent}
+@media (min-width:768px){.lgx{left:calc(58vw + 66px);top:calc(50svh + 231px);width:92px;height:46px}}
+body.header--menu-open .lgx{display:block}
+body.header--menu-open .header *{pointer-events:none!important}
+body.header--menu-open .header :is(a,button),body.header--menu-open .header :is(a,button) *{pointer-events:auto!important}
+body.header--menu-open .header .header-menu-nav-wrapper .header-menu-nav-item:nth-child(NN),body.header--menu-open .header .header-menu-nav-wrapper .header-menu-nav-item:nth-child(NN) *{pointer-events:none!important}
+body.header--menu-open .header .header-menu-nav-wrapper .header-menu-nav-item a[href="/home"],body.header--menu-open .header .header-menu-nav-wrapper .header-menu-nav-item a[href="/home"] *{pointer-events:none!important}
+body.header--menu-open:has(.lgx:hover) .header .header-menu-nav-wrapper .header-menu-nav-item:nth-child(NN) a{color:#ecebe7!important;-webkit-mask-position:100% 0;mask-position:100% 0}
+/* HEADER ΧΩΡΙΣ ΜΠΑΡΑ: wordmark και burger ελεύθερα πάνω στις εικόνες, μόνο σε αυτή τη σελίδα */
+html body:not(#bio-g1):not(#bio-g2):not(#bio-g3):not(#bio-g4):not(#bio-g5):not(#bio-g6):not(#bio-g7):not(#bio-g8):not(#bio-g9):not(.header--menu-open) .header{background:transparent none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border:0!important}
+html body:not(#bio-g1):not(#bio-g2):not(#bio-g3):not(#bio-g4):not(#bio-g5):not(#bio-g6):not(#bio-g7):not(#bio-g8):not(#bio-g9):not(.header--menu-open) .header .header-title-text a{background:#fff!important}
+html body:not(#bio-g1):not(#bio-g2):not(#bio-g3):not(#bio-g4):not(#bio-g5):not(#bio-g6):not(#bio-g7):not(#bio-g8):not(#bio-g9):not(.header--menu-open) .header .burger-box :is(.top-bun,.bottom-bun){background-color:#fff!important}
+html body:not(#bio-g1):not(#bio-g2):not(#bio-g3):not(#bio-g4):not(#bio-g5) #siteWrapper>.cookie-banner-mount-point:empty{background-color:#0b0b0b!important}
