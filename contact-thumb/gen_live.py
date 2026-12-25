@@ -34,6 +34,9 @@ def css(cid):
 {N} #header .header-title-text a{{background:#fff!important}}
 {N} #header .burger-box :is(.top-bun,.bottom-bun){{background-color:#fff!important}}
 {N}:not(.header--menu-open) #siteWrapper>.cookie-banner-mount-point:empty{{background:#0b0b0b!important}}
+/* μία οθόνη: χωρίς μπάρα κύλισης και χωρίς το ύψος που κρυβόταν πίσω από τις μπάρες του Safari (26 DEC) */
+{N} #siteWrapper{{min-height:100vh!important;min-height:100svh!important}}
+{N} #siteWrapper::after{{content:none!important;animation:none!important}}
 /* όλη η πρώτη οθόνη */
 {B} #page .fluid-engine{{display:block!important;padding:0!important;margin:0!important;max-width:none!important;min-height:0!important}}
 {B} #page .content-wrapper{{padding:0!important;max-width:none!important}}
