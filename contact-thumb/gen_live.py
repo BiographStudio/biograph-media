@@ -40,6 +40,8 @@ def css(cid):
 {B} #page .content{{width:100%!important;max-width:none!important}}
 {B} #page .fe-block{{display:block!important;margin:0!important;width:auto!important;height:auto!important;transform:none!important}}
 {B} #page .page-section{{min-height:0!important;padding:0!important}}
+/* η παλιά φόρμα μένει στη σελίδα κρυφή, μέχρι το τελικό ok */
+{B} #page .fluid-engine .fe-block:has(.sqs-block-form){{display:none!important}}
 .fp{{--on:0;position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:#0b0b0b;font-family:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;color:#f7f6f3;text-align:left;-webkit-font-smoothing:antialiased;transition:--on 0s 99999s}}
 .fp:has(.q:active),.fp:has(#fpr:checked){{--on:1;transition:--on 0s 0s}}
 .fp :where(h1,h2,p){{margin:0;padding:0;font:inherit;letter-spacing:inherit;text-transform:none;color:inherit}}
@@ -106,5 +108,5 @@ if __name__=='__main__':
         # προεπισκόπηση μέσα στην πραγματική σελίδα: αλλάζει ο κώδικας, φεύγει η φόρμα
         i=s.index('<meta name="theme-color" content="#0B0B0B"><style>',s.index('<main'));j=s.index('</dl></div>',i)+11
         s=s[:i]+o+s[j:]
-        k=s.index('<div class="sqs-block website-component-block sqs-block-website-component sqs-block-form');s=s[:k]+'<div style="display:none" '+s[k+5:]
+        k=s.index('<div class="sqs-block website-component-block sqs-block-website-component sqs-block-form');pass
         open(f'live/prev-{l}.html','w').write(s)
