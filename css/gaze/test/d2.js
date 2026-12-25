@@ -1,3 +1,0 @@
-const T=[...document.querySelectorAll('.gzf>.s')].map(e=>e.offsetTop),o=[];const sl=m=>new Promise(r=>setTimeout(r,m));
-for(const s of [1,2,3,2,1,0,1,8,9,8,9,10,9,8,7,8,6,5,4,5,6,7,8,9,3,2,8]){scrollTo(0,T[s]);await sl(500);const bad={};let n=0;document.querySelectorAll('.gzf .st *').forEach(e=>{const c=getComputedStyle(e);if(!/gz/.test(c.animationName)||!e.getClientRects().length&&c.position!='absolute')return;for(let q=e;q&&!q.matches('.st');q=q.parentElement)if(getComputedStyle(q).display=='none')return;n++;if(!e.getAnimations().length){const k=e.parentElement.className+'>'+e.tagName+'.'+(e.className.baseVal||e.className);bad[k]=(bad[k]||0)+1}});o.push(s+' n'+n+' '+JSON.stringify(bad))}
-return o.join('\n')

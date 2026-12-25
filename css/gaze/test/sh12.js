@@ -1,5 +1,0 @@
-const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();
-const pg=async(f,W,H,tag,jobs,sel)=>{const p=await b.newPage({viewport:{width:W,height:H}});await p.goto('http://localhost:8123/'+f);await p.waitForTimeout(1000);const T=await p.evaluate(s=>[...document.querySelectorAll(s)].map(e=>e.getBoundingClientRect().top+scrollY),sel);let n=0;
-for(const [s,ts] of jobs){await p.evaluate(y=>scrollTo(0,y),T[s]);const t0=Date.now();for(const t of ts){const w=t-(Date.now()-t0);if(w>0)await p.waitForTimeout(w);await p.screenshot({path:`q/${tag}${String(n++).padStart(2,'0')}.jpg`,type:'jpeg',quality:75})}}await p.close()};
-const G='.gzf>.s';
-await Promise.all([pg('p12-en.html',390,760,'xa',[[2,[600,2000,3300,5200]],[9,[1500,3300,14000]]],G),pg('c12-en.html',390,760,'xb',[[2,[700,1500,2300,3100,3900,5200]]],G),pg('c12-el.html',390,560,'xc',[[2,[5200]]],G),pg('c12-el.html',1536,730,'xd',[[2,[1200,3700,5200]]],G),pg('p12-el.html',1536,730,'xe',[[2,[2000]],[9,[1500,14000]]],G)]);await b.close()})()
