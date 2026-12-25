@@ -1,0 +1,18 @@
+const {chromium}=require('playwright');const C=new Map();
+const net=async r=>{const u=r.request().url();if(u.includes('127.0.0.1'))return r.continue();if(!/\.css|\.svg|fonts\.gstatic/.test(u))return r.abort();if(!C.has(u))C.set(u,r.fetch().then(async x=>({status:x.status(),headers:{...x.headers(),'content-encoding':''},body:await x.body()})).catch(()=>null));const x=await C.get(u);return x?r.fulfill(x):r.abort()};
+const T0=Date.now();const A=process.argv[4]||8810,B=process.argv[5]||8812;
+(async()=>{const b=await chromium.launch();const pages=process.argv[2].split(',');const V=(process.argv[3]||'390x844m,820x1180m,1366x768,1536x730').split(',');const jobs=[];for(const p of pages)for(const v of V)jobs.push([p,v]);let bad=0,n=0,done=0;
+const snap=([k,f])=>{document.documentElement.classList.remove('wf-loading');document.body.classList.toggle('header--menu-open',k=='menu');scrollTo(0,f*(document.documentElement.scrollHeight-innerHeight));document.body.offsetHeight;
+return new Promise(y=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
+for(const a of document.getAnimations())if(a.timeline instanceof DocumentTimeline){try{a.pause();a.currentTime=2500}catch(e){}}
+const o=[],F=window.__F=[];const names=window.__N||(window.__N=[...getComputedStyle(document.body)].filter(x=>!x.startsWith('--')&&!/^(inline-size|block-size|min-inline|max-inline|min-block|max-block|margin-inline|margin-block|padding-inline|padding-block|border-inline|border-block|border-start|border-end|inset-inline|inset-block|perspective-origin|transform-origin|scroll-(margin|padding))/.test(x)));
+const h=s=>{let x=5381;for(let i=0;i<s.length;i++)x=(x*33^s.charCodeAt(i))|0;return x};
+const g=(e,q,l)=>{const s=getComputedStyle(e,q);if(q){const c=s.content;if(c=='none'||c=='normal')return}else if(s.display=='none')return void(o.push('N'),F.push([l,'display:none']));let r='';for(const k of names)r+=k+':'+s.getPropertyValue(k)+';';o.push(h(r));F.push([l,r])};
+for(const e of [document.documentElement,...document.querySelectorAll('body,body *')]){if(/^(SCRIPT|STYLE|LINK|PATH|SOURCE|BR|NOSCRIPT)$/i.test(e.tagName)||(e.parentElement&&e.parentElement.closest('svg')))continue;const l=e.tagName+'#'+e.id+'.'+(e.getAttribute('class')||'').trim().replace(/\s+/g,'.').slice(0,60);g(e,null,l);g(e,'::before',l+'::before');g(e,'::after',l+'::after')}
+y(o)})))};
+await Promise.all([0,1,2,3].map(async()=>{while(jobs.length){const [p,v]=jobs.shift();const m=v.endsWith('m');const [w,h]=v.replace('m','').split('x').map(Number);const S=[];
+for(const port of [A,B]){const c=await b.newContext({viewport:{width:w,height:h},isMobile:m,hasTouch:m});const t=await c.newPage();await t.route('**/*',net);await t.goto('http://127.0.0.1:'+port+'/'+p,{waitUntil:'domcontentloaded',timeout:30000}).catch(()=>{});await t.waitForFunction(()=>[...document.styleSheets].length>4).catch(()=>{});await t.waitForTimeout(250);S.push([t,c])}
+for(const st of [['top',0],['s',.2],['s',.45],['s',.75],['menu',0]]){const [x,y]=await Promise.all(S.map(z=>z[0].evaluate(snap,st)));n+=x.length;if(x.length!=y.length)console.log(p,v,st.join(),'LEN',x.length,y.length);const D=[];x.forEach((q,i)=>{if(q!==y[i])D.push(i)});bad+=D.length;
+if(D.length){const ix=D.slice(0,3);const [f,g]=await Promise.all(S.map(z=>z[0].evaluate(ix=>ix.map(i=>window.__F[i]),ix)));ix.forEach((_,i)=>{const s=f[i][1].split(';'),u=(g[i]||['',''])[1].split(';');console.log(p,v,st.join(),D.length,f[i][0],s.map((q,z)=>q!=u[z]?q.slice(0,60)+' → '+(u[z]||'').slice(0,60):0).filter(Boolean).slice(0,4).join(' | '))})}}
+for(const z of S)await z[1].close();done++}}));
+console.log('jobs',done,'compared',n,'bad',bad,((Date.now()-T0)/1000|0)+'s');await b.close()})()

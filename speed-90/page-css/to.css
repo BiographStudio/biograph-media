@@ -1,0 +1,12 @@
+@keyframes bio-wvc-wipe{from{translate:0 0}to{translate:-68vw 0}}
+@keyframes bio-wvc-hold{from{translate:0 0}to{translate:100vw 0}}
+@media screen and (max-width:767px){html body:not(#bio-x):not(#bio-y):not(#bio-z) .bgp-nk #film,html body:not(#bio-x):not(#bio-y):not(#bio-z) .bgp-fs #film,html body:not(#bio-x):not(#bio-y):not(#bio-z) .bgp-to #film{background-color:#fff !important}}
+@media (max-width:767px){html body:not(#a):not(#b):not(#c) #page .bgp.bgp-to #film .wvc{animation-name:wvcur, bio-wvc-wipe !important;animation-timeline:--c, --c !important;animation-timing-function:linear !important;animation-fill-mode:both !important;animation-range:contain 0 contain 60svh, contain 91.85% contain 98.05% !important}}
+@media (max-width:767px){html body:not(#a):not(#b):not(#c) #page .bgp.bgp-to #film .wvc>*{animation:bio-wvc-hold linear both !important;animation-timeline:--c !important;animation-range:contain 91.85% contain 98.05% !important}}
+html body:not(#a):not(#b):not(#c):not(#d) #page .bgp.bgp-to .ch .ht h2{font-size:0 !important;line-height:0 !important;color:transparent !important;width:28.78vw !important;max-width:none !important;height:13.045vw !important;margin:0 auto 10px !important;padding:0 !important;background:url("https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@2d8a9cde7c73cbdf4539174792cbc854fbe7c127/logos/white/titan-office.svg") center / contain no-repeat !important}
+@media (min-width:768px){html body:not(#a):not(#b):not(#c):not(#d) #page .bgp.bgp-to .ch .ht h2{width:223px !important;height:101px !important}}
+html body:not(#a):not(#b):not(#c):not(#d) #page .bgp.bgp-to .igx .av i{background:#0b0b0b url("https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@2d8a9cde7c73cbdf4539174792cbc854fbe7c127/logos/white/titan-office-word.svg") center / 70% auto no-repeat !important}
+html body:not(#a):not(#b):not(#c):not(#d) #page .bgp.bgp-to .igx .av i svg,html body:not(#a):not(#b):not(#c):not(#d) #page .bgp.bgp-to .igx .me svg{display:none !important}
+html body:not(#a):not(#b):not(#c):not(#d) #page .bgp.bgp-to .igx .me{background:#0b0b0b url("https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@2d8a9cde7c73cbdf4539174792cbc854fbe7c127/logos/white/titan-office-word.svg") center / 72% auto no-repeat !important}
+html body:not(#a):not(#b):not(#c):not(#d):not(#e) #page .bgp.bgp-to .ch .ht h2{width:37.414vw !important;height:16.959vw !important}
+@media (min-width:768px){html body:not(#a):not(#b):not(#c):not(#d):not(#e) #page .bgp.bgp-to .ch .ht h2{width:289.9px !important;height:131.3px !important}}

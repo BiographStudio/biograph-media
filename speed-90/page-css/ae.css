@@ -1,0 +1,12 @@
+@keyframes bio-wvc-wipe{from{translate:0 0}to{translate:-68vw 0}}
+@keyframes bio-wvc-hold{from{translate:0 0}to{translate:100vw 0}}
+html body .bgp.bgp-ae #film .wvc .ttl{color:var(--ttl)}
+html body .bgp.bgp-ae #film .wvc .lead{color:var(--txt)}
+@media (max-width:767px){html body:not(#a):not(#b):not(#c) #page .bgp.bgp-ae #film .wvc{animation-name:wvcur, bio-wvc-wipe !important;animation-timeline:--c, --c !important;animation-timing-function:linear !important;animation-fill-mode:both !important;animation-range:contain 0 contain 60svh, contain 90.51% contain 97.74% !important}}
+@media (max-width:767px){html body:not(#a):not(#b):not(#c) #page .bgp.bgp-ae #film .wvc>*{animation:bio-wvc-hold linear both !important;animation-timeline:--c !important;animation-range:contain 90.51% contain 97.74% !important}}
+html body:not(#a):not(#b):not(#c):not(#d) #page .bgp.bgp-ae .ch .ht h2{font-size:0 !important;line-height:0 !important;color:transparent !important;width:20.76vw !important;max-width:none !important;height:18.086vw !important;margin:0 auto 10px !important;padding:0 !important;background:url("https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@51681c88469014939d381423d1df0930b59251e5/logos/white/aether-development.svg") center / contain no-repeat !important}
+@media (min-width:768px){html body:not(#a):not(#b):not(#c):not(#d) #page .bgp.bgp-ae .ch .ht h2{width:161px !important;height:140.3px !important}}
+@media (max-width:767px){html body:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i) #page .bgp.bgp-ae #hero .ko h1{font-size:calc(18.416vw - 7.37px) !important}}
+@media (min-width:768px){html body:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i) #page .bgp.bgp-ae #hero .ko h1{font-size:min(21.5vw, 62.5svh - 194px, 18.416vw - 27.6px) !important;margin-bottom:.24em !important}}
+html body:not(#bio-x):not(#bio-y):not(#bio-z):not(#bio-w) #page .bgp-ae #film :is(h1,h2,h3){color:#0b0b0b !important}
+html body:not(#bio-x):not(#bio-y):not(#bio-z):not(#bio-w) #page .bgp-ae #film .pin>:not(.frow) p,html body:not(#bio-x):not(#bio-y):not(#bio-z):not(#bio-w) #page .bgp-ae #film .hd p{color:#8a867d !important}
