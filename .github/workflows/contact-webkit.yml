@@ -1,0 +1,18 @@
+name: contact-webkit
+on:
+  push:
+    branches: [claude/project-thread-w5j95i]
+    paths: [contact-thumb/webkit/t.js]
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright && npx playwright install --with-deps webkit
+          cd $GITHUB_WORKSPACE && NODE_PATH=/tmp/pw/node_modules node contact-thumb/webkit/t.js
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add contact-thumb/webkit && git commit -m "Contact: αποτέλεσμα ελέγχου WebKit" && git push
