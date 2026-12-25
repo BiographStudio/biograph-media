@@ -23,17 +23,17 @@ STATE='''@ .q g path:first-child{opacity:0}
 @ .two{visibility:visible}
 @ .two i,@ .two .r{opacity:1;transform:none}'''.replace('@ .q .c0,','').replace('g.c{','g.e{')
 def css(cid):
-    B=f'html body#collection-{cid}'
+    B=f'html body#collection-{cid}';N=B+''.join(f':not(#h{k})' for k in range(1,7))
     st=lambda pre:STATE.replace('@ ',pre+' ')
     return f'''<style>
 /* CONTACT «ΤΟ ΑΠΟΤΥΠΩΜΑ»: ακουμπάς τον αντίχειρα, παίρνει τα χρώματα του Αιγαίου και συστηνόμαστε (25 DEC) */
 @property --on{{syntax:"<number>";inherits:true;initial-value:0}}
 {B},{B} #siteWrapper,{B} #page,{B} #page .page-section{{background:#0b0b0b!important}}
-/* header: φωτεινό λογότυπο και burger, όπως ήταν */
-{B}:not(.header--menu-open) .header{{mix-blend-mode:normal!important}}
-{B}:not(.header--menu-open) .header .header-title-text a::after{{opacity:0!important;animation:none!important}}
-{B}:not(.header--menu-open) .header .header-title-text a::before{{opacity:1!important;animation:none!important}}
-{B}:not(.header--menu-open) .header .burger-inner{{filter:none!important;animation:none!important}}
+/* HEADER ΣΤΟ CONTACT: ΧΩΡΙΣ ΜΠΑΡΑ, ΛΕΥΚΟ WORDMARK ΚΑΙ BURGER (25 DEC) */
+{N} #header{{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+{N} #header .header-title-text a{{background:#fff!important}}
+{N} #header .burger-box :is(.top-bun,.bottom-bun){{background-color:#fff!important}}
+{N}:not(.header--menu-open) #siteWrapper>.cookie-banner-mount-point:empty{{background:#0b0b0b!important}}
 /* όλη η πρώτη οθόνη */
 {B} #page .fluid-engine{{display:block!important;padding:0!important;margin:0!important;max-width:none!important;min-height:0!important}}
 {B} #page .content-wrapper{{padding:0!important;max-width:none!important}}
