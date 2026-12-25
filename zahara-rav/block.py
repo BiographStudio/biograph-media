@@ -13,7 +13,8 @@ def block(lang,base):
 {S} .content{{height:auto!important}}
 {S} .fluid-engine{{animation:none!important;transform:none!important;display:block!important;height:auto!important;margin:0!important;padding:128px 64px!important}}
 {S} .fluid-engine>.fe-block{{position:relative!important;width:auto!important;height:auto!important;max-width:none!important;margin:0!important;transform:none!important}}
-{S} .fluid-engine{{display:flex!important;flex-direction:column!important;align-items:stretch!important}}
+{S} .fluid-engine{{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important}}
+{S} :is(.fe-block,.sqs-block,.sqs-block-content,.sqs-code-container){{background:none!important}}
 {S} .fluid-engine>.fe-block-{txt}{{order:2;margin-top:27px!important}}
 {S} .fe-block-{txt} h3{{position:absolute!important;width:1px!important;height:1px!important;margin:0!important;overflow:hidden!important;clip-path:inset(50%)!important}}
 {S} .fe-block-{txt} p{{margin:0!important;color:#5c5a55!important;text-align:center!important}}
