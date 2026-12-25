@@ -1,0 +1,42 @@
+# ΚΛΕΙΔΩΜΑ: έλεγχος του δημοσιευμένου site σε WebKit και σε εικονικό iPhone. Μόνο ανάγνωση.
+name: kleidoma-check
+on:
+  push:
+    branches: [claude/project-thread-tyqc4c]
+    paths: ['.github/workflows/kleidoma-check.yml', 'kleidoma/golden/**']
+permissions:
+  contents: write
+jobs:
+  webkit-live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix: { w: [390, 1536] }
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm init -y >/dev/null && npm i playwright && npx playwright install --with-deps webkit
+      - run: |
+          mkdir -p r
+          node kleidoma/lock/check.js golden live r/webkit-${{ matrix.w }}.json --engine=webkit --w=${{ matrix.w }} --pages=home,about,nikol-pilates,el-nikol-pilates,coffee-science,zahara,the-crete-collection,aether-development | tee r/webkit-${{ matrix.w }}.log
+      - if: always()
+        run: bash kleidoma/pilot/publish.sh live r
+  iphone-simulator:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix: { os: [macos-latest, macos-26] }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p r
+          xcrun simctl list devices available > r/devices-${{ matrix.os }}.txt
+          ID=$(grep -E 'iPhone 1[67]( Pro)? \(' r/devices-${{ matrix.os }}.txt | tail -1 | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b
+          for p in nikol-pilates ""; do
+            xcrun simctl openurl "$ID" "https://www.studiobiograph.com/$p"; sleep 45
+            xcrun simctl io "$ID" screenshot --type=jpeg "r/iphone-${{ matrix.os }}-${p:-home}.jpg"
+          done
+      - if: always()
+        run: bash kleidoma/pilot/publish.sh iphone r
