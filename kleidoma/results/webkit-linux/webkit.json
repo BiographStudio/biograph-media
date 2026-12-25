@@ -1,0 +1,262 @@
+{
+ "engine": "webkit",
+ "version": "27.2",
+ "runs": [
+  {
+   "name": "live",
+   "path": "nikol-pilates",
+   "m": {
+    "bg": "rgb(11, 11, 11)",
+    "align": 0.0078125,
+    "overflow": 0,
+    "scopeOver": -0.015625,
+    "frames": [
+     "469x264",
+     "469x264",
+     "469x264",
+     "469x264",
+     "469x264",
+     "469x264",
+     "469x264"
+    ],
+    "sticky": 0,
+    "menu": [
+     0,
+     664,
+     664
+    ]
+   },
+   "bad": []
+  },
+  {
+   "name": "live",
+   "path": "coffee-science",
+   "m": {
+    "bg": "rgb(11, 11, 11)",
+    "align": 0.0078125,
+    "overflow": 0,
+    "scopeOver": null,
+    "frames": [],
+    "sticky": 5,
+    "menu": [
+     0,
+     664,
+     664
+    ]
+   },
+   "bad": [
+    "Κανένα sticky content-wrapper"
+   ]
+  },
+  {
+   "name": "live",
+   "path": "home",
+   "m": {
+    "bg": "rgb(255, 255, 255)",
+    "align": 0.0078125,
+    "overflow": 0,
+    "scopeOver": null,
+    "frames": [],
+    "sticky": 0,
+    "menu": [
+     0,
+     664,
+     664
+    ]
+   },
+   "bad": []
+  },
+  {
+   "name": "σπασμένο μενού",
+   "path": "nikol-pilates",
+   "m": {
+    "bg": "rgb(11, 11, 11)",
+    "align": 0.0078125,
+    "overflow": 0,
+    "scopeOver": -0.015625,
+    "frames": [
+     "469x264",
+     "469x264",
+     "469x264",
+     "469x264",
+     "469x264",
+     "469x264",
+     "469x264"
+    ],
+    "sticky": 0,
+    "menu": [
+     0,
+     48,
+     664
+    ]
+   },
+   "bad": [
+    "Μενού σε όλη την οθόνη"
+   ]
+  },
+  {
+   "name": "σπασμένο μενού + κλείδωμα",
+   "path": "nikol-pilates",
+   "m": {
+    "bg": "rgb(11, 11, 11)",
+    "align": 0.0078125,
+    "overflow": 0,
+    "scopeOver": -0.015625,
+    "frames": [
+     "469x264",
+     "469x264",
+     "469x264",
+     "469x264",
+     "469x264",
+     "469x264",
+     "469x264"
+    ],
+    "sticky": 0,
+    "menu": [
+     0,
+     664,
+     664
+    ]
+   },
+   "bad": []
+  },
+  {
+   "name": "σπασμένα visuals",
+   "path": "nikol-pilates",
+   "m": {
+    "bg": "rgb(11, 11, 11)",
+    "align": 0.0078125,
+    "overflow": 0,
+    "scopeOver": -0.015625,
+    "frames": [
+     "469x300",
+     "469x300",
+     "469x300",
+     "469x300",
+     "469x300",
+     "469x300",
+     "469x300"
+    ],
+    "sticky": 0,
+    "menu": [
+     0,
+     664,
+     664
+    ]
+   },
+   "bad": [
+    "Web visuals 469x264"
+   ]
+  },
+  {
+   "name": "σπασμένα visuals + κλείδωμα",
+   "path": "nikol-pilates",
+   "m": {
+    "bg": "rgb(11, 11, 11)",
+    "align": 0.0078125,
+    "overflow": 0,
+    "scopeOver": -0.015625,
+    "frames": [
+     "469x264",
+     "469x264",
+     "469x264",
+     "469x264",
+     "469x264",
+     "469x264",
+     "469x264"
+    ],
+    "sticky": 0,
+    "menu": [
+     0,
+     664,
+     664
+    ]
+   },
+   "bad": []
+  },
+  {
+   "name": "σπασμένο Scope",
+   "path": "nikol-pilates",
+   "m": {
+    "bg": "rgb(11, 11, 11)",
+    "align": 0.0078125,
+    "overflow": 0,
+    "scopeOver": 56.8125,
+    "frames": [
+     "469x264",
+     "469x264",
+     "469x264",
+     "469x264",
+     "469x264",
+     "469x264",
+     "469x264"
+    ],
+    "sticky": 0,
+    "menu": [
+     0,
+     664,
+     664
+    ]
+   },
+   "bad": [
+    "Scope μέχρι το CTA"
+   ]
+  },
+  {
+   "name": "σπασμένο Scope + κλείδωμα",
+   "path": "nikol-pilates",
+   "m": {
+    "bg": "rgb(11, 11, 11)",
+    "align": 0.0078125,
+    "overflow": 0,
+    "scopeOver": -0.015625,
+    "frames": [
+     "469x264",
+     "469x264",
+     "469x264",
+     "469x264",
+     "469x264",
+     "469x264",
+     "469x264"
+    ],
+    "sticky": 0,
+    "menu": [
+     0,
+     664,
+     664
+    ]
+   },
+   "bad": []
+  },
+  {
+   "name": "χαμένο CSS",
+   "path": "nikol-pilates",
+   "m": {
+    "bg": "rgba(0, 0, 0, 0)",
+    "align": 0.0029296875,
+    "overflow": 0,
+    "scopeOver": 177.25,
+    "frames": [
+     "350x197",
+     "350x197",
+     "350x197",
+     "350x197",
+     "350x197",
+     "350x197",
+     "350x197"
+    ],
+    "sticky": 0,
+    "menu": [
+     0,
+     664,
+     664
+    ]
+   },
+   "bad": [
+    "Χρώμα φόντου",
+    "Scope μέχρι το CTA",
+    "Web visuals 469x264"
+   ]
+  }
+ ]
+}
