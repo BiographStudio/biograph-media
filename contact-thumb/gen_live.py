@@ -42,7 +42,7 @@ def css(cid):
 {B} #page .page-section{{min-height:0!important;padding:0!important}}
 /* η παλιά φόρμα μένει στη σελίδα κρυφή, μέχρι το τελικό ok */
 {B} #page .fluid-engine .fe-block:has(.sqs-block-form){{display:none!important}}
-.fp{{--on:0;position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:#0b0b0b;font-family:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;color:#f7f6f3;text-align:left;-webkit-font-smoothing:antialiased;transition:--on 0s 99999s}}
+.fp{{--on:0;max-width:none!important;padding:0!important;position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:#0b0b0b;font-family:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;color:#f7f6f3;text-align:left;-webkit-font-smoothing:antialiased;transition:--on 0s 99999s}}
 .fp:has(.q:active),.fp:has(#fpr:checked){{--on:1;transition:--on 0s 0s}}
 .fp :where(h1,h2,p){{margin:0;padding:0;font:inherit;letter-spacing:inherit;text-transform:none;color:inherit}}
 .fp a{{text-decoration:none!important;color:inherit}}
@@ -100,7 +100,7 @@ def page(l):
     a=[('WhatsApp',f'https://wa.me/306936678106?text={q(t["m"])}',' target="_blank" rel="noopener"'),(t['call'],'tel:+306936678106',''),('Email',f'mailto:{e}?subject={q(t["sub"])}&amp;body={q(t["m"])}','')]
     bs=''.join(f'<div class="r" style="transition-delay:{4.0+i*.13:.2f}s"><a href="{h}"{x}>{n_}</a></div>' for i,(n_,h,x) in enumerate(a))
     return f'''<meta name="theme-color" content="#0B0B0B">{css(CID[l])}
-<div class="fp"><input type="radio" id="fpr" name="fpr" autocomplete="off" aria-label="{t['aria']}"><div class="v"><label class="q" for="fpr">{v}</label><div class="tx"><div class="one"><h1>{words(t['t'],.15)}</h1><p class="p">{words(t['s'],.75,.05)}</p></div><div class="two" aria-live="polite"><h2>{words(t['t2'],1.7,.11)}</h2><p class="p">{words(t['p'],2.3,.045)}</p><div class="b3">{bs}</div><div class="dt r" style="transition-delay:3.7s"><a href="tel:+306936678106" data-t="{n}">{n}</a><a href="mailto:{e}" data-t="{e}">{e}</a></div></div></div></div></div>'''
+<div class="bgp fp"><input type="radio" id="fpr" name="fpr" autocomplete="off" aria-label="{t['aria']}"><div class="v"><label class="q" for="fpr">{v}</label><div class="tx"><div class="one"><h1>{words(t['t'],.15)}</h1><p class="p">{words(t['s'],.75,.05)}</p></div><div class="two" aria-live="polite"><h2>{words(t['t2'],1.7,.11)}</h2><p class="p">{words(t['p'],2.3,.045)}</p><div class="b3">{bs}</div><div class="dt r" style="transition-delay:3.7s"><a href="tel:+306936678106" data-t="{n}">{n}</a><a href="mailto:{e}" data-t="{e}">{e}</a></div></div></div></div></div>'''
 if __name__=='__main__':
     for l in CID:
         o=page(l);open(f'live/new-{l}.html','w').write(o);print(l,len(o))
