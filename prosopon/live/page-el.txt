@@ -384,6 +384,7 @@ html body data.bio-ps+video:not(#a):not(#b):not(#c):not(#d){position:relative!im
 #page .pr .pr-ko{--kb:calc(399px - .0535*(100vw - 40px));align-content:end;padding:0 0 var(--kb)}
 }
 #page .pr #pr-film .pr-hd p{max-width:340px;text-wrap:balance}
+#page .pr #pr-film .pr-frame:has(video){background:#0b0b0b}
 #page .pr #pr-c1:checked~.pr-cast .pr-p:nth-of-type(n+2){--o:1}
 #page .pr #pr-c2:checked~.pr-cast .pr-p:nth-of-type(n+3){--o:1}
 #page .pr #pr-c3:checked~.pr-cast .pr-p:nth-of-type(n+4){--o:1}

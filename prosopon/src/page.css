@@ -212,3 +212,5 @@ main>section+section{margin-top:-1px}
 .act{margin:0 0 113px}.act small{left:0;right:auto}.nima{top:auto;bottom:0;height:14px;background-position:0 -64px}
 .nima:after{top:7px}.ko{--kb:calc(399px - .0535*(100vw - 40px));align-content:end;padding:0 0 var(--kb)}}
 #film .hd p{max-width:340px;text-wrap:balance}
+/* Σκούρο φόντο στις οθόνες με video, μέχρι να φορτώσει το φιλμ */
+#film .frame:has(video){background:#0b0b0b}
