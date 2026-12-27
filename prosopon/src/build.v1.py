@@ -1,0 +1,89 @@
+# Prosopon project page · φτιάχνει το index.html (μόνο HTML + CSS, 1 μικρό script για τη γλώσσα)
+from fontTools.ttLib import TTFont
+from fontTools.varLib.instancer import instantiateVariableFont
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.transformPen import TransformPen
+from fontTools.pens.boundsPen import BoundsPen
+import os
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+f=instantiateVariableFont(TTFont(R+'/f/InterTight-latin.woff2'),{'wght':500});gs=f.getGlyphSet();cm=f.getBestCmap();U=f['head'].unitsPerEm
+def path(lines,ls=-.045,lh=.86):
+    d='';X=[1e9,-1e9];Y=[1e9,-1e9]
+    for r,t in enumerate(lines):
+        x=0
+        for ch in t:
+            g=cm[ord(ch)];p=SVGPathPen(gs,ntos=lambda v:str(round(v)));T=(1,0,0,-1,x,r*lh*U);gs[g].draw(TransformPen(p,T));d+=p.getCommands()
+            b=BoundsPen(gs);gs[g].draw(TransformPen(b,T))
+            if b.bounds:X=[min(X[0],b.bounds[0]),max(X[1],b.bounds[2])];Y=[min(Y[0],b.bounds[1]),max(Y[1],b.bounds[3])]
+            x+=gs[g].width+ls*U
+    return d,X[0],Y[0],X[1]-X[0],Y[1]-Y[0]
+def ko(lines,cls,label):
+    d,x,y,w,h=path(lines);B=60000
+    return f'<svg class="{cls}" viewBox="{x:.0f} {y:.0f} {w:.0f} {h:.0f}" role="img" aria-label="{label}" style="aspect-ratio:{w/h:.4f}"><path fill="#0B0B0B" fill-rule="nonzero" d="M{-B} {-B}V{B}H{B}V{-B}Z{d}"/></svg>',w/h,(w,h)
+def nz(d):return d
+KO,ar,_=ko(['Prosopon'],'kos','Prosopon')
+KN,arn,_=ko(['The Crete','Collection'],'kns','The Crete Collection')
+def t(en,el):return f'<span class="en">{en}</span><span class="el" lang="el">{el}</span>'
+FACES=[('The Witness','Ο μάρτυρας','Says nothing. Misses nothing.','Δεν λέει τίποτα. Δεν του ξεφεύγει τίποτα.',.34),
+('The Patron','Η προστάτιδα','Wore it first, and still does.','Το φόρεσε πρώτη και το φοράει ακόμα.',.50),
+('The Guest','Η καλεσμένη','Arrives late. Leaves last.','Έρχεται αργά. Φεύγει τελευταία.',.51),
+('The Stranger','Ο άγνωστος','Familiar, from a place you have never been.','Γνώριμος, από μέρος που δεν έχεις πάει.',.58),
+('The Muse','Η μούσα','Tired of waiting to be painted.','Βαρέθηκε να περιμένει να τη ζωγραφίσουν.',.47),
+('The Oracle','Ο μάντης','Sees better this way.','Έτσι βλέπει καλύτερα.',.42),
+('The Rebel','Η ανυπότακτη','Learned the pattern, then cut it.','Έμαθε το πατρόν και μετά το έκοψε.',.47)]
+MATS=[('silk','Silk','Μετάξι'),('chrome','Chrome','Χρώμιο'),('linen','Linen','Λινό'),('latex','Latex','Λάτεξ'),('gold','Gold','Χρυσός'),('velvet','Velvet','Βελούδο'),('porcelain','Porcelain','Πορσελάνη')]
+REELS=[('18:20','The walk','Η βόλτα','Before the show, on the roof. The first look tests its own shadow.','Πριν από το σόου, στην ταράτσα. Το πρώτο look δοκιμάζει τη σκιά του.'),
+('21:00','The show','Το σόου','One figure, one length of black cloth, no music for the first minute.','Μία μορφή, ένα μαύρο ύφασμα, κανένας ήχος στο πρώτο λεπτό.'),
+('00:15','The way home','Ο γυρισμός','The coat meets the street, and the street does the lighting.','Το παλτό βγαίνει στον δρόμο και ο δρόμος κάνει τον φωτισμό.')]
+def vid(n,cls='',m=None):
+    s=(f'<source media="(max-width:767px)" src="m/{m}.mp4" type="video/mp4">' if m else '')+f'<source src="m/{n}.mp4" type="video/mp4">'
+    return f'<video class="{cls}" autoplay muted loop playsinline preload="auto" poster="m/{n}.jpg">{s}</video>'
+def cta(h,en,el,x=''):
+    a=t(en,el);return f'<a class="cta" href="{h}"{x}><span>{a}</span><span aria-hidden="true">{a}</span></a>'
+def head(en,el,pe,pl,cls=''):return f'<div class="hd {cls}"><h2>{t(en,el)}</h2><p>{t(pe,pl)}</p></div>'
+fr=[]
+for i,alt in enumerate(['Prosopon homepage','Collection index, seven looks','Look page, Armour','Chapter two, The mask','Material selector','Private fitting']):
+    v=vid('s1') if i==0 else ''
+    fr.append(f'<div class="frame">{v}<img src="m/web-{i+1}.webp" alt="{alt}" loading="eager"></div>')
+faces=''.join(f'<label class="p" for="c{i+1}" style="--i:{i};--e:{e}"><span class="cl"><img src="m/face-{i+1}.webp" alt="{a}"></span><i class="dm"></i><span class="cp"><b>{t(a,b)}</b><span>{t(c,d)}</span></span></label>' for i,(a,b,c,d,e) in enumerate(FACES))
+rad=lambda n,k,labels,chk=0:''.join(f'<input type="radio" name="{n}" id="{k}{i+1}" class="rd" aria-label="{l}"{" checked" if chk==i+1 else ""}>' for i,l in enumerate(labels))
+pic=lambda k,s:f'<picture><source media="(max-aspect-ratio:1/1)" srcset="m/{k}-{s}-p.webp"><img src="m/{k}-{s}.webp" alt=""></picture>'
+mats=''.join(f'<div class="k" style="--i:{i}">{pic(k,"a")}<div class="lb">{pic(k,"b")}</div></div>' for i,(k,_,_) in enumerate(MATS))
+names=''.join(f'<span class="nm" style="--i:{i}">{t(a,b)}</span>' for i,(_,a,b) in enumerate(MATS))
+strip=''.join(f'<label for="m{i+1}" style="--i:{i}"><i style="background-image:url(m/{k}-t.webp)"></i><span class="tw"><span>{t(a,b)}</span><span aria-hidden="true">{t(a,b)}</span></span></label>' for i,(k,a,b) in enumerate(MATS))
+reels=''.join(f'<article><div class="rl">{vid(f"reel-{i+1}")}</div><div class="tm">{h}</div><div class="rt"><h3>{t(a,b)}</h3><p>{t(c,d)}</p></div></article>' for i,(h,a,b,c,d) in enumerate(REELS))
+css=open(R+'/src/page.css').read().replace('__AR__',f'{ar:.4f}').replace('__ARN__',f'{arn:.4f}').replace('__EMN__',f'{_[0]/U:.4f}')
+sel=''.join(f'#c{k}:checked~.cast .p:nth-of-type(n+{k+1})'+'{--o:1}' for k in range(1,7))+''.join(f'#c{k}:checked~.cast .p:nth-of-type({k})'+'{--n:1;cursor:default}#c%d:checked~.cast .p:nth-of-type(%d) .dm{opacity:0}#c%d:checked~.cast .p:nth-of-type(%d) .cp{opacity:1;transition-delay:.45s}'%(k,k,k,k) for k in range(1,8))
+sel+=''.join(f'#m{k}:checked~.stage .k:nth-child({k}),#m{k}:checked~.ui .nm:nth-child({k})'+'{opacity:1}'+f'#m{k}:checked~.ui .strip label:nth-child({k}) i'+'{opacity:1}'+f'#m{k}:checked~.ui .strip label:nth-child({k}) .tw>span:first-child'+'{opacity:0}'+f'#m{k}:checked~.ui .strip label:nth-child({k}) .tw>span+span'+'{opacity:1}' for k in range(1,8))
+html=f'''<!DOCTYPE html>
+<html lang="en" data-l="en"><head><meta charset="utf-8"><title>Prosopon</title>
+<meta name="claude:search" content="A case study page by Studio Biograph for Prosopon, a fashion house concept. It opens on film inside large letters, then shows the brief, six website screens, a row of seven black and white portraits that open on click, a face covered in seven materials, three night reels and the next project. English and Greek.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>
+{open(R+'/f/fonts.css').read().replace('url(','url(f/')}
+{css}
+{sel}
+</style></head><body>
+<header class="top"><a class="wm" href="https://www.studiobiograph.com/" target="_blank" rel="noopener">BIOGRAPH</a><button id="lg" type="button" aria-label="Language"><span class="en">ΕΛ</span><span class="el">EN</span></button></header>
+<main>
+<section id="hero"><div class="pin">{vid('hero','hv','hero-m')}<i class="sh"></i><i class="li"></i>
+<div class="ko">{KO}</div>
+<div class="ht"><h1>Prosopon</h1><p>{t('Face. Mask. Character.','Πρόσωπο. Μάσκα. Χαρακτήρας.')}</p></div>
+<div class="hb"><dl><dt>{t('Field','Κλάδος')}</dt><dd>{t('Fashion','Μόδα')}</dd><dt>{t('Scope','Αντικείμενο')}</dt><dd>Web Design · UX/UI · Creative Direction · AI Production · Brand Identity</dd></dl>
+<div class="act">{cta('#film','Explore the concept','Δες το concept')}<small>{t('A concept by Studio Biograph.','Concept του Studio Biograph.')}</small></div></div></div></section>
+<section id="brief"><span class="lab">{t('The brief','Το brief')}</span>
+<p class="lead">{t('Prosopon is a fashion house imagined by Studio Biograph. In ancient Greek one word named the face, the mask and the character, and the whole house is built on it. Studio Biograph created the name, the identity, the creative direction and the complete website.','Το Prosopon είναι ένας οίκος μόδας που φαντάστηκε το Studio Biograph. Στα αρχαία ελληνικά μία λέξη σήμαινε το πρόσωπο, τη μάσκα και τον χαρακτήρα, και πάνω της χτίστηκε όλος ο οίκος. Το Studio Biograph δημιούργησε το όνομα, την ταυτότητα, το creative direction και ολόκληρο το website.')}</p>
+<div class="words"><div><h3>{t('Goal','Στόχος')}</h3><p>{t('Give a new house the presence of an old one. A website where the image speaks first, every look can be read up close, and a private fitting is booked without leaving the story.','Ένας νέος οίκος με το κύρος ενός παλιού. Ένα website όπου πρώτα μιλά η εικόνα, κάθε look φαίνεται από κοντά και η ιδιωτική πρόβα κλείνεται χωρίς να βγεις από την ιστορία.')}</p></div>
+<div><h3>{t('Challenge','Πρόκληση')}</h3><p>{t('Luxury fashion online often follows one script: a film, a grid, a basket. This house had to be remembered after one visit, on a phone, with very few words.','Η πολυτελής μόδα στο διαδίκτυο ακολουθεί συχνά το ίδιο σενάριο: ένα φιλμ, ένα grid, ένα καλάθι. Αυτός ο οίκος έπρεπε να μένει στη μνήμη από την πρώτη επίσκεψη, στο κινητό, με ελάχιστα λόγια.')}</p></div>
+<div><h3>{t('Approach','Προσέγγιση')}</h3><p>{t('Three chapters from one word. The face is a portrait. The mask is made entirely in digital production. The character is followed out into the night. Black, white and a single red hold them together, and the three Os of the logo become the navigation.','Τρία κεφάλαια από μία λέξη. Το πρόσωπο είναι πορτρέτο. Η μάσκα γεννιέται εξ ολοκλήρου ψηφιακά. Τον χαρακτήρα τον ακολουθούμε έξω, στη νύχτα. Τα ενώνουν το μαύρο, το λευκό και ένα μόνο κόκκινο, ενώ τα τρία Ο του λογοτύπου γίνονται η πλοήγηση.')}</p></div></div></section>
+<section id="film"><i class="ln"></i><div class="pin">{head('The website','Το website','You come in through a face and leave with a fitting.','Μπαίνεις από ένα πρόσωπο και φεύγεις με μια πρόβα.')}<div class="row">{''.join(fr)}</div></div></section>
+<section id="face">{head('The face','Το πρόσωπο','Seven faces, chosen for character before beauty. Studio Biograph handled the selection, the crop and the grade, so seven strangers read as one house.','Επτά πρόσωπα, με κριτήριο τον χαρακτήρα πριν από την ομορφιά. Το Studio Biograph έκανε την επιλογή, το κάδρο και το grading, ώστε επτά άγνωστοι να μοιάζουν με έναν οίκο.','sp')}
+{rad('c','c',[x[0] for x in FACES],4)}<div class="cast">{faces}</div></section>
+<section id="mask">{rad('m','m',[x[1] for x in MATS])}<div class="stage">{mats}</div><i class="vg"></i>
+<div class="ui">{head('The mask','Η μάσκα','No shoot and no sample. One face was modelled, covered and lit in AI production, then dressed in seven materials. The folds never move, only the cloth changes.','Χωρίς φωτογράφιση και χωρίς δείγμα. Ένα πρόσωπο πλάστηκε, καλύφθηκε και φωτίστηκε με AI production και μετά ντύθηκε με επτά υλικά. Οι πτυχές μένουν ίδιες, αλλάζει μόνο το ύφασμα.')}
+<div class="nms" aria-hidden="true">{names}</div><div class="strip">{strip}</div></div></section>
+<section id="char">{head('The character','Ο χαρακτήρας','Clothes need a life. Three vertical films follow one evening, from the roof to the street, cut by Studio Biograph for the website and for social.','Τα ρούχα θέλουν ζωή. Τρία κάθετα φιλμ ακολουθούν ένα βράδυ, από την ταράτσα ως τον δρόμο, μονταρισμένα από το Studio Biograph για το website και τα social.','sp')}<div class="rls">{reels}</div></section>
+<section id="next"><span class="lab">{t('Next project','Επόμενο project')}</span><div class="nk">{vid('next')}{KN}</div><div class="nb">{cta('https://www.studiobiograph.com/work','Back to work','Πίσω στο work',' target="_blank" rel="noopener"')}{cta('https://www.studiobiograph.com/the-crete-collection','View project','Δες το project',' target="_blank" rel="noopener"')}</div></section>
+</main>
+<script>{{const r=document.documentElement;document.getElementById('lg').addEventListener('click',()=>{{const l=r.dataset.l==='en'?'el':'en';r.dataset.l=l;r.lang=l}})}}</script>
+</body></html>'''
+open(R+'/index.html','w').write(html);print(len(html),ar,arn)
