@@ -1,0 +1,114 @@
+{
+ "kladoi": {
+  "slug": "ypiresies-ana-klado",
+  "lang": "el",
+  "title": "Υπηρεσίες ανά κλάδο",
+  "desc": "Ιστοσελίδες, e-shop και branding για ξενοδοχεία, εστιατόρια, δικηγόρους, γιατρούς και άλλους κλάδους. Βρείτε τον κλάδο σας και δείτε σχετικά έργα.",
+  "cid": "6b35b72132edaa0c775dcf62"
+ },
+ "viles": {
+  "slug": "kataskevi-istoselidas-gia-viles",
+  "lang": "el",
+  "title": "Κατασκευή ιστοσελίδας για βίλες και καταλύματα",
+  "desc": "Σχεδιασμός και κατασκευή ιστοσελίδων για βίλες και τουριστικά καταλύματα. Φωτογραφίες, διαθεσιμότητα και απευθείας κρατήσεις, εύκολα και από το κινητό.",
+  "cid": "6b35b7412b1d0f3efeebd229"
+ },
+ "villas": {
+  "slug": "villa-website-design-greece",
+  "lang": "en",
+  "title": "Villa website design in Greece",
+  "desc": "Websites for villas and boutique stays in Greece. Photography, availability and direct booking, designed for the phone first by an Athens studio.",
+  "cid": "6b35b73976d0fc6989fabb55"
+ },
+ "athina": {
+  "slug": "sxediasmos-istoselidon-athina",
+  "lang": "el",
+  "title": "Σχεδιασμός ιστοσελίδων στην Αθήνα",
+  "desc": "Σχεδιασμός και κατασκευή ιστοσελίδων από το ανεξάρτητο δημιουργικό studio Biograph στην Αθήνα. Web design, UX/UI, ανάπτυξη, branding και φωτογράφιση.",
+  "cid": "6b35b743d41f7041b763c65e"
+ },
+ "athens": {
+  "slug": "web-design-athens",
+  "lang": "en",
+  "title": "Web design studio in Athens, Greece",
+  "desc": "Bespoke websites, designed and built by an independent creative studio in Athens. Web design, UX/UI, development and branding under one direction.",
+  "cid": "6b35b74076d0fc6989fabbe8"
+ },
+ "xenodocheia": {
+  "slug": "kataskevi-istoselidon-gia-xenodocheia",
+  "lang": "el",
+  "title": "Κατασκευή ιστοσελίδων για ξενοδοχεία",
+  "desc": "Ιστοσελίδες για ξενοδοχεία, boutique hotels και ενοικιαζόμενα δωμάτια. Σελίδες δωματίων, σύνδεση με σύστημα κρατήσεων και πολύγλωσσο περιεχόμενο.",
+  "cid": "6b35b744a564c43165810af3"
+ },
+ "dikigoroi": {
+  "slug": "kataskevi-istoselidas-gia-dikigorous",
+  "lang": "el",
+  "title": "Κατασκευή ιστοσελίδας για δικηγόρους",
+  "desc": "Ιστοσελίδες για δικηγόρους και δικηγορικές εταιρείες, με σεβασμό στον Κώδικα Δικηγόρων. Τομείς δικαίου, βιογραφικά και άμεση επικοινωνία.",
+  "cid": "6b35b7456bf34f5de3f0d5c9"
+ },
+ "giatroi": {
+  "slug": "kataskevi-istoselidas-gia-giatrous",
+  "lang": "el",
+  "title": "Κατασκευή ιστοσελίδας για γιατρούς και οδοντιάτρους",
+  "desc": "Ιστοσελίδες για ιατρεία, οδοντιατρεία και κλινικές. Ειδικότητα, υπηρεσίες, ωράριο και ραντεβού, σύμφωνα με τον Κώδικα Ιατρικής Δεοντολογίας.",
+  "cid": "6b35b7475f68a76affbec953"
+ },
+ "psychologoi": {
+  "slug": "kataskevi-istoselidas-gia-psychologous",
+  "lang": "el",
+  "title": "Κατασκευή ιστοσελίδας για ψυχολόγους",
+  "desc": "Ιστοσελίδες για ψυχολόγους και ψυχοθεραπευτές. Ήρεμος σχεδιασμός, κατανοητά κείμενα και σεβασμός στον Κώδικα Δεοντολογίας και στο απόρρητο.",
+  "cid": "6b35b748d82e944e13cf604b"
+ },
+ "kommotiria": {
+  "slug": "kataskevi-istoselidas-gia-kommotiria",
+  "lang": "el",
+  "title": "Ιστοσελίδα για κομμωτήρια και ινστιτούτα αισθητικής",
+  "desc": "Κατασκευή ιστοσελίδας και λογότυπο για κομμωτήρια, νύχια και ινστιτούτα αισθητικής. Υπηρεσίες, τιμές, ομάδα και online ραντεβού από το κινητό.",
+  "cid": "6b35b74afd60f96fab8ac3ee"
+ },
+ "kataskeves": {
+  "slug": "kataskevi-istoselidas-gia-kataskevastikes",
+  "lang": "el",
+  "title": "Ιστοσελίδα για κατασκευαστικές και αρχιτέκτονες",
+  "desc": "Κατασκευή ιστοσελίδας για κατασκευαστικές εταιρείες, αρχιτέκτονες και μηχανικούς. Παρουσίαση έργων, τεχνικά στοιχεία και αιτήματα συνεργασίας.",
+  "cid": "6b35b74b5f68a76affbec9ca"
+ },
+ "estiatoria": {
+  "slug": "kataskevi-istoselidas-gia-estiatoria",
+  "lang": "el",
+  "title": "Κατασκευή ιστοσελίδας για εστιατόρια και καφέ",
+  "desc": "Ιστοσελίδες για εστιατόρια, καφέ και catering. Μενού που διαβάζεται εύκολα στο κινητό, κρατήσεις, τοποθεσία και φωτογραφίες που ανοίγουν την όρεξη.",
+  "cid": "6b35b74c6f002474becee29b"
+ },
+ "eshop": {
+  "slug": "kataskevi-eshop",
+  "lang": "el",
+  "title": "Κατασκευή e-shop με σχεδιασμό από την αρχή",
+  "desc": "Σχεδιασμός και κατασκευή e-shop για καλλυντικά, μόδα, τρόφιμα και εξειδικευμένα προϊόντα. Εύκολη αναζήτηση, καθαρές σελίδες προϊόντων και απλή αγορά.",
+  "cid": "6b35b74e62d9f64116063d1b"
+ },
+ "branding": {
+  "slug": "etairiki-taftotita-logotypo",
+  "lang": "el",
+  "title": "Λογότυπο, εταιρική ταυτότητα και rebranding",
+  "desc": "Σχεδιασμός λογοτύπου, εταιρική ταυτότητα και rebranding από δημιουργικό studio στην Αθήνα. Δείτε τι χρειάζεται η επιχείρησή σας και τι περιλαμβάνει.",
+  "cid": "6b35b74fd82e944e13cf60ad"
+ },
+ "pilates": {
+  "slug": "kataskevi-istoselidas-gia-pilates-gymnastiria",
+  "lang": "el",
+  "title": "Ιστοσελίδα για pilates studio και γυμναστήριο",
+  "desc": "Κατασκευή ιστοσελίδας για pilates studio, yoga και γυμναστήρια. Προγράμματα, εκπαιδευτές, τιμές και κράτηση πρώτου μαθήματος, εύκολα από το κινητό.",
+  "cid": "6b35b750d82e944e13cf60ce"
+ },
+ "kostos": {
+  "slug": "poso-kostizei-mia-istoselida",
+  "lang": "el",
+  "title": "Πόσο κοστίζει μια ιστοσελίδα το 2027; Τιμές στην Ελλάδα",
+  "desc": "Ενδεικτικές τιμές για εταιρικές ιστοσελίδες, καταλύματα και e-shop στην Ελλάδα, ετήσια έξοδα και οκτώ ερωτήσεις που πρέπει να κάνετε πριν υπογράψετε.",
+  "cid": "6b35b752c1f9c5715d94ad12"
+ }
+}

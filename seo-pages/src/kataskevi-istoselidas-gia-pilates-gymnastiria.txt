@@ -1,0 +1,113 @@
+<div class="bgp seo" lang="el">
+<style>/* ΜΕΝΟΥ ΤΗΣ ΣΕΛΙΔΑΣ (αντίγραφο των κανόνων του Capabilities) */
+.collection-6b35b750d82e944e13cf60ce .header-menu-nav-wrapper .header-menu-nav-item:nth-child(10){display:block !important;grid-row-start:7 !important;grid-row-end:8 !important;grid-column-start:2 !important;grid-column-end:3 !important}.collection-6b35b750d82e944e13cf60ce .header-menu-nav-wrapper .header-menu-nav-item:nth-child(20){display:block !important;grid-row-start:4 !important;grid-row-end:5 !important;grid-column-start:1 !important;grid-column-end:6 !important}.collection-6b35b750d82e944e13cf60ce .header-menu-nav-wrapper .header-menu-nav-item:nth-child(21){display:block !important;grid-row-start:3 !important;grid-row-end:4 !important;grid-column-start:1 !important;grid-column-end:6 !important}.collection-6b35b750d82e944e13cf60ce .header-menu-nav-wrapper .header-menu-nav-item:nth-child(22){display:block !important;grid-row-start:2 !important;grid-row-end:3 !important;grid-column-start:1 !important;grid-column-end:6 !important}.collection-6b35b750d82e944e13cf60ce .header-menu-nav-wrapper .header-menu-nav-item:nth-child(24){display:block !important;grid-row-start:1 !important;grid-row-end:2 !important;grid-column-start:1 !important;grid-column-end:6 !important}@media (hover:hover){.collection-6b35b750d82e944e13cf60ce .header-menu-nav-wrapper:has(.header-menu-nav-item:nth-child(10):hover) .header-menu-nav-item:nth-last-child(9) a{color:#ecebe7 !important;font-weight:600;-webkit-mask-position:100% 0;mask-position:100% 0}.collection-6b35b750d82e944e13cf60ce .header-menu-nav-wrapper:has(.header-menu-nav-item:nth-child(10):hover) .header-menu-nav-item:nth-last-child(8) a,.collection-6b35b750d82e944e13cf60ce .header-menu-nav-wrapper:has(.header-menu-nav-item:nth-child(10):hover) .header-menu-nav-item:nth-last-child(7) a{transform:translatex(10px)}}.collection-6b35b750d82e944e13cf60ce .header-menu-nav-wrapper:has(.header-menu-nav-item:nth-child(20):hover) .header-menu-nav-item:nth-last-child(1) a,.collection-6b35b750d82e944e13cf60ce .header-menu-nav-wrapper:has(.header-menu-nav-item:nth-child(21):hover) .header-menu-nav-item:nth-last-child(2) a,.collection-6b35b750d82e944e13cf60ce .header-menu-nav-wrapper:has(.header-menu-nav-item:nth-child(22):hover) .header-menu-nav-item:nth-last-child(3) a,.collection-6b35b750d82e944e13cf60ce .header-menu-nav-wrapper:has(.header-menu-nav-item:nth-child(24):hover) .header-menu-nav-item:nth-last-child(4) a{opacity:1 !important}.collection-6b35b750d82e944e13cf60ce .header-menu-nav-wrapper .header-menu-nav-item:nth-last-child(8) a{pointer-events:none}body#collection-6b35b750d82e944e13cf60ce .header-menu .header-menu-nav-wrapper .header-menu-nav-item:nth-last-child(-n+4) .header-menu-nav-item-content{position:relative;-webkit-text-fill-color:transparent}body#collection-6b35b750d82e944e13cf60ce .header-menu .header-menu-nav-wrapper .header-menu-nav-item:nth-last-child(-n+4) .header-menu-nav-item-content:before{-webkit-text-fill-color:currentColor}body#collection-6b35b750d82e944e13cf60ce .header-menu .header-menu-nav-wrapper .header-menu-nav-item:nth-last-child(-n+4) .header-menu-nav-item-content:after{position:absolute;top:0;left:50px;-webkit-text-fill-color:currentColor;white-space:nowrap}@media screen and (max-width:767px){body#collection-6b35b750d82e944e13cf60ce .header-menu .header-menu-nav-wrapper .header-menu-nav-item:nth-last-child(-n+4) .header-menu-nav-item-content:after{left:42px}}body#collection-6b35b750d82e944e13cf60ce .header-menu .header-menu-nav-wrapper .header-menu-nav-item:nth-last-child(4) .header-menu-nav-item-content:after{content:"Έργα"}body#collection-6b35b750d82e944e13cf60ce .header-menu .header-menu-nav-wrapper .header-menu-nav-item:nth-last-child(3) .header-menu-nav-item-content:after{content:"Σχετικά"}body#collection-6b35b750d82e944e13cf60ce .header-menu .header-menu-nav-wrapper .header-menu-nav-item:nth-last-child(2) .header-menu-nav-item-content:after{content:"Υπηρεσίες"}body#collection-6b35b750d82e944e13cf60ce .header-menu .header-menu-nav-wrapper .header-menu-nav-item:nth-last-child(1) .header-menu-nav-item-content:after{content:"Επικοινωνία"}body#collection-6b35b750d82e944e13cf60ce .header-menu .header-menu-nav-wrapper .header-menu-nav-item:nth-last-child(9) a,body#collection-6b35b750d82e944e13cf60ce .header-menu .header-menu-nav-wrapper .header-menu-nav-item:nth-last-child(8) a{position:relative;-webkit-text-fill-color:transparent}body#collection-6b35b750d82e944e13cf60ce .header-menu .header-menu-nav-wrapper .header-menu-nav-item:nth-last-child(9) a:after,body#collection-6b35b750d82e944e13cf60ce .header-menu .header-menu-nav-wrapper .header-menu-nav-item:nth-last-child(8) a:after{position:absolute;left:0;top:auto;-webkit-text-fill-color:currentColor;white-space:nowrap}body#collection-6b35b750d82e944e13cf60ce .header-menu .header-menu-nav-wrapper .header-menu-nav-item:nth-last-child(9) a:after{content:"English"}body#collection-6b35b750d82e944e13cf60ce .header-menu .header-menu-nav-wrapper .header-menu-nav-item:nth-last-child(8) a:after{content:"Ελληνικά"}body#collection-6b35b750d82e944e13cf60ce .header-menu .header-menu-nav-wrapper .header-menu-nav-item:nth-last-child(5):before{content:"ΤΗΛ."}body#collection-6b35b750d82e944e13cf60ce .header-menu .header-menu-nav-wrapper .header-menu-nav-item:nth-last-child(9):before{content:"ΓΛΩΣΣΑ"}body.collection-6b35b750d82e944e13cf60ce{background-color:#0b0b0b !important}
+/* ΓΛΩΣΣΑ ΣΤΟ ΜΕΝΟΥ: το link πάει στην ίδια σελίδα, στην άλλη γλώσσα */
+.lgx{display:none;position:absolute;z-index:99;left:calc(50vw - 72px);top:calc(50svh + 170px);width:84px;height:46px;font-size:0;color:transparent;-webkit-tap-highlight-color:transparent}
+@media (min-width:768px){.lgx{left:calc(58vw + 66px);top:calc(50svh + 231px);width:92px;height:46px}}
+body.header--menu-open .lgx{display:block}
+body.header--menu-open .header *{pointer-events:none!important}
+body.header--menu-open .header :is(a,button),body.header--menu-open .header :is(a,button) *{pointer-events:auto!important}
+body.header--menu-open .header .header-menu-nav-wrapper .header-menu-nav-item:nth-child(10),body.header--menu-open .header .header-menu-nav-wrapper .header-menu-nav-item:nth-child(10) *{pointer-events:none!important}
+body.header--menu-open .header .header-menu-nav-wrapper .header-menu-nav-item a[href="/home"],body.header--menu-open .header .header-menu-nav-wrapper .header-menu-nav-item a[href="/home"] *{pointer-events:none!important}
+body.header--menu-open:has(.lgx:hover) .header .header-menu-nav-wrapper .header-menu-nav-item:nth-child(10) a{color:#ecebe7!important;-webkit-mask-position:100% 0;mask-position:100% 0}
+html body#collection-6b35b750d82e944e13cf60ce:not(#zz1):not(#zz2):not(#zz3) .header .header-menu .header-menu-nav-wrapper .header-menu-nav-item:has(>a[href="/ai-productions"]){display:none!important}html body#collection-6b35b750d82e944e13cf60ce:not(#zz1):not(#zz2):not(#zz3) .header .header-menu .header-menu-nav-wrapper .header-menu-nav-item:has(>a[href="/el-ai-productions"]){display:block!important}
+</style>
+<style>/* ΣΕΛΙΔΑ SEO (31 DEC 2026): όλο το CSS μόνο μέσα στο .seo */
+#page .seo img{height:auto}#page .seo :is(h1,h2,h3){color:inherit}
+#page .seo{color-scheme:light;--ink:#0B0B0B;--paper:#ECEBE7;--m:64px;--sec:128px;--th:67px}
+#page .seo *{box-sizing:border-box;min-width:0;margin:0}
+#page .seo{background:#fff;color:var(--ink);font:300 18px/1.5 "Inter Tight",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+#page .seo img{display:block;width:100%}
+#page .seo a{color:inherit;text-decoration:none}
+#page .seo ul,#page .seo ol{list-style:none;padding:0}
+#page .seo [hidden]{display:none!important}
+#page .seo .seo-hd{display:flex;justify-content:space-between;align-items:center;height:78px;padding:0 var(--m);color:#fff}
+#page .seo .seo-hd.seo-ov{position:absolute;inset:0 0 auto;z-index:2}
+#page .seo h1,#page .seo h2{font-weight:300;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
+#page .seo h1{font-size:clamp(40px,6.2vw,96px)}
+#page .seo h2{font-size:clamp(34px,4.4vw,68px);max-width:17em}
+#page .seo h3{font-size:22px;font-weight:400;line-height:1.25;letter-spacing:-.01em}
+#page .seo section{padding:var(--sec) var(--m)}
+#page .seo .seo-lt{background:#fff}
+#page .seo .seo-pp{background:var(--paper)}
+#page .seo .seo-ink{background:var(--ink);color:#F7F6F3}
+#page .seo .seo-lt p,#page .seo .seo-pp p{color:#5f5e5a}
+#page .seo .seo-ink h1,#page .seo .seo-ink h2,#page .seo .seo-ink h3{color:#CFCDC7}
+#page .seo h2+.seo-tx{margin-top:16px}
+#page .seo .seo-tx{font-size:19px;max-width:36em;text-wrap:pretty}
+#page .seo .seo-lead{font-size:clamp(26px,3vw,42px);line-height:1.16;letter-spacing:-.018em;max-width:25em;text-wrap:pretty}
+#page .seo .seo-lt .seo-lead{color:var(--ink)}
+#page .seo .seo-lead+.seo-rows{margin-top:74px}
+#page .seo h2+.seo-rows,#page .seo h2+.seo-faq,#page .seo h2+.seo-lead{margin-top:var(--th)}
+#page .seo .seo-lead+.seo-tx{margin-top:40px}
+#page .seo .seo-rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 48px}
+#page .seo .seo-rows p{margin-top:10px;max-width:26em}
+#page .seo .seo-cta{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 26px;border:1px solid currentColor;border-radius:3px;font-size:12px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;margin-top:43px;transition:background .3s,color .3s}
+#page .seo .seo-cta:hover{background:#F7F6F3;color:var(--ink);font-weight:700}
+#page .seo .seo-hero{position:relative;color:#fff;height:100svh;min-height:560px;background:var(--ink)}
+#page .seo .seo-hero picture,#page .seo .seo-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#page .seo .seo-hero picture::after{content:"";position:absolute;inset:0;background:linear-gradient(#0006,#0000 22%,#0000 35%,#000c)}
+#page .seo .seo-hero>div:last-child{position:absolute;inset:auto var(--m) 64px}
+#page .seo .seo-hero h1{max-width:12em}
+#page .seo .seo-hero p{font-size:21px;margin-top:16px;max-width:30em;text-wrap:balance}
+#page .seo .seo-phones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin-top:var(--th)}
+#page .seo .seo-phones img{border-radius:7%/3.3%;aspect-ratio:1170/2532;object-fit:cover}
+#page .seo .seo-phones h3{margin-top:22px}
+#page .seo .seo-phones p{font-size:16px;margin-top:6px}
+#page .seo .seo-faq{max-width:1000px}
+#page .seo .seo-faq details{border-top:1px solid #0b0b0b2e}
+#page .seo .seo-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;padding:22px 0;font-size:21px;line-height:1.3;font-weight:400}
+#page .seo .seo-faq summary::-webkit-details-marker{display:none}
+#page .seo .seo-faq summary::after{content:"+";font-weight:300;font-size:26px;line-height:1}
+#page .seo .seo-faq [open] summary::after{content:"−"}
+#page .seo .seo-faq p{padding:0 60px 28px 0;max-width:42em}
+#page .seo .seo-faq p a{font-weight:500;color:var(--ink)}
+#page .seo .seo-end p{margin-top:16px}
+#page .seo a:focus-visible,#page .seo summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:1000px){#page .seo .seo-rows{grid-template-columns:1fr 1fr}
+#page .seo .seo-phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--m)*-1);padding-inline:var(--m);scroll-padding-left:var(--m);scrollbar-width:none}
+#page .seo .seo-phones figure{flex:0 0 min(66vw,300px);scroll-snap-align:start}
+}
+@media(max-width:760px){#page .seo{--m:20px;--sec:88px;--th:43px}
+#page .seo{font-size:17px}
+#page .seo .seo-tx{font-size:18px}
+#page .seo .seo-rows{grid-template-columns:1fr;gap:32px}
+#page .seo .seo-lead+.seo-rows{margin-top:48px}
+#page .seo .seo-hd{height:64px}
+#page .seo .seo-hero>div:last-child{bottom:44px}
+#page .seo .seo-hero h1{font-size:42px}
+#page .seo .seo-hero p{font-size:19px}
+#page .seo .seo-faq summary{font-size:19px}
+#page .seo .seo-faq p{padding-right:20px}
+}
+#page .seo .seo-lh picture::after{background:linear-gradient(#0005,#0000 22%,#0000 30%,#000b)!important}
+#page .seo .seo-qa{margin-top:var(--th)}
+#page .seo .seo-qa p{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:baseline;padding:26px 0;border-top:1px solid #0b0b0b2e}
+#page .seo .seo-qa b{font-weight:300;font-size:clamp(28px,3.5vw,54px);line-height:1.08;letter-spacing:-.03em;color:var(--ink)}
+#page .seo .seo-phones.seo-three{grid-template-columns:repeat(3,minmax(0,300px));gap:56px;justify-content:space-between}
+#page .seo .seo-ink .seo-phones p{color:#F7F6F3}
+#page .seo .seo-duo{display:grid;grid-template-columns:1fr 1.15fr;gap:80px;align-items:end}
+#page .seo .seo-duo img{aspect-ratio:4/5;object-fit:cover}
+#page .seo .seo-duo .seo-tx+.seo-tx{margin-top:16px}
+#page .seo .seo-duo h2{font-size:clamp(34px,3.9vw,60px)}
+@media(max-width:1000px){#page .seo .seo-duo{gap:40px}
+#page .seo .seo-phones.seo-three{gap:24px;justify-content:flex-start}
+}
+@media(max-width:760px){#page .seo .seo-qa p{grid-template-columns:1fr;gap:8px;padding:22px 0}
+#page .seo .seo-duo{grid-template-columns:1fr}
+}
+#page .seo .seo-ink .seo-lead{color:#F7F6F3}
+#page .seo section.seo-lt+section.seo-lt{padding-top:0}
+#page .seo :is(h1,h2,h3,p,dl,dt,dd,b,span,a,li,summary,i){font-family:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif}
+#page .seo{position:relative;text-align:left}#page .seo :is(p,ul,ol,dl,dd,figure){padding:0}
+</style>
+<a class="lgx" href="/capabilities">English</a>
+<div class="seo-hero seo-full seo-lh"><div class="seo-hd seo-ov" aria-hidden="true"></div><picture><source media="(max-width:760px)" srcset="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/p-hero-m-1100.webp"><img fetchpriority="high" src="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/p-hero-2000.webp" srcset="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/p-hero-600.webp 600w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/p-hero-1000.webp 1000w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/p-hero-1500.webp 1500w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/p-hero-2000.webp 2000w" sizes="100vw" width="2000" height="1333" alt="Άσκηση κλασικού Pilates σε reformer"></picture><div><h1>Ιστοσελίδα για pilates studio και γυμναστήρια</h1><p>Ο επισκέπτης θέλει να δει τον χώρο, να καταλάβει το μάθημα και να κλείσει το πρώτο του ραντεβού.</p></div></div>
+<section class="seo-lt"><p class="seo-lead">Όποιος ψάχνει studio στη γειτονιά του βλέπει παντού τις ίδιες φωτογραφίες και τις ίδιες υποσχέσεις. Η ιστοσελίδα σας μπορεί να δείξει αυτό που δεν αντιγράφεται: τον χώρο, τους ανθρώπους και τον τρόπο που διδάσκετε.</p></section>
+<section class="seo-pp"><h2>Τι ρωτά κάποιος πριν από το πρώτο μάθημα</h2><div class="seo-qa"><p><b>Είναι για μένα;</b>Επίπεδο, ηλικία, τραυματισμοί. Μια σύντομη απάντηση για αρχάριους βοηθά περισσότερο από μια λίστα με οφέλη.</p><p><b>Ποιος διδάσκει;</b>Σπουδές, εμπειρία και μια αληθινή φωτογραφία.</p><p><b>Τι γίνεται στο μάθημα;</b>Διάρκεια, αριθμός ατόμων και εξοπλισμός, για κάθε πρόγραμμα ξεχωριστά.</p><p><b>Πότε και πόσο;</b>Εβδομαδιαίο πρόγραμμα και τιμές, ή έστω από πού ξεκινούν.</p><p><b>Πώς κλείνω;</b>Τηλέφωνο, φόρμα ή online κράτηση, πάντα στο ίδιο σημείο της οθόνης.</p></div></section>
+<section class="seo-ink"><h2>Nikol Pilates</h2><p class="seo-tx">Κλασικό Pilates στην Αθήνα από το 2003. Το Studio Biograph σχεδίασε το λογότυπο, φωτογράφισε πραγματικά μαθήματα και δημιούργησε την ιστοσελίδα, με ξεχωριστή σελίδα για κάθε πρόγραμμα.</p><div class="seo-phones seo-three"><figure><img loading="lazy" src="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/p-1-800.webp" srcset="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/p-1-600.webp 600w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/p-1-800.webp 800w" sizes="(max-width:1000px) 66vw, 20vw" width="800" height="1731" alt="Το πρόγραμμα"><figcaption><h3>Το πρόγραμμα</h3><p>Εξοπλισμός, μορφή και διάρκεια σε μία οθόνη.</p></figcaption></figure><figure><img loading="lazy" src="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/p-3-800.webp" srcset="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/p-3-600.webp 600w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/p-3-800.webp 800w" sizes="(max-width:1000px) 66vw, 20vw" width="800" height="1731" alt="Το μενού"><figcaption><h3>Το μενού</h3><p>Τέσσερις επιλογές και κράτηση, τίποτα περιττό.</p></figcaption></figure><figure><img loading="lazy" src="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/p-2-800.webp" srcset="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/p-2-600.webp 600w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/p-2-800.webp 800w" sizes="(max-width:1000px) 66vw, 20vw" width="800" height="1731" alt="Η επικοινωνία"><figcaption><h3>Η επικοινωνία</h3><p>Κλήση ή email, για να οριστεί το πρώτο μάθημα.</p></figcaption></figure></div><a class="seo-cta" href="/el-nikol-pilates">Δείτε το έργο</a></section>
+<section class="seo-lt seo-duo"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/p-hands-2000.webp" srcset="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/p-hands-600.webp 600w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/p-hands-1000.webp 1000w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/p-hands-1500.webp 1500w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/p-hands-2000.webp 2000w" sizes="100vw" width="2000" height="1333" alt="Μάθημα στο studio της Νικόλ"><div><h2>Αληθινά μαθήματα, όχι έτοιμες φωτογραφίες</h2><p class="seo-tx">Οι φωτογραφίες από τράπεζες εικόνων δείχνουν έναν χώρο που δεν είναι δικός σας. Ο πελάτης το καταλαβαίνει μόλις ανοίξει την πόρτα.</p><p class="seo-tx">Μια φωτογράφιση την ώρα του μαθήματος δίνει υλικό για την ιστοσελίδα, το προφίλ σας στη Google και το Instagram.</p></div></section>
+<section class="seo-pp"><h2>Τι αναλαμβάνει το studio</h2><div class="seo-rows"><div><h3>Web Design</h3><p>Σχεδιασμός με το ύφος του δικού σας χώρου, ήρεμο ή δυναμικό.</p></div><div><h3>UX/UI</h3><p>Πρόγραμμα, τιμές και κράτηση με λίγα πατήματα.</p></div><div><h3>Ανάπτυξη ιστοσελίδας</h3><p>Αλλάζετε εύκολα ώρες, εκπαιδευτές και ανακοινώσεις.</p></div><div><h3>Λογότυπο</h3><p>Για την ιστοσελίδα, την πόρτα και τα ρούχα της ομάδας.</p></div><div><h3>Φωτογράφιση</h3><p>Μαθήματα, χώρος και πορτρέτα εκπαιδευτών.</p></div><div><h3>SEO</h3><p>Σωστοί τίτλοι και στοιχεία περιοχής, για όσους ψάχνουν studio κοντά τους.</p></div></div></section>
+<section class="seo-lt"><h2>Συχνές ερωτήσεις</h2><div class="seo-faq"><details><summary>Μπορεί να συνδεθεί με την εφαρμογή κρατήσεων που χρησιμοποιώ;</summary><p>Συνήθως, ναι, με σύνδεσμο ή με ενσωμάτωση στη σελίδα. Ελέγχεται πριν λάβετε την πρόταση.</p></details><details><summary>Να βάλω τις τιμές στην ιστοσελίδα;</summary><p>Στις περισσότερες περιπτώσεις βοηθά. Αν δεν θέλετε να τις δημοσιεύσετε, γράψτε τουλάχιστον την τιμή του πρώτου μαθήματος.</p></details><details><summary>Έχω μόνο Instagram. Γιατί να φτιάξω ιστοσελίδα;</summary><p>Γιατί πολλοί ψάχνουν στη Google με το όνομα της περιοχής τους. Εκεί χρειάζεστε ένα σωστό προφίλ επιχείρησης και μια σελίδα που απαντά στις ερωτήσεις τους.</p></details><details><summary>Γίνεται φωτογράφιση την ώρα του μαθήματος;</summary><p>Ναι, με τη συγκατάθεση των ασκουμένων και χωρίς να διακόπτεται το μάθημα.</p></details><details><summary>Πόσο κοστίζει;</summary><p>Εξαρτάται από τις σελίδες, τις κρατήσεις και τη φωτογράφιση. Δείτε πρώτα τις τιμές της αγοράς στον <a href="/poso-kostizei-mia-istoselida">οδηγό κόστους</a>.</p></details></div></section>
+<section class="seo-ink seo-end"><h2>Πείτε μας για τον χώρο σας.</h2><p class="seo-tx">Τι διδάσκετε, σε ποια περιοχή και πώς κλείνουν μάθημα οι πελάτες σας σήμερα.</p><a class="seo-cta" href="/el-contact">Επικοινωνία</a></section>
+</div>

@@ -1,0 +1,116 @@
+<div class="bgp seo" lang="en">
+<style>/* ΜΕΝΟΥ ΤΗΣ ΣΕΛΙΔΑΣ (αντίγραφο των κανόνων του Capabilities) */
+.collection-6b35b74076d0fc6989fabbe8 .header-menu-nav-wrapper .header-menu-nav-item:nth-child(21){display:block !important;grid-row-start:7 !important;grid-row-end:8 !important;grid-column-start:2 !important;grid-column-end:3 !important}.collection-6b35b74076d0fc6989fabbe8 .header-menu-nav-wrapper .header-menu-nav-item:nth-child(10){display:block !important;grid-row-start:7 !important;grid-row-end:8 !important;grid-column-start:3 !important;grid-column-end:4 !important}@media (hover:hover){.collection-6b35b74076d0fc6989fabbe8 .header-menu-nav-wrapper:has(.header-menu-nav-item:nth-child(21):hover) .header-menu-nav-item:nth-last-child(9) a{color:#ecebe7 !important;font-weight:600;-webkit-mask-position:100% 0;mask-position:100% 0}.collection-6b35b74076d0fc6989fabbe8 .header-menu-nav-wrapper:has(.header-menu-nav-item:nth-child(21):hover) .header-menu-nav-item:nth-last-child(8) a,.collection-6b35b74076d0fc6989fabbe8 .header-menu-nav-wrapper:has(.header-menu-nav-item:nth-child(21):hover) .header-menu-nav-item:nth-last-child(7) a{transform:translatex(10px)}.collection-6b35b74076d0fc6989fabbe8 .header-menu-nav-wrapper:has(.header-menu-nav-item:nth-child(10):hover) .header-menu-nav-item:nth-last-child(9) a{transform:translatex(-10px)}.collection-6b35b74076d0fc6989fabbe8 .header-menu-nav-wrapper:has(.header-menu-nav-item:nth-child(10):hover) .header-menu-nav-item:nth-last-child(7) a{transform:translatex(10px)}}body.collection-6b35b74076d0fc6989fabbe8{background-color:#0b0b0b !important}
+/* ΓΛΩΣΣΑ ΣΤΟ ΜΕΝΟΥ: το link πάει στην ίδια σελίδα, στην άλλη γλώσσα */
+.lgx{display:none;position:absolute;z-index:99;left:calc(50vw - 72px);top:calc(50svh + 170px);width:84px;height:46px;font-size:0;color:transparent;-webkit-tap-highlight-color:transparent}
+@media (min-width:768px){.lgx{left:calc(58vw + 66px);top:calc(50svh + 231px);width:92px;height:46px}}
+body.header--menu-open .lgx{display:block}
+body.header--menu-open .header *{pointer-events:none!important}
+body.header--menu-open .header :is(a,button),body.header--menu-open .header :is(a,button) *{pointer-events:auto!important}
+body.header--menu-open .header .header-menu-nav-wrapper .header-menu-nav-item:nth-child(21),body.header--menu-open .header .header-menu-nav-wrapper .header-menu-nav-item:nth-child(21) *{pointer-events:none!important}
+body.header--menu-open .header .header-menu-nav-wrapper .header-menu-nav-item a[href="/home"],body.header--menu-open .header .header-menu-nav-wrapper .header-menu-nav-item a[href="/home"] *{pointer-events:none!important}
+body.header--menu-open:has(.lgx:hover) .header .header-menu-nav-wrapper .header-menu-nav-item:nth-child(21) a{color:#ecebe7!important;-webkit-mask-position:100% 0;mask-position:100% 0}
+</style>
+<style>/* ΣΕΛΙΔΑ SEO (31 DEC 2026): όλο το CSS μόνο μέσα στο .seo */
+#page .seo img{height:auto}#page .seo :is(h1,h2,h3){color:inherit}
+#page .seo{color-scheme:light;--ink:#0B0B0B;--paper:#ECEBE7;--m:64px;--sec:128px;--th:67px}
+#page .seo *{box-sizing:border-box;min-width:0;margin:0}
+#page .seo{background:#fff;color:var(--ink);font:300 18px/1.5 "Inter Tight",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+#page .seo img{display:block;width:100%}
+#page .seo a{color:inherit;text-decoration:none}
+#page .seo ul,#page .seo ol{list-style:none;padding:0}
+#page .seo [hidden]{display:none!important}
+#page .seo .seo-hd{display:flex;justify-content:space-between;align-items:center;height:78px;padding:0 var(--m);color:#fff}
+#page .seo h1,#page .seo h2{font-weight:300;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
+#page .seo h1{font-size:clamp(40px,6.2vw,96px)}
+#page .seo h2{font-size:clamp(34px,4.4vw,68px);max-width:17em}
+#page .seo h3{font-size:22px;font-weight:400;line-height:1.25;letter-spacing:-.01em}
+#page .seo section{padding:var(--sec) var(--m)}
+#page .seo .seo-lt{background:#fff}
+#page .seo .seo-pp{background:var(--paper)}
+#page .seo .seo-ink{background:var(--ink);color:#F7F6F3}
+#page .seo .seo-lt p,#page .seo .seo-pp p{color:#5f5e5a}
+#page .seo .seo-ink h1,#page .seo .seo-ink h2,#page .seo .seo-ink h3{color:#CFCDC7}
+#page .seo h2+.seo-tx{margin-top:16px}
+#page .seo .seo-tx{font-size:19px;max-width:36em;text-wrap:pretty}
+#page .seo .seo-lead{font-size:clamp(26px,3vw,42px);line-height:1.16;letter-spacing:-.018em;max-width:25em;text-wrap:pretty}
+#page .seo .seo-lt .seo-lead{color:var(--ink)}
+#page .seo .seo-lead+.seo-rows{margin-top:74px}
+#page .seo h2+.seo-rows,#page .seo h2+.seo-faq,#page .seo h2+.seo-st,#page .seo h2+.seo-lead{margin-top:var(--th)}
+#page .seo .seo-lead+.seo-tx{margin-top:40px}
+#page .seo .seo-rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 48px}
+#page .seo .seo-rows p{margin-top:10px;max-width:26em}
+#page .seo .seo-cta{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 26px;border:1px solid currentColor;border-radius:3px;font-size:12px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;margin-top:43px;transition:background .3s,color .3s}
+#page .seo .seo-cta:hover{background:#F7F6F3;color:var(--ink);font-weight:700}
+#page .seo .seo-works article>div{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:56px var(--m) 0}
+#page .seo .seo-faq{max-width:1000px}
+#page .seo .seo-faq details{border-top:1px solid #0b0b0b2e}
+#page .seo .seo-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;padding:22px 0;font-size:21px;line-height:1.3;font-weight:400}
+#page .seo .seo-faq summary::-webkit-details-marker{display:none}
+#page .seo .seo-faq summary::after{content:"+";font-weight:300;font-size:26px;line-height:1}
+#page .seo .seo-faq [open] summary::after{content:"−"}
+#page .seo .seo-faq p{padding:0 60px 28px 0;max-width:42em}
+#page .seo .seo-faq p a{font-weight:500;color:var(--ink)}
+#page .seo .seo-end p{margin-top:16px}
+#page .seo .seo-wh{padding-bottom:0}
+#page .seo .seo-wt{display:grid;grid-template-columns:1.9fr 1fr;gap:48px;align-items:end;padding:56px var(--m) 64px}
+#page .seo .seo-wt h1{font-size:clamp(38px,5.2vw,84px)}
+#page .seo .seo-xf{position:relative;aspect-ratio:16/9;overflow:hidden}
+#page .seo .seo-xf img{position:absolute;inset:0;height:100%;object-fit:cover;opacity:0;animation:seo-x 12s infinite}
+#page .seo .seo-xf img:first-child{opacity:1;animation:none}
+#page .seo .seo-xf img:nth-child(3){animation-delay:4s}
+@keyframes seo-x{0%,30%{opacity:0}38%,63%{opacity:1}71%,100%{opacity:0}}
+#page .seo .seo-works{padding-inline:0}
+#page .seo .seo-works h2{padding:0 var(--m)}
+#page .seo .seo-works article{margin-top:var(--th)}
+#page .seo .seo-works article+article{margin-top:var(--sec)}
+#page .seo .seo-works article>div{padding-top:28px}
+#page .seo .seo-works h3{font-size:clamp(28px,3vw,44px);font-weight:300}
+#page .seo .seo-tl{display:inline-block;margin-top:24px;font-weight:500}
+#page .seo .seo-tl:hover{font-weight:700}
+#page .seo .seo-st{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px}
+#page .seo .seo-st li{border-top:1px solid var(--ink);padding-top:18px}
+#page .seo .seo-st p{margin-top:8px;font-size:17px}
+#page .seo .seo-two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+#page .seo .seo-two img{aspect-ratio:4/3;object-fit:cover}
+#page .seo .seo-two h3{margin-top:20px;font-size:26px}
+#page .seo .seo-two a:hover h3{font-weight:700}
+#page .seo a:focus-visible,#page .seo summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:1000px){#page .seo .seo-rows{grid-template-columns:1fr 1fr}
+#page .seo .seo-st{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){#page .seo{--m:20px;--sec:88px;--th:43px}
+#page .seo{font-size:17px}
+#page .seo .seo-tx{font-size:18px}
+#page .seo .seo-rows{grid-template-columns:1fr;gap:32px}
+#page .seo .seo-lead+.seo-rows{margin-top:48px}
+#page .seo .seo-hd{height:64px}
+#page .seo .seo-works article>div{grid-template-columns:1fr;gap:16px;padding-top:32px}
+#page .seo .seo-works article>div{padding-top:20px;gap:10px}
+#page .seo .seo-faq summary{font-size:19px}
+#page .seo .seo-faq p{padding-right:20px}
+#page .seo .seo-wt{grid-template-columns:1fr;gap:16px;padding:40px 20px 48px}
+#page .seo .seo-wt h1{font-size:40px}
+#page .seo .seo-st{grid-template-columns:1fr;gap:28px}
+#page .seo .seo-two{grid-template-columns:1fr;gap:48px}
+}
+#page .seo .seo-nw{white-space:nowrap}
+#page .seo .seo-ink .seo-lead{color:#F7F6F3}
+#page .seo section.seo-lt+section.seo-lt{padding-top:0}
+#page .seo .seo-works:has(+.seo-mt0){padding-bottom:var(--sec)}
+#page .seo :is(h1,h2,h3,p,dl,dt,dd,b,span,a,li,summary,i){font-family:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif}
+#page .seo{position:relative;text-align:left}#page .seo :is(p,ul,ol,dl,dd,figure){padding:0}
+</style>
+<a class="lgx" href="/sxediasmos-istoselidon-athina">Ελληνικά</a>
+<div class="seo-ink seo-wh"><div class="seo-hd"><span>BIOGRAPH</span><i></i></div><div class="seo-wt"><h1>Web design studio in Athens, Greece</h1><p class="seo-tx">A website that is yours from the first line. Not a <span class="seo-nw">ready-made</span> theme with another logo.</p></div><div class="seo-xf"><img fetchpriority="high" src="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/w-h2-2200.webp" srcset="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/w-h2-600.webp 600w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/w-h2-1000.webp 1000w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/w-h2-1500.webp 1500w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/w-h2-2200.webp 2200w" sizes="100vw" width="2200" height="1238" alt="The studio page on the Nikol Pilates website"><img src="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/w-h1-2200.webp" srcset="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/w-h1-600.webp 600w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/w-h1-1000.webp 1000w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/w-h1-1500.webp 1500w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/w-h1-2200.webp 2200w" sizes="100vw" width="2200" height="1237" alt="A brand page in the Zahara e-shop"><img src="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/w-h3-1920.webp" srcset="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/w-h3-600.webp 600w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/w-h3-1000.webp 1000w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/w-h3-1500.webp 1500w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/w-h3-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="The Coffee Science homepage"></div></div>
+<section class="seo-lt"><p class="seo-lead">Studio Biograph is an independent creative studio in Athens. It designs and builds websites for businesses that have something of their own to say, and want it to show on the first screen.</p><div class="seo-rows"><div><h3>The business first</h3><p>Who your customer is, what they need to understand and what you want them to do next.</p></div><div><h3>Then the idea</h3><p>One visual direction that would look wrong on any of your competitors.</p></div><div><h3>Then the screen</h3><p>Every page is designed for the phone first, because that is where most people will open it.</p></div></div></section>
+<section class="seo-ink seo-works"><h2>Three businesses that look nothing alike</h2>
+<article><img loading="lazy" src="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/w-z-2200.webp" srcset="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/w-z-600.webp 600w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/w-z-1000.webp 1000w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/w-z-1500.webp 1500w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/w-z-2200.webp 2200w" sizes="100vw" width="2200" height="1237" alt="The Zahara e-shop homepage"><div><h3>Zahara</h3><div><p class="seo-tx">A beauty e-shop with thousands of products. A black and white frame lets each brand lead, and a megamenu guides shoppers by category and by need.</p><a class="seo-tl" href="/zahara">View Zahara</a></div></div></article>
+<article><img loading="lazy" src="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/w-c-2200.webp" srcset="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/w-c-600.webp 600w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/w-c-1000.webp 1000w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/w-c-1500.webp 1500w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/w-c-2200.webp 2200w" sizes="100vw" width="2200" height="1038" alt="A product page on the Coffee Science website"><div><h3>Coffee Science</h3><div><p class="seo-tx">Consulting, barista training and coffee, in one website with an e-shop. Dark and warm, with the recipe written in numbers.</p><a class="seo-tl" href="/coffee-science">View Coffee Science</a></div></div></article>
+<article><img loading="lazy" src="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/w-n-2200.webp" srcset="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/w-n-600.webp 600w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/w-n-1000.webp 1000w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/w-n-1500.webp 1500w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/w-n-2200.webp 2200w" sizes="100vw" width="2200" height="1238" alt="The Nikol Pilates homepage"><div><h3>Nikol Pilates</h3><div><p class="seo-tx">Classical Pilates in Athens since 2003. Studio Biograph designed the logo, photographed real sessions and gave every programme a page of its own.</p><a class="seo-tl" href="/nikol-pilates">View Nikol Pilates</a></div></div></article></section>
+<section class="seo-lt"><h2>What a website includes</h2><div class="seo-rows"><div><h3>Web Design</h3><p>Every page drawn from scratch, with its own rhythm and one shared system.</p></div><div><h3>UX/UI</h3><p>Structure, menus and the route to a purchase, an appointment or a call.</p></div><div><h3>Website Development</h3><p>Build, speed and checks on real screens. After launch, you update it yourself.</p></div><div><h3>Branding and logo</h3><p>If the identity is missing or tired, it is designed together with the website.</p></div><div><h3>Creative direction and photography</h3><p>Images that belong to you, with one consistent look across every page.</p></div><div><h3>Copy and SEO</h3><p>Accurate titles, clear structure and copy worth reading. No promised rankings.</p></div></div></section>
+<section class="seo-pp"><h2>How it works</h2><ol class="seo-st"><li><h3>Conversation</h3><p>What you do, who it is for and what is not working today.</p></li><li><h3>Proposal</h3><p>Scope, stages, timing and cost in writing, before anything begins.</p></li><li><h3>Direction</h3><p>The homepage and the visual idea. You approve it before the other pages are designed.</p></li><li><h3>Build</h3><p>Every page, with final copy and images.</p></li><li><h3>Launch</h3><p>Final checks, Google Search Console and a handover with instructions.</p></li></ol></section>
+<section class="seo-ink seo-two"><a href="/villa-website-design-greece"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/v-split-960.webp" srcset="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/v-split-600.webp 600w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/v-split-960.webp 960w" sizes="100vw" width="960" height="1200" alt="Villa with a pool overlooking the bay"><h3>For villas and boutique stays</h3></a><a href="/work"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/w-h1-2200.webp" srcset="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/w-h1-600.webp 600w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/w-h1-1000.webp 1000w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/w-h1-1500.webp 1500w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@a9cf10f5302bb42bbf68de19b57327c5db6414ae/seo-pages/w-h1-2200.webp 2200w" sizes="100vw" width="2200" height="1237" alt="A brand page in the Zahara e-shop" style="object-position:0 0"><h3>See all the work</h3></a></section>
+<section class="seo-lt"><h2>Common questions</h2><div class="seo-faq"><details><summary>My business is outside Greece. Can we work together?</summary><p>Yes. Calls, reviews and approvals happen online, in English. If the project needs photography, the place and the cost are agreed in the proposal.</p></details><details><summary>Can the website be in English and Greek?</summary><p>Yes. Each language is written for the people who read it, not translated word for word. Other languages can be agreed in the proposal.</p></details><details><summary>What does a website cost?</summary><p>Every project gets its own proposal, because five pages and an e-shop are not the same work. After a first conversation you receive the scope, the stages and the total in writing.</p></details><details><summary>How long does it take?</summary><p>The timeline is written into the proposal. It depends mostly on the number of pages and on how soon the copy and photographs are ready.</p></details><details><summary>Can I change the content myself?</summary><p>Yes. Text, images and products can be changed without code, and you receive instructions at handover.</p></details><details><summary>I already have a website. Do I have to start again?</summary><p>Not always. If the structure works, the design can change around it. Old addresses are redirected to the new ones, so that what Google has already found is not lost.</p></details><details><summary>Will I rank first on Google?</summary><p>Nobody can guarantee that. The website is delivered with sound structure, titles and descriptions, so that Google can understand what you do and where.</p></details></div></section>
+<section class="seo-ink seo-end"><h2>What should someone understand in five seconds?</h2><p class="seo-tx">That is where the design starts. Write a few lines about your business.</p><a class="seo-cta" href="/contact">Start a project</a></section>
+</div>
