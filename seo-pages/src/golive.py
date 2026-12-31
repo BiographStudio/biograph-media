@@ -73,7 +73,7 @@ for i,t,h,l in P:
     if i=='syndesmos':continue
     cid=IDS.get(i,'CID'+i)
     h=re.sub(r'<aside class="goog">.*?</aside>','',h,flags=re.S)
-    h=re.sub(r'<div class="hd (\w+)">.*?</div>',r'<div class="hd \1" aria-hidden="true"></div>',h)
+    h=re.sub(r'<div class="hd ?(\w*)">.*?</div>',r'<div class="hd \1" aria-hidden="true"></div>',h)
     cl=set(c for x in re.findall(r'class="([^"]*)"',h) for c in x.split())
     # σύνδεσμοι
     h=re.sub(r'href="#(\w+)"',lambda m:f'href="/{SLUG[m[1]]}"',h)
