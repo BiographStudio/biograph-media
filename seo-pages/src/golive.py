@@ -58,6 +58,7 @@ def used(t,cl):
     return o
 def sizes(tag,ctx):
     if ctx in('phones',):return '(max-width:1000px) 66vw, 20vw'
+    if ctx in('mkp','frm'):return '(max-width:1000px) 33vw, 19vw' if ctx=='mkp' else '(max-width:760px) 92vw, 36vw'
     if ctx=='half':return '(max-width:760px) 100vw, 50vw'
     return '100vw'
 def menucss(l,cid):
@@ -82,7 +83,7 @@ for i,t,h,l in P:
     first=[0]
     def img(m):
         a=m[0];n=re.search(r'src="m/([^"]+)"',a)[1];pre=h[:m.start()]
-        ctx='phones' if pre.rfind('class="phones')>pre.rfind('</section>') else 'half' if re.search(r'class="(two|h2i|hr|fph[^"]*|tr3)"[^§]*$',pre[pre.rfind('<section'):] ) else ''
+        ctx='phones' if pre.rfind('class="phones')>pre.rfind('</section>') else 'mkp' if 'class="mkp"' in pre and '</section>' not in pre else 'frm' if pre.rfind('class="frm"')>pre.rfind('</section>') else 'half' if re.search(r'class="(two|h2i|hr|fph[^"]*|tr3)"[^§]*$',pre[pre.rfind('<section'):] ) else ''
         lz='loading="lazy"' in a;a=a.replace(' loading="lazy"','')
         if not lz:first[0]+=1
         u=big(n);w,hh=MED[n]['s'] if n in MED else (0,0)

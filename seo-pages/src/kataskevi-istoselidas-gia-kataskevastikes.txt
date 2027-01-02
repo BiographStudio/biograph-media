@@ -104,6 +104,7 @@ html body#collection-6b35b74b5f68a76affbec9ca:not(#zz1):not(#zz2):not(#zz3) .hea
 #page .seo section.seo-lt+section.seo-lt{padding-top:0}
 #page .seo .seo-mt0{padding-top:0}
 #page .seo .seo-works:has(+.seo-mt0){padding-bottom:var(--sec)}
+#page .seo .seo-tb p a{font-weight:500;color:var(--ink)}
 #page .seo :is(h1,h2,h3,p,dl,dt,dd,b,span,a,li,summary,i){font-family:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif}
 #page .seo{position:relative;text-align:left}#page .seo :is(p,ul,ol,dl,dd,figure){padding:0}
 </style>

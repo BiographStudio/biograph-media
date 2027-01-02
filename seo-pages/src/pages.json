@@ -66,7 +66,7 @@
   "slug": "kataskevi-istoselidas-gia-kommotiria",
   "lang": "el",
   "title": "Ιστοσελίδα για κομμωτήρια και ινστιτούτα αισθητικής",
-  "desc": "Κατασκευή ιστοσελίδας και λογότυπο για κομμωτήρια, νύχια και ινστιτούτα αισθητικής. Υπηρεσίες, τιμές, ομάδα και online ραντεβού από το κινητό.",
+  "desc": "Κατασκευή ιστοσελίδας και λογότυπο για κομμωτήρια, nail studios και ινστιτούτα αισθητικής. Υπηρεσίες, τιμές, ομάδα και online ραντεβού από το κινητό.",
   "cid": "6b35b74afd60f96fab8ac3ee"
  },
  "kataskeves": {
@@ -96,6 +96,20 @@
   "title": "Λογότυπο, εταιρική ταυτότητα και rebranding",
   "desc": "Σχεδιασμός λογοτύπου, εταιρική ταυτότητα και rebranding από δημιουργικό studio στην Αθήνα. Δείτε τι χρειάζεται η επιχείρησή σας και τι περιλαμβάνει.",
   "cid": "6b35b74fd82e944e13cf60ad"
+ },
+ "marketing": {
+  "slug": "360-digital-marketing",
+  "lang": "el",
+  "title": "360° Digital Marketing και social media",
+  "desc": "Διαχείριση social media, reels, φωτογράφιση και διαφήμιση με ενιαίο ύφος, σε συνδυασμό με την ιστοσελίδα σας. Από δημιουργικό studio στην Αθήνα.",
+  "cid": null
+ },
+ "fotografisi": {
+  "slug": "fotografisi-epixeirisis",
+  "lang": "el",
+  "title": "Επαγγελματική φωτογράφιση επιχείρησης στην Αθήνα",
+  "desc": "Φωτογράφιση χώρου, ανθρώπων και προϊόντων για ιστοσελίδα, social media και Google. Με creative direction και πλάνο λήψεων, από studio στην Αθήνα.",
+  "cid": null
  },
  "pilates": {
   "slug": "kataskevi-istoselidas-gia-pilates-gymnastiria",

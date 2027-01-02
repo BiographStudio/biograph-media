@@ -1,0 +1,144 @@
+<div class="bgp seo" lang="el">
+<style>/* ΜΕΝΟΥ ΤΗΣ ΣΕΛΙΔΑΣ (αντίγραφο των κανόνων του Capabilities) */
+.collection-CIDmarketing .header-menu-nav-wrapper .header-menu-nav-item:nth-child(10){display:block !important;grid-row-start:7 !important;grid-row-end:8 !important;grid-column-start:2 !important;grid-column-end:3 !important}.collection-CIDmarketing .header-menu-nav-wrapper .header-menu-nav-item:nth-child(20){display:block !important;grid-row-start:4 !important;grid-row-end:5 !important;grid-column-start:1 !important;grid-column-end:6 !important}.collection-CIDmarketing .header-menu-nav-wrapper .header-menu-nav-item:nth-child(21){display:block !important;grid-row-start:3 !important;grid-row-end:4 !important;grid-column-start:1 !important;grid-column-end:6 !important}.collection-CIDmarketing .header-menu-nav-wrapper .header-menu-nav-item:nth-child(22){display:block !important;grid-row-start:2 !important;grid-row-end:3 !important;grid-column-start:1 !important;grid-column-end:6 !important}.collection-CIDmarketing .header-menu-nav-wrapper .header-menu-nav-item:nth-child(24){display:block !important;grid-row-start:1 !important;grid-row-end:2 !important;grid-column-start:1 !important;grid-column-end:6 !important}@media (hover:hover){.collection-CIDmarketing .header-menu-nav-wrapper:has(.header-menu-nav-item:nth-child(10):hover) .header-menu-nav-item:nth-last-child(9) a{color:#ecebe7 !important;font-weight:600;-webkit-mask-position:100% 0;mask-position:100% 0}.collection-CIDmarketing .header-menu-nav-wrapper:has(.header-menu-nav-item:nth-child(10):hover) .header-menu-nav-item:nth-last-child(8) a,.collection-CIDmarketing .header-menu-nav-wrapper:has(.header-menu-nav-item:nth-child(10):hover) .header-menu-nav-item:nth-last-child(7) a{transform:translatex(10px)}}.collection-CIDmarketing .header-menu-nav-wrapper:has(.header-menu-nav-item:nth-child(20):hover) .header-menu-nav-item:nth-last-child(1) a,.collection-CIDmarketing .header-menu-nav-wrapper:has(.header-menu-nav-item:nth-child(21):hover) .header-menu-nav-item:nth-last-child(2) a,.collection-CIDmarketing .header-menu-nav-wrapper:has(.header-menu-nav-item:nth-child(22):hover) .header-menu-nav-item:nth-last-child(3) a,.collection-CIDmarketing .header-menu-nav-wrapper:has(.header-menu-nav-item:nth-child(24):hover) .header-menu-nav-item:nth-last-child(4) a{opacity:1 !important}.collection-CIDmarketing .header-menu-nav-wrapper .header-menu-nav-item:nth-last-child(8) a{pointer-events:none}body#collection-CIDmarketing .header-menu .header-menu-nav-wrapper .header-menu-nav-item:nth-last-child(-n+4) .header-menu-nav-item-content{position:relative;-webkit-text-fill-color:transparent}body#collection-CIDmarketing .header-menu .header-menu-nav-wrapper .header-menu-nav-item:nth-last-child(-n+4) .header-menu-nav-item-content:before{-webkit-text-fill-color:currentColor}body#collection-CIDmarketing .header-menu .header-menu-nav-wrapper .header-menu-nav-item:nth-last-child(-n+4) .header-menu-nav-item-content:after{position:absolute;top:0;left:50px;-webkit-text-fill-color:currentColor;white-space:nowrap}@media screen and (max-width:767px){body#collection-CIDmarketing .header-menu .header-menu-nav-wrapper .header-menu-nav-item:nth-last-child(-n+4) .header-menu-nav-item-content:after{left:42px}}body#collection-CIDmarketing .header-menu .header-menu-nav-wrapper .header-menu-nav-item:nth-last-child(4) .header-menu-nav-item-content:after{content:"Έργα"}body#collection-CIDmarketing .header-menu .header-menu-nav-wrapper .header-menu-nav-item:nth-last-child(3) .header-menu-nav-item-content:after{content:"Σχετικά"}body#collection-CIDmarketing .header-menu .header-menu-nav-wrapper .header-menu-nav-item:nth-last-child(2) .header-menu-nav-item-content:after{content:"Υπηρεσίες"}body#collection-CIDmarketing .header-menu .header-menu-nav-wrapper .header-menu-nav-item:nth-last-child(1) .header-menu-nav-item-content:after{content:"Επικοινωνία"}body#collection-CIDmarketing .header-menu .header-menu-nav-wrapper .header-menu-nav-item:nth-last-child(9) a,body#collection-CIDmarketing .header-menu .header-menu-nav-wrapper .header-menu-nav-item:nth-last-child(8) a{position:relative;-webkit-text-fill-color:transparent}body#collection-CIDmarketing .header-menu .header-menu-nav-wrapper .header-menu-nav-item:nth-last-child(9) a:after,body#collection-CIDmarketing .header-menu .header-menu-nav-wrapper .header-menu-nav-item:nth-last-child(8) a:after{position:absolute;left:0;top:auto;-webkit-text-fill-color:currentColor;white-space:nowrap}body#collection-CIDmarketing .header-menu .header-menu-nav-wrapper .header-menu-nav-item:nth-last-child(9) a:after{content:"English"}body#collection-CIDmarketing .header-menu .header-menu-nav-wrapper .header-menu-nav-item:nth-last-child(8) a:after{content:"Ελληνικά"}body#collection-CIDmarketing .header-menu .header-menu-nav-wrapper .header-menu-nav-item:nth-last-child(5):before{content:"ΤΗΛ."}body#collection-CIDmarketing .header-menu .header-menu-nav-wrapper .header-menu-nav-item:nth-last-child(9):before{content:"ΓΛΩΣΣΑ"}body.collection-CIDmarketing{background-color:#0b0b0b !important}
+/* ΓΛΩΣΣΑ ΣΤΟ ΜΕΝΟΥ: το link πάει στην ίδια σελίδα, στην άλλη γλώσσα */
+.lgx{display:none;position:absolute;z-index:99;left:calc(50vw - 72px);top:calc(50svh + 170px);width:84px;height:46px;font-size:0;color:transparent;-webkit-tap-highlight-color:transparent}
+@media (min-width:768px){.lgx{left:calc(58vw + 66px);top:calc(50svh + 231px);width:92px;height:46px}}
+body.header--menu-open .lgx{display:block}
+body.header--menu-open .header *{pointer-events:none!important}
+body.header--menu-open .header :is(a,button),body.header--menu-open .header :is(a,button) *{pointer-events:auto!important}
+body.header--menu-open .header .header-menu-nav-wrapper .header-menu-nav-item:nth-child(10),body.header--menu-open .header .header-menu-nav-wrapper .header-menu-nav-item:nth-child(10) *{pointer-events:none!important}
+body.header--menu-open .header .header-menu-nav-wrapper .header-menu-nav-item a[href="/home"],body.header--menu-open .header .header-menu-nav-wrapper .header-menu-nav-item a[href="/home"] *{pointer-events:none!important}
+body.header--menu-open:has(.lgx:hover) .header .header-menu-nav-wrapper .header-menu-nav-item:nth-child(10) a{color:#ecebe7!important;-webkit-mask-position:100% 0;mask-position:100% 0}
+html body#collection-CIDmarketing:not(#zz1):not(#zz2):not(#zz3) .header .header-menu .header-menu-nav-wrapper .header-menu-nav-item:has(>a[href="/ai-productions"]){display:none!important}html body#collection-CIDmarketing:not(#zz1):not(#zz2):not(#zz3) .header .header-menu .header-menu-nav-wrapper .header-menu-nav-item:has(>a[href="/el-ai-productions"]){display:block!important}
+</style>
+<style>/* ΣΕΛΙΔΑ SEO (31 DEC 2026): όλο το CSS μόνο μέσα στο .seo */
+#page .seo img{height:auto}#page .seo :is(h1,h2,h3){color:inherit}
+#page .seo{color-scheme:light;--ink:#0B0B0B;--paper:#ECEBE7;--m:64px;--sec:128px;--th:67px}
+#page .seo *{box-sizing:border-box;min-width:0;margin:0}
+#page .seo{background:#fff;color:var(--ink);font:300 18px/1.5 "Inter Tight",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+#page .seo img{display:block;width:100%}
+#page .seo a{color:inherit;text-decoration:none}
+#page .seo ul,#page .seo ol{list-style:none;padding:0}
+#page .seo [hidden]{display:none!important}
+#page .seo .seo-hd{display:flex;justify-content:space-between;align-items:center;height:78px;padding:0 var(--m);color:#fff}
+#page .seo h1,#page .seo h2{font-weight:300;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
+#page .seo h1{font-size:clamp(40px,6.2vw,96px)}
+#page .seo h2{font-size:clamp(34px,4.4vw,68px);max-width:17em}
+#page .seo h3{font-size:22px;font-weight:400;line-height:1.25;letter-spacing:-.01em}
+#page .seo section{padding:var(--sec) var(--m)}
+#page .seo .seo-lt{background:#fff}
+#page .seo .seo-pp{background:var(--paper)}
+#page .seo .seo-ink{background:var(--ink);color:#F7F6F3}
+#page .seo .seo-lt p,#page .seo .seo-pp p{color:#5f5e5a}
+#page .seo .seo-ink h1,#page .seo .seo-ink h2,#page .seo .seo-ink h3{color:#CFCDC7}
+#page .seo h2+.seo-tx{margin-top:16px}
+#page .seo .seo-tx{font-size:19px;max-width:36em;text-wrap:pretty}
+#page .seo .seo-lead{font-size:clamp(26px,3vw,42px);line-height:1.16;letter-spacing:-.018em;max-width:25em;text-wrap:pretty}
+#page .seo .seo-lt .seo-lead{color:var(--ink)}
+#page .seo .seo-lead+.seo-rows{margin-top:74px}
+#page .seo h2+.seo-rows,#page .seo h2+.seo-faq,#page .seo h2+.seo-st,#page .seo h2+.seo-lead{margin-top:var(--th)}
+#page .seo .seo-lead+.seo-tx{margin-top:40px}
+#page .seo .seo-rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 48px}
+#page .seo .seo-rows p{margin-top:10px;max-width:26em}
+#page .seo .seo-cta{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 26px;border:1px solid currentColor;border-radius:3px;font-size:12px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;margin-top:43px;transition:background .3s,color .3s}
+#page .seo .seo-cta:hover{background:#F7F6F3;color:var(--ink);font-weight:700}
+#page .seo .seo-phones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin-top:var(--th)}
+#page .seo .seo-phones img{border-radius:7%/3.3%;aspect-ratio:1170/2532;object-fit:cover}
+#page .seo .seo-phones h3{margin-top:22px}
+#page .seo .seo-phones p{font-size:16px;margin-top:6px}
+#page .seo .seo-faq{max-width:1000px}
+#page .seo .seo-faq details{border-top:1px solid #0b0b0b2e}
+#page .seo .seo-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;padding:22px 0;font-size:21px;line-height:1.3;font-weight:400}
+#page .seo .seo-faq summary::-webkit-details-marker{display:none}
+#page .seo .seo-faq summary::after{content:"+";font-weight:300;font-size:26px;line-height:1}
+#page .seo .seo-faq [open] summary::after{content:"−"}
+#page .seo .seo-faq p{padding:0 60px 28px 0;max-width:42em}
+#page .seo .seo-faq p a{font-weight:500;color:var(--ink)}
+#page .seo .seo-end p{margin-top:16px}
+#page .seo .seo-st{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px}
+#page .seo .seo-st li{border-top:1px solid var(--ink);padding-top:18px}
+#page .seo .seo-st p{margin-top:8px;font-size:17px}
+#page .seo a:focus-visible,#page .seo summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:1000px){#page .seo .seo-rows{grid-template-columns:1fr 1fr}
+#page .seo .seo-st{grid-template-columns:1fr 1fr}
+#page .seo .seo-phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--m)*-1);padding-inline:var(--m);scroll-padding-left:var(--m);scrollbar-width:none}
+#page .seo .seo-phones figure{flex:0 0 min(66vw,300px);scroll-snap-align:start}
+}
+@media(max-width:760px){#page .seo{--m:20px;--sec:88px;--th:43px}
+#page .seo{font-size:17px}
+#page .seo .seo-tx{font-size:18px}
+#page .seo .seo-rows{grid-template-columns:1fr;gap:32px}
+#page .seo .seo-lead+.seo-rows{margin-top:48px}
+#page .seo .seo-hd{height:64px}
+#page .seo .seo-faq summary{font-size:19px}
+#page .seo .seo-faq p{padding-right:20px}
+#page .seo .seo-st{grid-template-columns:1fr;gap:28px}
+}
+#page .seo .seo-st.seo-four{grid-template-columns:repeat(4,minmax(0,1fr))}
+#page .seo .seo-qa{margin-top:var(--th)}
+#page .seo .seo-qa p{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:baseline;padding:26px 0;border-top:1px solid #0b0b0b2e}
+#page .seo .seo-qa b{font-weight:300;font-size:clamp(28px,3.5vw,54px);line-height:1.08;letter-spacing:-.03em;color:var(--ink)}
+#page .seo .seo-phones.seo-three{grid-template-columns:repeat(3,minmax(0,300px));gap:56px;justify-content:space-between}
+#page .seo .seo-ink .seo-phones p{color:#F7F6F3}
+@media(max-width:1000px){#page .seo .seo-st.seo-four{grid-template-columns:1fr 1fr}
+#page .seo .seo-phones.seo-three{gap:24px;justify-content:flex-start}
+}
+@media(max-width:760px){#page .seo .seo-st.seo-four{grid-template-columns:1fr}
+#page .seo .seo-qa p{grid-template-columns:1fr;gap:8px;padding:22px 0}
+}
+#page .seo .seo-ink .seo-lead{color:#F7F6F3}
+#page .seo section.seo-lt+section.seo-lt{padding-top:0}
+#page .seo .seo-mt0{padding-top:0}
+#page .seo .seo-mkt{overflow:hidden}
+#page .seo .seo-mkg{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;padding:0 var(--m);height:min(calc(100svh - 78px),820px);min-height:600px}
+#page .seo .seo-mkg>div:first-child{align-self:end;padding-bottom:64px}
+#page .seo .seo-mkg h1{font-size:clamp(38px,4.7vw,76px)}
+#page .seo .seo-mkg .seo-tx{margin-top:24px;max-width:25em}
+#page .seo .seo-mkp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+#page .seo .seo-mkp img{border-radius:7%/3.3%;aspect-ratio:780/1704;object-fit:cover}
+#page .seo .seo-mkp img:nth-child(1){margin-top:110px}
+#page .seo .seo-mkp img:nth-child(2){margin-top:30px}
+#page .seo .seo-mkp img:nth-child(3){margin-top:190px}
+#page .seo .seo-bleed{margin:var(--th) calc(var(--m)*-1) 0}
+#page .seo .seo-bleed img{aspect-ratio:21/9;object-fit:cover}
+@media(max-width:1000px){#page .seo .seo-mkg{grid-template-columns:1fr;height:auto;min-height:0;gap:48px;padding-top:40px}
+#page .seo .seo-mkg>div:first-child{padding-bottom:0}
+#page .seo .seo-mkp{height:min(100vw,620px)}
+#page .seo .seo-mkp img:nth-child(1){margin-top:40px}
+#page .seo .seo-mkp img:nth-child(2){margin-top:0}
+#page .seo .seo-mkp img:nth-child(3){margin-top:80px}
+}
+@media(max-width:760px){#page .seo .seo-mkg h1{font-size:40px}
+#page .seo .seo-mkg .seo-tx{margin-top:16px}
+#page .seo .seo-mkp{gap:10px;height:104vw}
+#page .seo .seo-bleed img{aspect-ratio:4/3}
+}
+#page .seo .seo-tx+.seo-rows{margin-top:var(--th)}
+#page .seo .seo-mkp img{box-shadow:0 0 0 1px #ffffff2b}
+@media(min-width:1001px){#page .seo .seo-mkg{height:auto;min-height:calc(100svh - 78px);padding-block:48px 64px}
+#page .seo .seo-mkg>div:first-child{padding-bottom:0}
+#page .seo .seo-mkp{align-self:center}
+#page .seo .seo-mkp img:nth-child(1){margin-top:56px}
+#page .seo .seo-mkp img:nth-child(2){margin-top:0}
+#page .seo .seo-mkp img:nth-child(3){margin-top:112px}
+#page .seo .seo-fs{display:grid;grid-template-columns:1fr 1.6fr;column-gap:64px;grid-template-rows:auto 1fr}
+#page .seo .seo-fs .seo-phones{grid-column:2;grid-row:1/3;margin-top:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#page .seo .seo-fs .seo-phones figure{width:auto;max-width:none}
+#page .seo .seo-fs .seo-cta{justify-self:start;align-self:start}
+}
+#page .seo .seo-rows p a{font-weight:500;color:var(--ink)}
+#page .seo :is(h1,h2,h3,p,dl,dt,dd,b,span,a,li,summary,i){font-family:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif}
+#page .seo{position:relative;text-align:left}#page .seo :is(p,ul,ol,dl,dd,figure){padding:0}
+</style>
+<a class="lgx" href="/capabilities">English</a>
+<div class="seo-ink seo-mkt"><div class="seo-hd" aria-hidden="true"></div><div class="seo-mkg"><div><h1>360° Digital Marketing για την επιχείρησή σας</h1><p class="seo-tx">Social media, video, φωτογράφιση και διαφήμιση, με το ίδιο ύφος που έχει και η ιστοσελίδα σας.</p></div><div class="seo-mkp"><img fetchpriority="high" src="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@4ecd80252d174064f25d8a07aa7f06668dcfe4ae/seo-pages/s-z1-780.webp" srcset="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@4ecd80252d174064f25d8a07aa7f06668dcfe4ae/seo-pages/s-z1-600.webp 600w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@4ecd80252d174064f25d8a07aa7f06668dcfe4ae/seo-pages/s-z1-780.webp 780w" sizes="(max-width:1000px) 33vw, 19vw" width="780" height="1704" alt="Post της Zahara στο Instagram με δύο πρόσωπα σε κοντινό πλάνο"><img src="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@4ecd80252d174064f25d8a07aa7f06668dcfe4ae/seo-pages/s-z2-780.webp" srcset="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@4ecd80252d174064f25d8a07aa7f06668dcfe4ae/seo-pages/s-z2-600.webp 600w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@4ecd80252d174064f25d8a07aa7f06668dcfe4ae/seo-pages/s-z2-780.webp 780w" sizes="(max-width:1000px) 33vw, 19vw" width="780" height="1704" alt="Post της Zahara στο Instagram με κρέμα προσώπου"><img src="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@4ecd80252d174064f25d8a07aa7f06668dcfe4ae/seo-pages/s-z3-780.webp" srcset="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@4ecd80252d174064f25d8a07aa7f06668dcfe4ae/seo-pages/s-z3-600.webp 600w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@4ecd80252d174064f25d8a07aa7f06668dcfe4ae/seo-pages/s-z3-780.webp 780w" sizes="(max-width:1000px) 33vw, 19vw" width="780" height="1704" alt="Reel της Zahara στο Instagram"></div></div></div>
+<section class="seo-lt"><p class="seo-lead">Κάποιος βλέπει ένα reel σας το πρωί, ψάχνει το όνομά σας στη Google το μεσημέρι και ανοίγει την ιστοσελίδα σας το βράδυ. Αν οι τρεις εικόνες δεν ταιριάζουν, δύσκολα θα σας θυμάται.</p></section>
+<section class="seo-pp"><h2>Τι περιλαμβάνει</h2><p class="seo-tx">Δεν χρειάζονται όλα από την αρχή. Επιλέγουμε μαζί όσα χρειάζεται η επιχείρησή σας.</p><div class="seo-rows"><div><h3>Πλάνο περιεχομένου</h3><p>Τι δημοσιεύουμε, πότε και για ποιον λόγο. Το βλέπετε και το εγκρίνετε πριν ξεκινήσει ο μήνας.</p></div><div><h3>Διαχείριση social media</h3><p>Σχεδιασμός, κείμενα και αναρτήσεις σε Instagram, Facebook ή όπου αλλού βρίσκεται το κοινό σας.</p></div><div><h3>Reels και video</h3><p>Σύντομα video με μοντάζ και επεξεργασία χρώματος, προσαρμοσμένα στην οθόνη του κινητού.</p></div><div><h3>Φωτογράφιση</h3><p>Φωτογραφίες από τον χώρο, τους ανθρώπους και τα προϊόντα σας. Δείτε <a href="/fotografisi-epixeirisis">πώς οργανώνεται μια φωτογράφιση</a>.</p></div><div><h3>Διαφήμιση</h3><p>Καμπάνιες στη Google και στα social media, σε λογαριασμούς που ανήκουν σε εσάς.</p></div><div><h3>SEO και προφίλ στη Google</h3><p>Σωστά στοιχεία, φωτογραφίες και κείμενα, για να σας βρίσκουν όσοι ψάχνουν στην περιοχή σας.</p></div></div></section>
+<section class="seo-ink"><h2>Zahara</h2><p class="seo-tx">E-shop καλλυντικών με πολλά διεθνή brands. Το Studio Biograph ανανέωσε την ταυτότητα, σχεδίασε το e-shop και δημιούργησε posts και reels με ένα κοινό ύφος για όλα.</p><div class="seo-bleed"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@4ecd80252d174064f25d8a07aa7f06668dcfe4ae/seo-pages/s-pal-2200.webp" srcset="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@4ecd80252d174064f25d8a07aa7f06668dcfe4ae/seo-pages/s-pal-600.webp 600w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@4ecd80252d174064f25d8a07aa7f06668dcfe4ae/seo-pages/s-pal-1000.webp 1000w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@4ecd80252d174064f25d8a07aa7f06668dcfe4ae/seo-pages/s-pal-1500.webp 1500w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@4ecd80252d174064f25d8a07aa7f06668dcfe4ae/seo-pages/s-pal-2200.webp 2200w" sizes="100vw" width="2200" height="1238" alt="Παλέτα σκιών σε έντονα χρώματα, από το περιεχόμενο της Zahara"></div><a class="seo-cta" href="/el-zahara">Δείτε το έργο και τα νούμερα</a></section>
+<section class="seo-ink seo-mt0 seo-fs"><div class="seo-fst"><h2>Food &amp; Style</h2><p class="seo-tx">Premium catering. Τα reels έχουν τον ίδιο φωτισμό, την ίδια τυπογραφία και τον ίδιο ρυθμό με την ιστοσελίδα.</p></div><div class="seo-phones seo-three"><figure><img loading="lazy" src="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@4ecd80252d174064f25d8a07aa7f06668dcfe4ae/seo-pages/s-f1-1080.webp" srcset="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@4ecd80252d174064f25d8a07aa7f06668dcfe4ae/seo-pages/s-f1-600.webp 600w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@4ecd80252d174064f25d8a07aa7f06668dcfe4ae/seo-pages/s-f1-1080.webp 1080w" sizes="(max-width:1000px) 66vw, 20vw" width="1080" height="2340" alt="Η προετοιμασία"><figcaption><h3>Η προετοιμασία</h3><p>Κοντινά πλάνα και λίγα λόγια.</p></figcaption></figure><figure><img loading="lazy" src="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@4ecd80252d174064f25d8a07aa7f06668dcfe4ae/seo-pages/s-f2-1080.webp" srcset="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@4ecd80252d174064f25d8a07aa7f06668dcfe4ae/seo-pages/s-f2-600.webp 600w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@4ecd80252d174064f25d8a07aa7f06668dcfe4ae/seo-pages/s-f2-1080.webp 1080w" sizes="(max-width:1000px) 66vw, 20vw" width="1080" height="2340" alt="Η υφή"><figcaption><h3>Η υφή</h3><p>Ένα πράγμα σε κάθε πλάνο, όσο πιο κοντά γίνεται.</p></figcaption></figure><figure><img loading="lazy" src="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@4ecd80252d174064f25d8a07aa7f06668dcfe4ae/seo-pages/s-f3-1080.webp" srcset="https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@4ecd80252d174064f25d8a07aa7f06668dcfe4ae/seo-pages/s-f3-600.webp 600w, https://cdn.jsdelivr.net/gh/BiographStudio/biograph-media@4ecd80252d174064f25d8a07aa7f06668dcfe4ae/seo-pages/s-f3-1080.webp 1080w" sizes="(max-width:1000px) 66vw, 20vw" width="1080" height="2340" alt="Η κίνηση"><figcaption><h3>Η κίνηση</h3><p>Μια μικρή στιγμή που τραβάει το βλέμμα.</p></figcaption></figure></div><a class="seo-cta" href="/el-food-style">Δείτε το έργο</a></section>
+<section class="seo-lt"><h2>Πώς δουλεύουμε κάθε μήνα</h2><ol class="seo-st seo-four"><li><h3>Πλάνο</h3><p>Συζητάμε τι έρχεται: νέα προϊόντα, προσφορές, εκδηλώσεις. Λαμβάνετε το πρόγραμμα των αναρτήσεων.</p></li><li><h3>Παραγωγή</h3><p>Φωτογράφιση, γυρίσματα και μοντάζ, συγκεντρωμένα σε λίγες ημέρες.</p></li><li><h3>Έγκριση</h3><p>Βλέπετε κείμενα και εικόνες πριν δημοσιευτούν και ζητάτε όποια αλλαγή θέλετε.</p></li><li><h3>Απολογισμός</h3><p>Τι πήγε καλά, τι όχι και τι αλλάζουμε τον επόμενο μήνα.</p></li></ol></section>
+<section class="seo-pp"><h2>Τι αξίζει να μετράμε</h2><div class="seo-qa"><p><b>Σας βλέπουν οι σωστοί άνθρωποι;</b>Πόσοι λογαριασμοί είδαν το περιεχόμενο και από ποια περιοχή.</p><p><b>Τους ενδιαφέρει;</b>Αποθηκεύσεις, κοινοποιήσεις και μηνύματα λένε περισσότερα από τα likes.</p><p><b>Κάνουν το επόμενο βήμα;</b>Επισκέψεις στην ιστοσελίδα, τηλεφωνήματα, κρατήσεις και αγορές.</p></div></section>
+<section class="seo-lt"><h2>Συχνές ερωτήσεις</h2><div class="seo-faq"><details><summary>Τι σημαίνει 360° Digital Marketing;</summary><p>Ότι ιστοσελίδα, social media, διαφήμιση και προφίλ στη Google σχεδιάζονται μαζί και όχι χωριστά. Έτσι ο πελάτης αναγνωρίζει την επιχείρησή σας όπου κι αν τη συναντήσει.</p></details><details><summary>Πόσες αναρτήσεις χρειάζομαι τον μήνα;</summary><p>Λιγότερες απ’ όσες νομίζετε. Καλύτερα λίγες προσεγμένες αναρτήσεις κάθε μήνα, με σταθερό ρυθμό, παρά πολλές που σταματούν μετά από τρεις εβδομάδες.</p></details><details><summary>Σε ποια social media πρέπει να βρίσκομαι;</summary><p>Εκεί που βρίσκονται οι πελάτες σας. Ένα εστιατόριο κερδίζει περισσότερα από το Instagram, ενώ μια εταιρεία με επαγγελματίες πελάτες από το LinkedIn.</p></details><details><summary>Ποιος πληρώνει τις διαφημίσεις;</summary><p>Το κόστος της διαφήμισης το πληρώνετε απευθείας στη Google ή στη Meta, από δικό σας λογαριασμό. Η αμοιβή του studio αναγράφεται χωριστά στην πρόταση.</p></details><details><summary>Χρειάζομαι πρώτα ιστοσελίδα;</summary><p>Όχι πάντα. Αν όμως θέλετε κρατήσεις ή πωλήσεις, χρειάζεστε μια <a href="/sxediasmos-istoselidon-athina">ιστοσελίδα</a> στην οποία θα καταλήγει όποιος σας βρίσκει.</p></details><details><summary>Μπορείτε να εγγυηθείτε αποτελέσματα;</summary><p>Όχι, και είναι καλό να προσέχετε όποιον το κάνει. Μπορούμε να δεσμευτούμε για την ποιότητα, τον ρυθμό και τον απολογισμό κάθε μήνα.</p></details><details><summary>Πόσο κοστίζει;</summary><p>Εξαρτάται από τον αριθμό των αναρτήσεων, τα video και τις φωτογραφίσεις. Λαμβάνετε γραπτή πρόταση με όσα περιλαμβάνονται κάθε μήνα.</p></details></div></section>
+<section class="seo-ink seo-end"><h2>Πείτε μας πού θέλετε να σας βλέπουν.</h2><p class="seo-tx">Τι προσφέρετε, σε ποιους απευθύνεστε και τι κάνετε σήμερα στα social media.</p><a class="seo-cta" href="/el-contact">Επικοινωνία</a></section>
+</div>
